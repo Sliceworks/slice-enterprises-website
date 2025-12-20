@@ -84,6 +84,7 @@
       grid-template-rows:auto auto;
     }
     .card{
+backdrop-filter: blur(12px);
       border-radius:var(--r);
       border:1px solid var(--stroke);
       background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
@@ -168,11 +169,23 @@
     .latest{margin-top:12px;color:rgba(255,255,255,.72);font-size:14px;display:flex;align-items:center;gap:8px;opacity:.9}
     .latest .chev{opacity:.75}
 
-    /* Bottom cards */
-    .note,.young{grid-row:2;min-height:210px;padding:22px 22px 18px}
-    .note{grid-column:2;margin-right:180px}
-    .young{grid-column:2;margin-left:180px}
-    .mini-title{margin:0;font-size:30px;letter-spacing:.02em;line-height:1.05;text-transform:uppercase}
+   /* Bottom cards (right side) */
+.bottom-right{
+  grid-column:2;
+  grid-row:2;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:18px;
+}
+
+.note,.young{
+  min-height:210px;
+  padding:22px 22px 18px;
+}
+
+  .mini-title{margin:0;font-size:30px;letter-spacing:.02em;line-height:1.05;text-transform:uppercase}
+
+
     .quote{margin-top:14px;font-style:italic;color:rgba(255,255,255,.78);font-size:18px;line-height:1.35;max-width:28ch}
     .mini-link{margin-top:18px;display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,.72);text-decoration:none;font-size:14px;opacity:.9}
     .mini-link:hover{opacity:1}
@@ -188,6 +201,10 @@
       .grid{grid-template-columns:1fr}
       .hero-left{grid-column:1;grid-row:auto;min-height:520px}
       .hero-right{grid-column:1;grid-row:auto;min-height:320px}
+  .bottom-right{
+    grid-column: 1;
+    grid-template-columns: 1fr;
+  }
       .note,.young{grid-column:1;margin:0}
       .hero-right .inner{max-width:90%}
     }
@@ -198,6 +215,36 @@
       .nav{gap:10px;font-size:12px}
       .hero-left .content{left:18px;right:18px;bottom:18px}
     }
+@media (max-width: 480px){
+  .wrap{
+    padding: 12px;
+  }
+
+  .frame{
+    width: 100%;
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  header{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .nav{
+    width: 100%;
+    justify-content: space-between;
+  }
+  .grid{
+    grid-template-columns: 1fr;
+  }
+
+  .hero-left{
+    grid-row: auto;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -207,7 +254,7 @@
         <div class="brand">SLICE ENTERPRISES</div>
         <div class="nav">
           <a class="pill" href="#">MENU</a>
-          <a class="pill gold" href="#">[ DIRECT LINE ]</a>
+          <a class="pill gold" href="#">DIRECT LINE</a>
         </div>
       </header>
 
@@ -220,38 +267,55 @@
               Verified land banking across 30+ states.<br/>
               ✓ 100% Documentation Guarantee.
             </div>
-            <a class="btn" href="#">[ EXPLORE ASSETS ]</a>
+            <a class="btn" href="#">EXPLORE ASSETS</a>
           </div>
         </article>
 
         <article class="card hero-right">
-          <div class="bg" aria-hidden="true"></div>
-          <div class="inner">
-            <h2>THE RULES<br/>PODCAST.</h2>
-            <div class="sub">Principles for money, discipline, and power.</div>
-            <div class="latest"><span class="chev">›</span> Latest: The Myth of Passive Income</div>
-          </div>
-        </article>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="inner">
+  <h2 style="margin:0; letter-spacing:.04em;">
+    MEDIA & PRODUCTION.
+  </h2>
 
-        <article class="card note">
-          <div class="quote">You are building a legacy, not a resume.</div>
-          <a class="mini-link" href="#">Read The Notes <span aria-hidden="true">→</span></a>
-        </article>
+  <div class="sub" style="margin-top:5px; max-width:none;">
+  Podcast · Video · Photography · Music + Content
+</div>
 
-        <article class="card young">
-          <h3 class="mini-title">YOUNG<br/>DREAMERS.</h3>
-          <div class="sub" style="margin-top:10px;max-width:34ch">
-            Direction, opportunity, and execution for ambitious youth.
-          </div>
-          <a class="mini-link" href="#" style="margin-top:18px;">Request Access <span aria-hidden="true">→</span></a>
-        </article>
+<div style="margin:15px 0; height:1px; background:rgba(255,255,255,.12);"></div>
 
-        <svg class="sparkle" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M32 6c2.6 13.6 6.2 17.2 19.8 19.8C38.2 28.4 34.6 32 32 45.6 29.4 32 25.8 28.4 12.2 25.8 25.8 23.2 29.4 19.6 32 6Z"
-                stroke="rgba(255,255,255,.75)" stroke-width="2"/>
-          <path d="M52 34c1.4 7.4 3.4 9.4 10.8 10.8C55.4 46.2 53.4 48.2 52 55.6 50.6 48.2 48.6 46.2 41.2 44.8 48.6 43.4 50.6 41.4 52 34Z"
-                stroke="rgba(255,255,255,.55)" stroke-width="2"/>
-        </svg>
+  <div class="sub" style="margin-top:0.1px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.82);">
+    THE RULES PODCAST
+  </div>
+
+  <a class="latest" href="#" style="margin-top:2px; text-decoration:none;">
+    Latest: The Myth of Passive Income →
+  </a>
+
+  <a class="mini-link" href="#" style="margin-top:40px;">
+    View Services →
+  </a>
+</div>
+
+</article>
+
+
+        <div class="bottom-right">
+  <article class="card note">
+    <div class="quote">You are building a legacy, not a resume.</div>
+    <a class="mini-link" href="#">Read The Notes <span aria-hidden="true">→</span></a>
+  </article>
+
+ <article class="card young">
+    <h3 class="mini-title">YOUNG<br/>DREAMERS.</h3>
+    <div class="sub" style="margin-top:10px;max-width:34ch">
+      Direction, opportunity, and execution for ambitious youth.
+    </div>
+    <a class="mini-link" href="#" style="margin-top:18px;">Request Access <span aria-hidden="true">→</span></a>
+  </article>
+</div>
+
+       
       </section>
     </div>
   </div>
