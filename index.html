@@ -92,24 +92,30 @@ html.light{
       justify-content:space-between;
       padding:8px 6px 18px;
     }
-    .brand{
-      letter-spacing:.32em;
-      font-weight:500;
-      text-transform:uppercase;
-      font-size:18px;
-      opacity:.95;
-      white-space:nowrap;
-    }
-.brand{
+ .brand{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  letter-spacing:.32em;
+  font-weight:500;
+  text-transform:uppercase;
+  font-size:18px;
+  opacity:.95;
+  white-space:nowrap;
   color: var(--text);
   text-decoration: none;
 }
 
+.brand-logo{
+  height: 32px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
 .brand:hover{
   opacity: 1;
-}
-header a.brand{
-  display: inline-block;
 }
     .nav{display:flex;gap:14px;align-items:center;font-size:14px;letter-spacing:.10em;opacity:.9;user-select:none}
     .nav a{color:var(--text);text-decoration:none;opacity:.85}
@@ -267,6 +273,11 @@ html:not(.dark) .hero-left .checks{
 html:not(.dark) .hero-left .content,
 html:not(.dark) .hero-left .headline,
 html:not(.dark) .hero-left .checks{
+  color: #ffffff;
+}
+
+/* Light mode: force MEDIA & PRODUCTION text white */
+html.light .hero-right h2{
   color: #ffffff;
 }
 
@@ -768,20 +779,19 @@ body.light .menu-panel{
     font-size: 20px;
   }
 }
-
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="frame">
       <header>
-       <a href="index.html" class="brand">SLICE ENTERPRISES</a>
+        <a href="index.html" class="brand">
+          <img src="logo.png" alt="Slice Enterprises Logo" class="brand-logo">
+          <span>SLICE ENTERPRISES</span>
+        </a>
         <div class="nav">
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
-  ☾
-</button>
-
-<button class="pill" id="menuToggle" type="button">MENU</button>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">☾</button>
+          <button class="pill" id="menuToggle" type="button">MENU</button>
           <a class="pill gold" href="https://wa.me/2347061455170?text=Hello%2C%20I%E2%80%99d%20like%20to%20speak%20directly%20regarding%20Slice%20Enterprises." target="_blank" rel="noopener">DIRECT LINE</a>
         </div>
       </header>
@@ -800,147 +810,124 @@ body.light .menu-panel{
         </article>
 
         <article class="card hero-right">
-  <div class="bg" aria-hidden="true"></div>
-  <div class="inner">
-  <h2 style="margin:0; letter-spacing:.04em;">
-    MEDIA & PRODUCTION.
-  </h2>
-
-  <div class="sub" style="margin-top:5px; max-width:none;">
-  Podcast · Video · Photography · Music + Content
-</div>
-
-<div style="margin:15px 0; height:1px; background:rgba(255,255,255,.12);"></div>
-
-  <div class="sub" style="margin-top:0.1px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.82);">
-    THE RULES PODCAST
-  </div>
-
-  <a class="latest" href="podcast.html" style="margin-top:2px; text-decoration:none;">
-  Latest: The Myth of Passive Income <span aria-hidden="true">→</span>
-</a>
-
-  <a class="mini-link view-services-link" href="media.html" style="margin-top:56px;">
-  View Services <span aria-hidden="true">→</span>
-</a>
-
-</div>
-
-</article>
-
+          <div class="bg" aria-hidden="true"></div>
+          <div class="inner">
+            <h2 style="margin:0; letter-spacing:.04em;">MEDIA & PRODUCTION.</h2>
+            <div class="sub" style="margin-top:5px; max-width:none;">
+              Podcast · Video · Photography · Music + Content
+            </div>
+            <div style="margin:15px 0; height:1px; background:rgba(255,255,255,.12);"></div>
+            <div class="sub" style="margin-top:0.1px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.82);">
+              THE RULES PODCAST
+            </div>
+            <a class="latest" href="podcast.html" style="margin-top:2px; text-decoration:none;">
+              Latest: The Myth of Passive Income <span aria-hidden="true">→</span>
+            </a>
+            <a class="mini-link view-services-link" href="media.html" style="margin-top:56px;">
+              View Services <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
 
         <div class="bottom-right">
-<article class="card note">
-  <div class="note-eyebrow">NOTES</div>
+          <article class="card note">
+            <div class="note-eyebrow">NOTES</div>
+            <div class="quote">You are building a legacy, not a resume.</div>
+            <a href="notes.html" class="mini-link">
+              Read Notes <span aria-hidden="true">→</span>
+            </a>
+          </article>
 
-  <div class="quote">
-    You are building a legacy, not a resume.
-  </div>
-
-  <a href="notes.html" class="mini-link">
-    Read Notes <span aria-hidden="true">→</span>
-  </a>
-</article>
-
- <article class="card young">
-    <h3 class="mini-title">YOUNG<br/>DREAMERS.</h3>
-    <div class="sub" style="margin-top:10px;max-width:34ch">
-      Direction, opportunity, and execution for ambitious youth.
-    </div>
-    <a class="mini-link" href="young-dreamers.html" style="margin-top:18px;">Request Access <span aria-hidden="true">→</span></a>
-  </article>
-</div>
-
-       
+          <article class="card young">
+            <h3 class="mini-title">YOUNG<br/>DREAMERS.</h3>
+            <div class="sub" style="margin-top:10px;max-width:34ch">
+              Direction, opportunity, and execution for ambitious youth.
+            </div>
+            <a class="mini-link" href="young-dreamers.html" style="margin-top:18px;">Request Access <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
       </section>
-<!-- Bar -->
-<div class="bar">
-  <div class="bar-text">OPERATOR-LED. VERIFICATION-FIRST. BUILT TO SCALE.</div>
-</div>
 
-<!-- Footer -->
-<footer class="footer">
-  <div class="footer-row">
-    <div class="footer-left">
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="partnerships.html">Partnership</a>
-      <a href="young-dreamers.html">Young Dreamers</a>
-    </div>
-
-    <div class="footer-center">© 2025 Slice Enterprises.</div>
-
-    <div class="footer-right">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms</a>
-      <a href="disclaimer.html">Disclaimer</a>
-    </div>
-  </div>
-</footer>
-
-    </div>
-  </div>
-
-<!-- Menu layer and panel MOVED OUTSIDE .frame -->
-<div class="menu-layer" id="menuLayer">
-  <div class="menu-panel" id="menuPanel" tabindex="-1" aria-hidden="true">
-    <nav class="menu-panel-inner">
-      <ul class="menu-list">
-        <li><a href="verified.html">Verified Property</a></li>
-        <li><a href="media.html">Media & Production</a></li>
-        <li><a href="podcast.html">The Rules Podcast</a></li>
-        <li><a href="notes.html">Notes</a></li>
-        <li><a href="young-dreamers.html">Young Dreamers</a></li>
-        <li><a href="partnerships.html">Partnerships</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-
-      <div class="menu-footer">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms</a>
-        <a href="#">Disclaimer</a>
+      <!-- Bar -->
+      <div class="bar">
+        <div class="bar-text">OPERATOR-LED. VERIFICATION-FIRST. BUILT TO SCALE.</div>
       </div>
-    </nav>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-row">
+          <div class="footer-left">
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="partnerships.html">Partnership</a>
+            <a href="young-dreamers.html">Young Dreamers</a>
+          </div>
+          <div class="footer-center">© 2025 Slice Enterprises.</div>
+          <div class="footer-right">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms</a>
+            <a href="disclaimer.html">Disclaimer</a>
+          </div>
+        </div>
+      </footer>
+    </div>
   </div>
-</div>
 
-<script>
-  const menuToggle = document.getElementById('menuToggle');
-  const menuPanel  = document.getElementById('menuPanel');
-  const menuLayer  = document.getElementById('menuLayer');
-  const themeToggle = document.getElementById('themeToggle');
+  <!-- Menu layer and panel -->
+  <div class="menu-layer" id="menuLayer">
+    <div class="menu-panel" id="menuPanel" tabindex="-1" aria-hidden="true">
+      <nav class="menu-panel-inner">
+        <ul class="menu-list">
+          <li><a href="verified.html">Verified Property</a></li>
+          <li><a href="media.html">Media & Production</a></li>
+          <li><a href="podcast.html">The Rules Podcast</a></li>
+          <li><a href="notes.html">Notes</a></li>
+          <li><a href="young-dreamers.html">Young Dreamers</a></li>
+          <li><a href="partnerships.html">Partnerships</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="menu-footer">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </nav>
+    </div>
+  </div>
 
-  // MENU
-  if (menuToggle && menuPanel && menuLayer) {
-    menuToggle.addEventListener('click', function(e) {
-      e.preventDefault();
-      const isOpen = menuPanel.classList.contains('is-open');
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const menuPanel  = document.getElementById('menuPanel');
+    const menuLayer  = document.getElementById('menuLayer');
+    const themeToggle = document.getElementById('themeToggle');
 
-      menuPanel.classList.toggle('is-open', !isOpen);
-      menuLayer.classList.toggle('is-open', !isOpen);
-      menuPanel.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+    // MENU
+    if (menuToggle && menuPanel && menuLayer) {
+      menuToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        const isOpen = menuPanel.classList.contains('is-open');
+        menuPanel.classList.toggle('is-open', !isOpen);
+        menuLayer.classList.toggle('is-open', !isOpen);
+        menuPanel.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+      });
+
+      menuLayer.addEventListener('click', function(e) {
+        if (e.target === menuLayer) {
+          menuPanel.classList.remove('is-open');
+          menuLayer.classList.remove('is-open');
+          menuPanel.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+
+    // THEME TOGGLE
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isLight = root.classList.toggle('light');
+      themeBtn.innerHTML = isLight ? '☀' : '☾';
     });
-
-    menuLayer.addEventListener('click', function(e) {
-      if (e.target === menuLayer) {
-        menuPanel.classList.remove('is-open');
-        menuLayer.classList.remove('is-open');
-        menuPanel.setAttribute('aria-hidden', 'true');
-      }
-    });
-  }
-
-  // THEME TOGGLE
-  const themeBtn = document.getElementById('themeToggle');
-
-  themeBtn.addEventListener('click', () => {
-    const root = document.documentElement;
-    const isLight = root.classList.toggle('light');
-    themeBtn.innerHTML = isLight ? '☀' : '☾';
-  });
-
-</script>
-
+  </script>
 </body>
 </html>
