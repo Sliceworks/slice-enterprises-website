@@ -1,0 +1,86 @@
+import { useState } from "react";
+import { Link, useLocation } from "react-router";
+import { Menu, X } from "lucide-react";
+
+const navLinks = [
+  { name: "Verified Property", path: "/verified-property" },
+  { name: "Vision Web Builders", path: "/vision-web-builders" },
+  { name: "The Kreative's Hub", path: "/kreatives-hub" },
+  { name: "The Rules Podcast", path: "/rules-podcast" },
+  { name: "About", path: "/about" },
+  { name: "Contact", path: "/contact" },
+];
+
+export function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur-md border-b border-gold/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 lg:h-20">
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-3 shrink-0">
+            <div className="w-8 h-8 bg-gold flex items-center justify-center">
+              <span className="text-navy tracking-wider" style={{ fontSize: "12px", fontWeight: 700 }}>SE</span>
+            </div>
+            <div className="hidden sm:block">
+              <span className="text-foreground tracking-widest" style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.15em" }}>
+                SLICE ENTERPRISES
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className={`px-3 xl:px-4 py-2 transition-colors duration-200 ${
+                  location.pathname.startsWith(link.path)
+                    ? "text-gold"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+                style={{ fontSize: "13px", fontWeight: 500, letterSpacing: "0.05em" }}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="lg:hidden p-2 text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {isOpen && (
+        <div className="lg:hidden bg-navy/98 backdrop-blur-md border-t border-gold/10">
+          <div className="px-4 py-4 space-y-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={() => setIsOpen(false)}
+                className={`block px-4 py-3 transition-colors duration-200 ${
+                  location.pathname.startsWith(link.path)
+                    ? "text-gold bg-gold/5 border-l-2 border-gold"
+                    : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                }`}
+                style={{ fontSize: "14px", fontWeight: 500, letterSpacing: "0.05em" }}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+}

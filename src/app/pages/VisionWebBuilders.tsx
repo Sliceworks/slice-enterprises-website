@@ -1,0 +1,286 @@
+import { useState } from "react";
+import {
+  Globe, Puzzle, GraduationCap, Shield, Building, Cpu,
+  ArrowRight, CheckCircle2, ChevronRight, Send
+} from "lucide-react";
+import { SectionHeading } from "../components/SectionHeading";
+import { vwbServices, caseStudies, IMAGES } from "../data/mock-data";
+import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { toast, Toaster } from "sonner";
+
+const iconMap: Record<string, React.ReactNode> = {
+  Globe: <Globe className="w-6 h-6" />,
+  Puzzle: <Puzzle className="w-6 h-6" />,
+  GraduationCap: <GraduationCap className="w-6 h-6" />,
+  Shield: <Shield className="w-6 h-6" />,
+  Building: <Building className="w-6 h-6" />,
+  Cpu: <Cpu className="w-6 h-6" />,
+};
+
+const budgetRanges = ["$5,000 - $15,000", "$15,000 - $50,000", "$50,000 - $150,000", "$150,000+", "Custom / TBD"];
+const timelines = ["1-3 Months", "3-6 Months", "6-12 Months", "12+ Months", "Flexible"];
+const projectTypes = ["Website", "Web Application", "Plugin / Integration", "School System", "Surveillance System", "Enterprise Software", "Automation", "Other"];
+
+export function VisionWebBuilders() {
+  const [quoteForm, setQuoteForm] = useState({
+    name: "", email: "", company: "", projectType: "", budget: "", timeline: "", description: "",
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast.success("Quote request submitted. Our engineering team will respond within 48 hours.");
+    setQuoteForm({ name: "", email: "", company: "", projectType: "", budget: "", timeline: "", description: "" });
+  };
+
+  return (
+    <div>
+      <Toaster position="top-right" theme="dark" />
+
+      {/* Hero */}
+      <section className="relative py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0">
+          <ImageWithFallback
+            src={IMAGES.webDev}
+            alt="Vision Web Builders"
+            className="w-full h-full object-cover opacity-15"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p
+            className="text-tech-blue tracking-widest mb-4"
+            style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
+          >
+            VISION WEB BUILDERS
+          </p>
+          <h1
+            className="text-foreground max-w-3xl"
+            style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
+          >
+            Digital Infrastructure
+            <span className="text-tech-blue"> Engineering</span>
+          </h1>
+          <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
+            Enterprise-grade digital solutions engineered for performance, scalability, and operational efficiency.
+            From web applications to AI-ready automation systems.
+          </p>
+          <a
+            href="#quote"
+            className="inline-flex items-center gap-2 mt-8 bg-tech-blue text-white px-8 py-3 hover:bg-tech-blue-light transition-colors"
+            style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
+          >
+            Request a Quote
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="CAPABILITIES"
+            title="Engineering Solutions at Scale"
+            description="Comprehensive digital infrastructure services designed for enterprises that demand reliability, security, and performance."
+            accentColor="blue"
+          />
+
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {vwbServices.map((service) => (
+              <div
+                key={service.id}
+                className="bg-charcoal border border-gold/10 p-8 hover:border-tech-blue/30 transition-all duration-300 group"
+              >
+                <div className="p-3 bg-tech-blue/10 text-tech-blue w-fit mb-6 group-hover:bg-tech-blue/20 transition-colors">
+                  {iconMap[service.icon]}
+                </div>
+                <h3 className="text-foreground mb-3" style={{ fontSize: "17px", fontWeight: 600 }}>
+                  {service.title}
+                </h3>
+                <p className="text-muted-foreground mb-6" style={{ fontSize: "14px", lineHeight: "1.7" }}>
+                  {service.description}
+                </p>
+                <ul className="space-y-2">
+                  {service.capabilities.map((cap) => (
+                    <li key={cap} className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-tech-blue shrink-0" />
+                      <span className="text-muted-foreground" style={{ fontSize: "13px" }}>{cap}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Studies */}
+      <section className="py-20 md:py-28 bg-charcoal">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="CASE STUDIES"
+            title="Proven Delivery"
+            description="Selected projects demonstrating our engineering capabilities across industries and scales."
+            accentColor="blue"
+          />
+
+          <div className="mt-16 space-y-8">
+            {caseStudies.map((study) => (
+              <div
+                key={study.id}
+                className="grid grid-cols-1 lg:grid-cols-3 gap-0 bg-navy border border-gold/10 overflow-hidden group"
+              >
+                <div className="aspect-[16/10] lg:aspect-auto overflow-hidden">
+                  <ImageWithFallback
+                    src={study.image}
+                    alt={study.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <div className="lg:col-span-2 p-8 md:p-10 flex flex-col justify-center">
+                  <p className="text-tech-blue mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em" }}>
+                    {study.category.toUpperCase()}
+                  </p>
+                  <h3 className="text-foreground mb-2" style={{ fontSize: "20px", fontWeight: 600 }}>
+                    {study.title}
+                  </h3>
+                  <p className="text-muted-foreground/60 mb-4" style={{ fontSize: "13px" }}>
+                    Client: {study.client}
+                  </p>
+                  <p className="text-muted-foreground mb-6" style={{ fontSize: "14px", lineHeight: "1.7" }}>
+                    {study.description}
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    {study.results.map((result) => (
+                      <span
+                        key={result}
+                        className="bg-tech-blue/10 text-tech-blue-light border border-tech-blue/20 px-3 py-1"
+                        style={{ fontSize: "12px", fontWeight: 500 }}
+                      >
+                        {result}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quote Form */}
+      <section id="quote" className="py-20 md:py-28">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="REQUEST A QUOTE"
+            title="Start Your Project"
+            description="Provide your project details and our engineering team will prepare a comprehensive proposal within 48 hours."
+            accentColor="blue"
+          />
+
+          <form onSubmit={handleSubmit} className="mt-12 space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Full Name *</label>
+                <input
+                  type="text"
+                  value={quoteForm.name}
+                  onChange={(e) => setQuoteForm({ ...quoteForm, name: e.target.value })}
+                  required
+                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none"
+                  style={{ fontSize: "14px" }}
+                />
+              </div>
+              <div>
+                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Email Address *</label>
+                <input
+                  type="email"
+                  value={quoteForm.email}
+                  onChange={(e) => setQuoteForm({ ...quoteForm, email: e.target.value })}
+                  required
+                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none"
+                  style={{ fontSize: "14px" }}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Company / Organization</label>
+              <input
+                type="text"
+                value={quoteForm.company}
+                onChange={(e) => setQuoteForm({ ...quoteForm, company: e.target.value })}
+                className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none"
+                style={{ fontSize: "14px" }}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div>
+                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Project Type *</label>
+                <select
+                  value={quoteForm.projectType}
+                  onChange={(e) => setQuoteForm({ ...quoteForm, projectType: e.target.value })}
+                  required
+                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-tech-blue/50 focus:outline-none appearance-none"
+                  style={{ fontSize: "14px" }}
+                >
+                  <option value="">Select Type</option>
+                  {projectTypes.map((t) => <option key={t} value={t}>{t}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Budget Range *</label>
+                <select
+                  value={quoteForm.budget}
+                  onChange={(e) => setQuoteForm({ ...quoteForm, budget: e.target.value })}
+                  required
+                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-tech-blue/50 focus:outline-none appearance-none"
+                  style={{ fontSize: "14px" }}
+                >
+                  <option value="">Select Range</option>
+                  {budgetRanges.map((b) => <option key={b} value={b}>{b}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Timeline *</label>
+                <select
+                  value={quoteForm.timeline}
+                  onChange={(e) => setQuoteForm({ ...quoteForm, timeline: e.target.value })}
+                  required
+                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-tech-blue/50 focus:outline-none appearance-none"
+                  style={{ fontSize: "14px" }}
+                >
+                  <option value="">Select Timeline</option>
+                  {timelines.map((t) => <option key={t} value={t}>{t}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Project Description *</label>
+              <textarea
+                value={quoteForm.description}
+                onChange={(e) => setQuoteForm({ ...quoteForm, description: e.target.value })}
+                required
+                rows={5}
+                className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none resize-none"
+                style={{ fontSize: "14px" }}
+                placeholder="Describe your project requirements, objectives, and any technical specifications..."
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-tech-blue text-white px-10 py-3 hover:bg-tech-blue-light transition-colors"
+              style={{ fontSize: "14px", fontWeight: 600 }}
+            >
+              <Send className="w-4 h-4" />
+              Submit Quote Request
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  );
+}

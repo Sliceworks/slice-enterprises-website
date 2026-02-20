@@ -1,0 +1,195 @@
+import { Link } from "react-router";
+import { Clock, Calendar, Tag, ArrowRight, Quote } from "lucide-react";
+import { SectionHeading } from "../components/SectionHeading";
+import { episodes, IMAGES } from "../data/mock-data";
+import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+
+function formatDate(dateStr: string) {
+  return new Date(dateStr).toLocaleDateString("en-US", {
+    year: "numeric", month: "long", day: "numeric",
+  });
+}
+
+export function RulesPodcast() {
+  const latestEpisode = episodes[0];
+  const archiveEpisodes = episodes.slice(1);
+
+  return (
+    <div>
+      {/* Hero */}
+      <section className="relative py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0">
+          <ImageWithFallback
+            src={IMAGES.podcast}
+            alt="The Rules Podcast"
+            className="w-full h-full object-cover opacity-15"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p
+            className="text-gold tracking-widest mb-4"
+            style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
+          >
+            THE RULES PODCAST
+          </p>
+          <h1
+            className="text-foreground max-w-3xl"
+            style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
+          >
+            Intellectual Publishing &
+            <span className="text-gold"> Strategic Discourse</span>
+          </h1>
+          <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
+            Long-form explorations of strategy, wealth architecture, ownership psychology,
+            and the structural mechanics of power and enterprise.
+          </p>
+        </div>
+      </section>
+
+      {/* Latest Episode */}
+      <section className="py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p
+            className="text-gold tracking-widest mb-8"
+            style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}
+          >
+            LATEST EPISODE
+          </p>
+
+          <Link
+            to={`/rules-podcast/${latestEpisode.id}`}
+            className="group grid grid-cols-1 lg:grid-cols-2 gap-0 bg-charcoal border border-gold/10 hover:border-gold/25 transition-all duration-300 overflow-hidden"
+          >
+            <div className="aspect-[16/10] lg:aspect-auto overflow-hidden">
+              <ImageWithFallback
+                src={latestEpisode.image}
+                alt={latestEpisode.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div className="p-8 md:p-10 flex flex-col justify-center">
+              <div className="flex items-center gap-4 text-muted-foreground mb-4">
+                <span className="text-gold" style={{ fontSize: "12px", fontWeight: 600 }}>
+                  S{latestEpisode.season} E{latestEpisode.number}
+                </span>
+                <span className="flex items-center gap-1" style={{ fontSize: "13px" }}>
+                  <Calendar className="w-3.5 h-3.5" />
+                  {formatDate(latestEpisode.date)}
+                </span>
+                <span className="flex items-center gap-1" style={{ fontSize: "13px" }}>
+                  <Clock className="w-3.5 h-3.5" />
+                  {latestEpisode.duration}
+                </span>
+              </div>
+              <h2 className="text-foreground mb-4" style={{ fontSize: "24px", fontWeight: 600 }}>
+                {latestEpisode.title}
+              </h2>
+              <p className="text-muted-foreground mb-6" style={{ fontSize: "15px", lineHeight: "1.7" }}>
+                {latestEpisode.description}
+              </p>
+              {latestEpisode.quotes[0] && (
+                <div className="border-l-2 border-gold/30 pl-4 mb-6">
+                  <p className="text-foreground/80 italic" style={{ fontSize: "14px", lineHeight: "1.6" }}>
+                    "{latestEpisode.quotes[0]}"
+                  </p>
+                </div>
+              )}
+              <div className="flex items-center gap-2 text-gold group-hover:text-gold-light transition-colors" style={{ fontSize: "14px", fontWeight: 500 }}>
+                Listen & Read
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* Archive */}
+      <section className="py-16 md:py-20 bg-charcoal">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="ARCHIVE"
+            title="Episode Library"
+            description="Browse the complete archive of episodes, organized chronologically. Each episode includes show notes, quotes, and long-form insights."
+          />
+
+          <div className="mt-12 space-y-4">
+            {archiveEpisodes.map((episode) => (
+              <Link
+                key={episode.id}
+                to={`/rules-podcast/${episode.id}`}
+                className="group flex flex-col md:flex-row gap-6 bg-navy border border-gold/10 hover:border-gold/25 p-6 transition-all duration-300"
+              >
+                <div className="shrink-0 w-full md:w-48 aspect-[16/10] md:aspect-square overflow-hidden">
+                  <ImageWithFallback
+                    src={episode.image}
+                    alt={episode.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-3 text-muted-foreground mb-3 flex-wrap">
+                    <span className="text-gold" style={{ fontSize: "12px", fontWeight: 600 }}>
+                      S{episode.season} E{episode.number}
+                    </span>
+                    <span style={{ fontSize: "13px" }}>{formatDate(episode.date)}</span>
+                    <span className="flex items-center gap-1" style={{ fontSize: "13px" }}>
+                      <Clock className="w-3.5 h-3.5" />
+                      {episode.duration}
+                    </span>
+                  </div>
+                  <h3 className="text-foreground mb-2 group-hover:text-gold transition-colors" style={{ fontSize: "18px", fontWeight: 600 }}>
+                    {episode.title}
+                  </h3>
+                  <p className="text-muted-foreground mb-4 line-clamp-2" style={{ fontSize: "14px", lineHeight: "1.7" }}>
+                    {episode.description}
+                  </p>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {episode.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="flex items-center gap-1 bg-gold/5 border border-gold/10 text-muted-foreground px-2.5 py-1"
+                        style={{ fontSize: "11px", fontWeight: 500 }}
+                      >
+                        <Tag className="w-3 h-3" />
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Quotes */}
+      <section className="py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="INSIGHTS"
+            title="From the Archive"
+          />
+
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {episodes.slice(0, 3).map((ep) => (
+              ep.quotes[0] && (
+                <div key={ep.id} className="bg-charcoal border border-gold/10 p-8">
+                  <Quote className="w-6 h-6 text-gold/30 mb-4" />
+                  <p className="text-foreground/90 italic mb-6" style={{ fontSize: "15px", lineHeight: "1.7" }}>
+                    "{ep.quotes[0]}"
+                  </p>
+                  <div className="border-t border-gold/10 pt-4">
+                    <p className="text-muted-foreground" style={{ fontSize: "13px" }}>
+                      Episode {ep.number} — {ep.title}
+                    </p>
+                  </div>
+                </div>
+              )
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
