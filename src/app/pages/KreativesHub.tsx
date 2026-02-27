@@ -37,8 +37,7 @@ export function KreativesHub() {
 
   const handleDreamersRequest = (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Young Dreamers access request submitted. We'll review and respond shortly.");
-    setDreamersForm({ name: "", email: "", age: "", interest: "", message: "" });
+    window.open("https://forms.gle/DYwXjYn6Pz2mzbhv6", "_blank");
   };
 
   return (
@@ -60,18 +59,18 @@ export function KreativesHub() {
             className="text-gold tracking-widest mb-4"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
           >
-            THE KREATIVE'S HUB
+            MEDIA & PRODUCTION
           </p>
           <h1
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            Media Production &
-            <span className="text-gold"> Creative Services</span>
+            Production, Photography &
+            <span className="text-gold"> Content Execution</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Full-spectrum creative services from music production and artist development
-            to film production, photography, and podcast engineering.
+            Podcast · Video · Photography · Music + Content. Full-service media production
+            delivered with precision and consistency.
           </p>
         </div>
       </section>
@@ -81,8 +80,8 @@ export function KreativesHub() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="SERVICES"
-            title="Creative Capabilities"
-            description="Professional creative services delivered with enterprise-grade consistency and quality standards."
+            title="What We Do"
+            description="Production. Photography. Content Execution. Every service delivered with precision and consistency."
           />
 
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
@@ -112,7 +111,7 @@ export function KreativesHub() {
           <SectionHeading
             label="PORTFOLIO"
             title="Selected Work"
-            description="A curated selection of recent productions across music, film, photography, and audio engineering."
+            description="A curated selection of recent productions across podcast, video, photography, and audio."
           />
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -203,20 +202,20 @@ export function KreativesHub() {
                 className="text-foreground mb-4"
                 style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 600, lineHeight: 1.2 }}
               >
-                Nurturing the Next Generation of Creatives
+                Direction, Opportunity & Execution for Ambitious Youth
               </h2>
               <div className="w-12 h-0.5 bg-gold mb-6" />
               <p className="text-muted-foreground mb-8" style={{ fontSize: "15px", lineHeight: "1.8" }}>
-                Young Dreamers is our dedicated development program for emerging young talent. We provide
-                mentorship, studio access, skill development workshops, and guided project experience to
-                help aspiring creatives build professional foundations.
+                Young Dreamers is our youth development initiative providing direction, opportunity, and
+                execution pathways for ambitious young people. We connect emerging talent with real mentorship,
+                hands-on experience, and the structure to build something meaningful.
               </p>
               <div className="space-y-4 mb-8">
                 {[
-                  "Structured mentorship from industry professionals",
-                  "Studio access and hands-on production experience",
-                  "Skill development workshops and masterclasses",
-                  "Portfolio development and career guidance",
+                  "Direct mentorship and guided execution",
+                  "Real-world project experience and portfolio building",
+                  "Structured development pathways",
+                  "Access to tools, studios, and professional networks",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
                     <div className="w-1.5 h-1.5 bg-gold shrink-0" />
@@ -300,7 +299,7 @@ export function KreativesHub() {
           <SectionHeading
             label="START A PROJECT"
             title="Submit a Project Request"
-            description="Tell us about your creative project and our production team will prepare a tailored proposal."
+            description="Tell us about your project and our team will follow up directly."
           />
 
           <form onSubmit={handleProjectRequest} className="mt-12 space-y-6">

@@ -9,10 +9,9 @@ import { toast, Toaster } from "sonner";
 const branchOptions = [
   { value: "general", label: "General Inquiry", icon: <Mail className="w-4 h-4" /> },
   { value: "verified-property", label: "Verified Property", icon: <Building2 className="w-4 h-4" /> },
-  { value: "vision-web-builders", label: "Vision Web Builders", icon: <Globe className="w-4 h-4" /> },
-  { value: "kreatives-hub", label: "The Kreative's Hub", icon: <Music className="w-4 h-4" /> },
-  { value: "rules-podcast", label: "The Rules Podcast", icon: <BookOpen className="w-4 h-4" /> },
-  { value: "partnerships", label: "Strategic Partnerships", icon: <Handshake className="w-4 h-4" /> },
+  { value: "media-production", label: "Media & Production", icon: <Music className="w-4 h-4" /> },
+  { value: "young-dreamers", label: "Young Dreamers", icon: <BookOpen className="w-4 h-4" /> },
+  { value: "partnerships", label: "Partnerships", icon: <Handshake className="w-4 h-4" /> },
 ];
 
 const partnershipTypes = [
@@ -61,12 +60,12 @@ export function Contact() {
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            Connect With the
-            <span className="text-gold"> Enterprise</span>
+            Contact
+            <span className="text-gold"> Slice Enterprises</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Route your inquiry directly to the appropriate division. All submissions are reviewed
-            and responded to within 24-48 business hours.
+            Direct access to the team. Use Direct Line for time-sensitive matters,
+            or submit an inquiry below.
           </p>
         </div>
       </section>
@@ -84,24 +83,21 @@ export function Contact() {
                     <Mail className="w-4 h-4 text-gold mt-1 shrink-0" />
                     <div>
                       <p className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.05em" }}>EMAIL</p>
-                      <p className="text-foreground" style={{ fontSize: "14px" }}>info@sliceenterprises.site</p>
+                      <p className="text-foreground" style={{ fontSize: "14px" }}>hello@sliceenterprises.com</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-gold mt-1 shrink-0" />
                     <div>
-                      <p className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.05em" }}>PHONE</p>
-                      <p className="text-foreground" style={{ fontSize: "14px" }}>+1 (800) SLICE-01</p>
+                      <p className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.05em" }}>DIRECT LINE (WHATSAPP)</p>
+                      <a href="https://wa.me/2347061455170" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-gold transition-colors" style={{ fontSize: "14px" }}>+234 706 145 5170</a>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-gold mt-1 shrink-0" />
                     <div>
-                      <p className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.05em" }}>OFFICE</p>
-                      <p className="text-foreground" style={{ fontSize: "14px" }}>
-                        Slice Enterprises HQ<br />
-                        Enterprise District
-                      </p>
+                      <p className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.05em" }}>PARTNERSHIPS</p>
+                      <p className="text-foreground" style={{ fontSize: "14px" }}>partnerships@sliceenterprises.com</p>
                     </div>
                   </div>
                 </div>
@@ -112,10 +108,10 @@ export function Contact() {
                 <h3 className="text-foreground mb-4" style={{ fontSize: "16px", fontWeight: 600 }}>Division Contacts</h3>
                 <div className="space-y-3">
                   {[
-                    { name: "Verified Property", email: "property@sliceenterprises.site" },
-                    { name: "Vision Web Builders", email: "tech@sliceenterprises.site" },
-                    { name: "The Kreative's Hub", email: "media@sliceenterprises.site" },
-                    { name: "The Rules Podcast", email: "podcast@sliceenterprises.site" },
+                    { name: "Verified Property", email: "property@sliceenterprises.com" },
+                    { name: "Media & Production", email: "media@sliceenterprises.com" },
+                    { name: "The Rules Podcast", email: "podcast@sliceenterprises.com" },
+                    { name: "Young Dreamers", email: "dreamers@sliceenterprises.com" },
                   ].map((div) => (
                     <div key={div.name} className="flex items-center justify-between py-2 border-b border-gold/5 last:border-0">
                       <span className="text-muted-foreground" style={{ fontSize: "13px" }}>{div.name}</span>

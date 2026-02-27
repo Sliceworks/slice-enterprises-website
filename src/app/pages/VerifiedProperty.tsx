@@ -47,12 +47,12 @@ export function VerifiedProperty() {
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            High-Trust Property
-            <span className="text-gold"> Transactions</span>
+            Verified
+            <span className="text-gold"> Property</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Institutional-grade real estate acquisition with verified listings, transparent pricing,
-            structured payment plans, and secure document handling.
+            Verified land opportunities with clear documentation and guided acquisition.
+            Properties are reviewed for legitimacy and developer credibility before engagement.
           </p>
         </div>
       </section>
@@ -164,18 +164,20 @@ export function VerifiedProperty() {
       <section className="py-16 md:py-20 bg-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <SectionHeading
-            label="INVESTMENT INQUIRY"
-            title="Ready to Acquire?"
-            description="Submit an investment inquiry to begin the structured acquisition process. Our team will guide you through verification, allocation, and secure document release."
+            label="INQUIRY"
+            title="Request Property Details"
+            description="Request verified property details through our direct line. Support from first inquiry through allocation and next steps."
           />
-          <Link
-            to="/contact"
+          <a
+            href="https://wa.me/2347061455170?text=Hello%2C%20I%E2%80%99d%20like%20to%20request%20property%20details%20from%20Slice%20Enterprises."
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 mt-10 bg-gold text-navy px-8 py-3 hover:bg-gold-light transition-colors"
             style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
           >
-            Submit Inquiry
+            Contact via Direct Line
             <ArrowRight className="w-4 h-4" />
-          </Link>
+          </a>
         </div>
       </section>
     </div>

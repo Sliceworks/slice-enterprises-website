@@ -12,10 +12,10 @@ const divisionIcons: Record<string, React.ReactNode> = {
 };
 
 const stats = [
-  { label: "Divisions", value: "4" },
-  { label: "Active Projects", value: "47" },
-  { label: "Properties Listed", value: "120+" },
-  { label: "Enterprise Clients", value: "36" },
+  { label: "Verticals", value: "3" },
+  { label: "States Covered", value: "30+" },
+  { label: "Documentation", value: "100%" },
+  { label: "Direct Line", value: "24/7" },
 ];
 
 export function Home() {
@@ -43,33 +43,35 @@ export function Home() {
             className="text-foreground mb-6 max-w-4xl mx-auto"
             style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 700, lineHeight: 1.15 }}
           >
-            Structured Enterprise.
+            Secure Your
             <br />
-            <span className="text-gold">Engineered Scale.</span>
+            <span className="text-gold">Territory.</span>
           </h1>
           <p
             className="text-muted-foreground max-w-2xl mx-auto mb-10"
             style={{ fontSize: "17px", lineHeight: "1.8" }}
           >
-            A multi-division enterprise platform housing real estate, digital infrastructure,
-            media production, and publishing under one structured system.
+            Verified land banking across 30+ states. 100% Documentation Guarantee.
+            An operator-led enterprise built for execution across property, media, and opportunity.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              to="/about"
+              to="/verified-property"
               className="inline-flex items-center gap-2 bg-gold text-navy px-8 py-3 hover:bg-gold-light transition-colors"
               style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
             >
-              Explore the Enterprise
+              Explore Assets
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              to="/contact"
+            <a
+              href="https://wa.me/2347061455170?text=Hello%2C%20I%E2%80%99d%20like%20to%20speak%20directly%20regarding%20Slice%20Enterprises."
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border border-gold/30 text-foreground px-8 py-3 hover:border-gold/60 transition-colors"
               style={{ fontSize: "14px", fontWeight: 500, letterSpacing: "0.05em" }}
             >
-              Strategic Partnerships
-            </Link>
+              Direct Line
+            </a>
           </div>
         </div>
 
@@ -155,16 +157,16 @@ export function Home() {
             <div>
               <SectionHeading
                 label="THE ENTERPRISE"
-                title="Built for Structure. Engineered for Scale."
-                description="Slice Enterprises is not a portfolio of ventures — it is an engineered system. Each division operates within a unified framework designed for expansion, operational efficiency, and long-term institutional stability."
+                title="Operator-Led. Verification-First."
+                description="Slice Enterprises is an operator-led studio built for execution. We verify, structure, and deliver across multiple verticals — property, media, and opportunity — using documentation-first workflows and accountable delivery."
                 align="left"
               />
               <div className="mt-10 space-y-4">
                 {[
-                  "Modular division architecture",
-                  "Centralized operational framework",
-                  "Scalable infrastructure design",
-                  "Cross-division resource sharing",
+                  "Documentation-first workflows",
+                  "Verification-first operations",
+                  "Structured delivery and execution",
+                  "Multi-vertical scalable systems",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
                     <div className="w-1.5 h-1.5 bg-gold shrink-0" />
@@ -209,22 +211,24 @@ export function Home() {
             className="text-foreground mb-6 max-w-2xl mx-auto"
             style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 600, lineHeight: 1.3 }}
           >
-            Strategic Collaborations. Institutional Alliances. Developer Partnerships.
+            Strategic Collaborations &amp; Enterprise Partnerships
           </h2>
           <p
             className="text-muted-foreground max-w-xl mx-auto mb-10"
             style={{ fontSize: "15px", lineHeight: "1.8" }}
           >
-            Slice Enterprises welcomes strategic partnerships that align with our operational standards and long-term vision.
+            If you value verification, clarity, and delivery, we should talk.
           </p>
-          <Link
-            to="/contact"
+          <a
+            href="https://wa.me/2347061455170?text=Hello%2C%20I%E2%80%99d%20like%20to%20discuss%20partnership%20opportunities%20with%20Slice%20Enterprises."
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-gold text-navy px-8 py-3 hover:bg-gold-light transition-colors"
             style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
           >
-            Submit a Proposal
+            Partner With Us
             <ArrowRight className="w-4 h-4" />
-          </Link>
+          </a>
         </div>
       </section>
     </div>

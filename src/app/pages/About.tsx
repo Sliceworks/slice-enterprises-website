@@ -8,26 +8,23 @@ import { IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
 const milestones = [
-  { year: "Foundation", description: "Slice Enterprises established as a structured multi-division holding company." },
-  { year: "Real Estate", description: "Verified Property division launched with institutional-grade listing and transaction systems." },
-  { year: "Digital", description: "Vision Web Builders deployed, providing enterprise software and infrastructure solutions." },
-  { year: "Media", description: "The Kreative's Hub launched, consolidating creative services under one production umbrella." },
-  { year: "Publishing", description: "The Rules Podcast launched as an intellectual publishing and discourse platform." },
-  { year: "Expansion", description: "Continued scaling across all divisions with AI integration and international market entry planned." },
+  { year: "Discover", description: "We clarify scope, constraints, timeline, and outcomes." },
+  { year: "Verify", description: "We validate inputs, documentation, and decision-critical details." },
+  { year: "Execute", description: "We deliver with milestones, owners, and quality control." },
+  { year: "Support", description: "We maintain continuity after delivery when needed." },
 ];
 
 const divisions = [
-  { name: "Verified Property", icon: <Building2 className="w-5 h-5" />, description: "Real estate acquisition, investment, and transaction management.", color: "gold" },
-  { name: "Vision Web Builders", icon: <Globe className="w-5 h-5" />, description: "Enterprise digital infrastructure, software, and automation.", color: "blue" },
-  { name: "The Kreative's Hub", icon: <Music className="w-5 h-5" />, description: "Media production, artist development, and creative services.", color: "gold" },
-  { name: "The Rules Podcast", icon: <BookOpen className="w-5 h-5" />, description: "Intellectual publishing, strategic discourse, and content.", color: "gold" },
+  { name: "Verified Property", icon: <Building2 className="w-5 h-5" />, description: "Documentation-first property sourcing and advisory support. Verification, traceability, and clear decision-making.", color: "gold" },
+  { name: "Media & Production", icon: <Music className="w-5 h-5" />, description: "Audio, video, and content execution — from planning to delivery — built for quality and consistency.", color: "gold" },
+  { name: "Young Dreamers", icon: <BookOpen className="w-5 h-5" />, description: "Opportunity infrastructure for the next generation — direction, access, and real pathways to execution.", color: "gold" },
 ];
 
 const values = [
-  { icon: <Target className="w-6 h-6" />, title: "Strategic Precision", description: "Every decision is made with long-term structural impact in mind. We don't chase trends — we build systems." },
-  { icon: <Layers className="w-6 h-6" />, title: "Modular Architecture", description: "Our enterprise is designed for expansion. Each division operates independently while contributing to the whole." },
-  { icon: <TrendingUp className="w-6 h-6" />, title: "Compounding Growth", description: "We invest in infrastructure that compounds. Assets that appreciate, systems that scale, and relationships that deepen." },
-  { icon: <Shield className="w-6 h-6" />, title: "Institutional Integrity", description: "Trust is engineered through transparency, consistency, and operational excellence across every division." },
+  { icon: <Target className="w-6 h-6" />, title: "Documentation & Clarity", description: "If it can't be verified, it can't be trusted. We lead with documentation in every engagement." },
+  { icon: <Layers className="w-6 h-6" />, title: "Verification-First", description: "We reduce ambiguity before commitments are made. Every input is validated before execution." },
+  { icon: <TrendingUp className="w-6 h-6" />, title: "Quality Control & Timelines", description: "Delivery is reviewed, not assumed. Every output has an owner and a date." },
+  { icon: <Shield className="w-6 h-6" />, title: "Discretion & Partnership-Ready", description: "We handle work with privacy and restraint, and structure everything to be scalable and collaborative." },
 ];
 
 export function About() {
@@ -54,12 +51,12 @@ export function About() {
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            Structured for Scale.
-            <span className="text-gold"> Built for Legacy.</span>
+            An operator-led studio
+            <span className="text-gold"> built for execution.</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Slice Enterprises is a multi-division holding company engineered for long-term institutional impact
-            across real estate, technology, media, and publishing.
+            We verify, structure, and deliver across multiple verticals — property, media, and
+            opportunity — using documentation-first workflows and accountable delivery.
           </p>
         </div>
       </section>
@@ -90,24 +87,25 @@ export function About() {
                 className="text-foreground mb-4"
                 style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 600, lineHeight: 1.2 }}
               >
-                Founder & Chief Executive
+                Michael Onovo
               </h2>
-              <div className="w-12 h-0.5 bg-gold mb-6" />
+              <div className="w-12 h-0.5 bg-gold mb-2" />
+              <p className="text-gold mb-6" style={{ fontSize: "14px", fontWeight: 500, letterSpacing: "0.05em" }}>
+                Operator / Product &amp; Strategy
+              </p>
               <div className="space-y-4 text-muted-foreground" style={{ fontSize: "15px", lineHeight: "1.8" }}>
                 <p>
-                  Slice Enterprises was founded with a singular vision: to build an enterprise ecosystem
-                  where multiple industries operate under unified strategic governance, shared infrastructure,
-                  and compounding institutional value.
+                  Leads execution across Slice verticals with a focus on verification-first
+                  operations, structured delivery, and scalable systems.
                 </p>
                 <p>
-                  The founder's approach rejects short-term opportunism in favor of structural engineering —
-                  building divisions that function as load-bearing pillars in a larger architectural system.
-                  Each division was conceived not as a standalone venture, but as a strategic node in an
-                  expanding enterprise network.
+                  Slice was founded with a singular vision: to build an enterprise ecosystem
+                  where multiple verticals operate under unified strategic governance, shared infrastructure,
+                  and accountable delivery.
                 </p>
                 <p>
-                  The long-term vision extends beyond current operations into international expansion,
-                  AI-integrated systems, institutional partnerships, and generational wealth architecture.
+                  The approach rejects short-term opportunism in favor of documentation-led workflows —
+                  building verticals that function as load-bearing pillars in a larger architectural system.
                 </p>
               </div>
             </div>
@@ -146,9 +144,9 @@ export function About() {
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            label="STRUCTURE"
-            title="Enterprise Architecture"
-            description="Four operational divisions, each serving a distinct market while sharing centralized infrastructure, brand equity, and strategic direction."
+            label="OUR VERTICALS"
+            title="Focused Work Across Three Tracks"
+            description="Each vertical is run with the same operating standard: clarity, verification, and delivery."
           />
 
           <div className="mt-16 space-y-4">
@@ -176,9 +174,9 @@ export function About() {
       <section className="py-20 md:py-28 bg-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            label="TRAJECTORY"
-            title="Expansion Roadmap"
-            description="A structured timeline of enterprise development, from foundation through current operations to planned expansion."
+            label="THE OPERATING MODEL"
+            title="A Simple Process That Reduces Risk"
+            description="We don't rely on vibes. We rely on documentation, milestones, and accountable delivery."
           />
 
           <div className="mt-16 relative">
@@ -219,20 +217,21 @@ export function About() {
             className="text-foreground mb-6"
             style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 600, lineHeight: 1.3 }}
           >
-            Ready to Engage?
+            Ready to Work with Slice?
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto mb-10" style={{ fontSize: "15px", lineHeight: "1.8" }}>
-            Whether you're seeking services, exploring partnerships, or investigating investment opportunities —
-            connect with the enterprise.
+            If you value verification, clarity, and delivery, we should talk.
           </p>
-          <Link
-            to="/contact"
+          <a
+            href="https://wa.me/2347061455170?text=Hello%2C%20I%E2%80%99d%20like%20to%20speak%20directly%20regarding%20Slice%20Enterprises."
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-gold text-navy px-8 py-3 hover:bg-gold-light transition-colors"
             style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
           >
-            Contact Us
+            Start a Conversation
             <ArrowRight className="w-4 h-4" />
-          </Link>
+          </a>
         </div>
       </section>
     </div>

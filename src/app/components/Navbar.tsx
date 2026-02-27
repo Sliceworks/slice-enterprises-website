@@ -4,8 +4,7 @@ import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { name: "Verified Property", path: "/verified-property" },
-  { name: "Vision Web Builders", path: "/vision-web-builders" },
-  { name: "The Kreative's Hub", path: "/kreatives-hub" },
+  { name: "Media & Production", path: "/kreatives-hub" },
   { name: "The Rules Podcast", path: "/rules-podcast" },
   { name: "About", path: "/about" },
   { name: "Contact", path: "/contact" },
