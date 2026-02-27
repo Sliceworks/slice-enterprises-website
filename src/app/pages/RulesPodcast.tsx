@@ -37,11 +37,12 @@ export function RulesPodcast() {
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            The Rules
-            <span className="text-gold"> Podcast</span>
+            Intellectual Publishing &
+            <span className="text-gold"> Strategic Discourse</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Conversations on leverage, wealth, and culture.
+            Long-form explorations of strategy, wealth architecture, ownership psychology,
+            and the structural mechanics of power and enterprise.
           </p>
         </div>
       </section>

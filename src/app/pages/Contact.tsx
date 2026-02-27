@@ -9,9 +9,10 @@ import { toast, Toaster } from "sonner";
 const branchOptions = [
   { value: "general", label: "General Inquiry", icon: <Mail className="w-4 h-4" /> },
   { value: "verified-property", label: "Verified Property", icon: <Building2 className="w-4 h-4" /> },
-  { value: "media-production", label: "Media & Production", icon: <Music className="w-4 h-4" /> },
-  { value: "young-dreamers", label: "Young Dreamers", icon: <BookOpen className="w-4 h-4" /> },
-  { value: "partnerships", label: "Partnerships", icon: <Handshake className="w-4 h-4" /> },
+  { value: "vision-web-builders", label: "Vision Web Builders", icon: <Globe className="w-4 h-4" /> },
+  { value: "kreatives-hub", label: "The Kreative's Hub", icon: <Music className="w-4 h-4" /> },
+  { value: "rules-podcast", label: "The Rules Podcast", icon: <BookOpen className="w-4 h-4" /> },
+  { value: "partnerships", label: "Strategic Partnerships", icon: <Handshake className="w-4 h-4" /> },
 ];
 
 const partnershipTypes = [
@@ -60,12 +61,12 @@ export function Contact() {
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            Contact
-            <span className="text-gold"> Slice Enterprises</span>
+            Connect With the
+            <span className="text-gold"> Enterprise</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Direct access to the team. Use Direct Line for time-sensitive matters,
-            or submit an inquiry below.
+            Route your inquiry directly to the appropriate division. All submissions are reviewed
+            and responded to within 24-48 business hours.
           </p>
         </div>
       </section>
@@ -83,21 +84,24 @@ export function Contact() {
                     <Mail className="w-4 h-4 text-gold mt-1 shrink-0" />
                     <div>
                       <p className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.05em" }}>EMAIL</p>
-                      <p className="text-foreground" style={{ fontSize: "14px" }}>hello@sliceenterprises.com</p>
+                      <p className="text-foreground" style={{ fontSize: "14px" }}>Sliceenterprises24@gmail.com</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-gold mt-1 shrink-0" />
                     <div>
-                      <p className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.05em" }}>DIRECT LINE (WHATSAPP)</p>
-                      <a href="https://wa.me/2347061455170" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-gold transition-colors" style={{ fontSize: "14px" }}>+234 706 145 5170</a>
+                      <p className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.05em" }}>PHONE</p>
+                      <p className="text-foreground" style={{ fontSize: "14px" }}>+234 (706) 145 5170</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-gold mt-1 shrink-0" />
                     <div>
-                      <p className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.05em" }}>PARTNERSHIPS</p>
-                      <p className="text-foreground" style={{ fontSize: "14px" }}>partnerships@sliceenterprises.com</p>
+                      <p className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.05em" }}>OFFICE</p>
+                      <p className="text-foreground" style={{ fontSize: "14px" }}>
+                        2nd Floor Polystar Mall Opposite All Saints Anglican Church Bus-stop,<br />
+                        After Shoprite Beside ECCIMA Building Enugu
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -108,10 +112,10 @@ export function Contact() {
                 <h3 className="text-foreground mb-4" style={{ fontSize: "16px", fontWeight: 600 }}>Division Contacts</h3>
                 <div className="space-y-3">
                   {[
-                    { name: "Verified Property", email: "property@sliceenterprises.com" },
-                    { name: "Media & Production", email: "media@sliceenterprises.com" },
-                    { name: "The Rules Podcast", email: "podcast@sliceenterprises.com" },
-                    { name: "Young Dreamers", email: "dreamers@sliceenterprises.com" },
+                    { name: "Verified Property", email: "Sliceenterprises24@gmail.com" },
+                    { name: "Vision Web Builders", email: "michaelonovo680@gmail.com" },
+                    { name: "The Kreative's Hub", email: "slicemusic23@gmail.com" },
+                    { name: "The Rules Podcast", email: "Sliceenterprises24@gmail.com" },
                   ].map((div) => (
                     <div key={div.name} className="flex items-center justify-between py-2 border-b border-gold/5 last:border-0">
                       <span className="text-muted-foreground" style={{ fontSize: "13px" }}>{div.name}</span>
@@ -240,16 +244,16 @@ export function Contact() {
               <SectionHeading
                 label="PARTNERSHIPS"
                 title="Strategic Engagement"
-                description="Slice Enterprises actively seeks institutional partnerships that align with our operational standards, strategic vision, and growth trajectory."
+                description="Slice Enterprises engages with institutions, developers, and capital partners aligned with our operational standards and long-term expansion framework."
                 align="left"
               />
 
               <div className="mt-10 space-y-6">
                 {[
-                  { title: "Strategic Collaborations", desc: "Joint ventures and operational partnerships with established enterprises." },
-                  { title: "Developer Partnerships", desc: "Technology partnerships for infrastructure development and integration projects." },
-                  { title: "Institutional Alliances", desc: "Long-term strategic alliances with institutional entities and organizations." },
-                  { title: "Investment Inquiries", desc: "Structured investment opportunities across our division portfolio." },
+                  { title: "Strategic Collaborations", desc: "Joint ventures and structured operating partnerships with established enterprises across real estate, media, and digital infrastructure." },
+                  { title: "Institutional Alliances", desc: "Long-term alliances with corporate, governmental, and organizational entities aligned with structured growth objectives." },
+                  { title: "Developer Partnerships", desc: "Execution partnerships for project development, system deployment, and technical infrastructure initiatives." },
+                  { title: "Investment Inquiries", desc: "Structured capital participation opportunities across our multi-division portfolio." },
                 ].map((item) => (
                   <div key={item.title} className="flex items-start gap-4">
                     <div className="w-1.5 h-1.5 bg-gold shrink-0 mt-2" />

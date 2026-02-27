@@ -61,8 +61,8 @@ export function VisionWebBuilders() {
             <span className="text-tech-blue"> Engineering</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Enterprise-grade digital solutions engineered for performance, scalability, and operational efficiency.
-            From web applications to AI-ready automation systems.
+            Vision Web Builders designs and deploys structured web systems and scalable
+            digital infrastructure that power organization and enterprise operations.
           </p>
           <a
             href="#quote"

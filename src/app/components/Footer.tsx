@@ -3,14 +3,14 @@ import { Link } from "react-router";
 const footerLinks = {
   divisions: [
     { name: "Verified Property", path: "/verified-property" },
-    { name: "Media & Production", path: "/kreatives-hub" },
+    { name: "Vision Web Builders", path: "/vision-web-builders" },
+    { name: "The Kreative's Hub", path: "/kreatives-hub" },
     { name: "The Rules Podcast", path: "/rules-podcast" },
   ],
   company: [
     { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" },
     { name: "Partnerships", path: "/contact#partnerships" },
-    { name: "Young Dreamers", path: "/kreatives-hub#young-dreamers" },
   ],
 };
 
@@ -30,14 +30,14 @@ export function Footer() {
               </span>
             </div>
             <p className="text-muted-foreground max-w-xs" style={{ fontSize: "14px", lineHeight: "1.7" }}>
-              Operator-led. Verification-first. Built to scale.
+              A multi-division enterprise platform operating across real estate, media, and digital infrastructure.
             </p>
           </div>
 
           {/* Divisions */}
           <div>
             <h4 className="text-gold tracking-widest mb-6" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.15em" }}>
-              VERTICALS
+              DIVISIONS
             </h4>
             <ul className="space-y-3">
               {footerLinks.divisions.map((link) => (
@@ -74,7 +74,7 @@ export function Footer() {
             </ul>
             <div className="mt-8">
               <p className="text-muted-foreground" style={{ fontSize: "13px" }}>
-                hello@sliceenterprises.com
+                Sliceenterprises24@gmail.com
               </p>
             </div>
           </div>
@@ -85,7 +85,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} Slice Enterprises. All rights reserved.
           </p>
           <p className="text-muted-foreground/60" style={{ fontSize: "12px", letterSpacing: "0.1em" }}>
-            OPERATOR-LED. VERIFICATION-FIRST. BUILT TO SCALE.
+           ACCESS. LEGACY. FREEDOM.
           </p>
         </div>
       </div>

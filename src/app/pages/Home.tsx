@@ -12,10 +12,10 @@ const divisionIcons: Record<string, React.ReactNode> = {
 };
 
 const stats = [
-  { label: "Verticals", value: "3" },
-  { label: "States Covered", value: "30+" },
-  { label: "Documentation", value: "100%" },
-  { label: "Direct Line", value: "24/7" },
+  { label: "Divisions", value: "4" },
+  { label: "Active Projects", value: "47" },
+  { label: "Properties Listed", value: "120+" },
+  { label: "Enterprise Clients", value: "36" },
 ];
 
 export function Home() {
@@ -43,35 +43,33 @@ export function Home() {
             className="text-foreground mb-6 max-w-4xl mx-auto"
             style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 700, lineHeight: 1.15 }}
           >
-            Secure Your
+            Structured Enterprise.
             <br />
-            <span className="text-gold">Territory.</span>
+            <span className="text-gold">Engineered Scale.</span>
           </h1>
           <p
             className="text-muted-foreground max-w-2xl mx-auto mb-10"
             style={{ fontSize: "17px", lineHeight: "1.8" }}
           >
-            Verified land banking across 30+ states. 100% Documentation Guarantee.
-            An operator-led enterprise built for execution across property, media, and opportunity.
+            A multi-division infrastructure company building digital systems, structuring real assets,
+            and operating creative platforms under one controlled framework.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              to="/verified-property"
+              to="/about"
               className="inline-flex items-center gap-2 bg-gold text-navy px-8 py-3 hover:bg-gold-light transition-colors"
               style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
             >
-              Explore Assets
+              You're Welcome
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <a
-              href="https://wa.me/2347061455170?text=Hello%2C%20I%E2%80%99d%20like%20to%20speak%20directly%20regarding%20Slice%20Enterprises."
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-2 border border-gold/30 text-foreground px-8 py-3 hover:border-gold/60 transition-colors"
               style={{ fontSize: "14px", fontWeight: 500, letterSpacing: "0.05em" }}
             >
-              Direct Line
-            </a>
+              Strategic Partnerships
+            </Link>
           </div>
         </div>
 
@@ -103,7 +101,7 @@ export function Home() {
           <SectionHeading
             label="DIVISIONS"
             title="Four Pillars of Enterprise"
-            description="Each division operates with strategic autonomy while contributing to the unified enterprise ecosystem. Access any division directly."
+            description="Four operating divisions structured to build, transact, produce, and publish. Each engineered for performance and long-term scalability. Select a division to explore its capabilities."
           />
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -157,16 +155,16 @@ export function Home() {
             <div>
               <SectionHeading
                 label="THE ENTERPRISE"
-                title="Operator-Led. Verification-First."
-                description="Slice Enterprises is an operator-led studio built for execution. We verify, structure, and deliver across multiple verticals — property, media, and opportunity — using documentation-first workflows and accountable delivery."
+                title="Built for Structure. Engineered for Scale."
+                description="A multi-venture holding ecosystem operating across real estate, media, creative production, and digital systems — all structured under one strategic framework."
                 align="left"
               />
               <div className="mt-10 space-y-4">
                 {[
-                  "Documentation-first workflows",
-                  "Verification-first operations",
-                  "Structured delivery and execution",
-                  "Multi-vertical scalable systems",
+                  "Modular division architecture",
+                  "Centralized operational framework",
+                  "Scalable infrastructure design",
+                  "Cross-division resource integration",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
                     <div className="w-1.5 h-1.5 bg-gold shrink-0" />
@@ -211,24 +209,22 @@ export function Home() {
             className="text-foreground mb-6 max-w-2xl mx-auto"
             style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 600, lineHeight: 1.3 }}
           >
-            Strategic Collaborations &amp; Enterprise Partnerships
+            Strategic Collaborations. Institutional Alliances. Development Partnerships.
           </h2>
           <p
             className="text-muted-foreground max-w-xl mx-auto mb-10"
             style={{ fontSize: "15px", lineHeight: "1.8" }}
           >
-            If you value verification, clarity, and delivery, we should talk.
+            Slice Enterprises partners with organizations, developers, and institutions that meet our standards for execution, integrity, and scalable growth.
           </p>
-          <a
-            href="https://wa.me/2347061455170?text=Hello%2C%20I%E2%80%99d%20like%20to%20discuss%20partnership%20opportunities%20with%20Slice%20Enterprises."
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/contact"
             className="inline-flex items-center gap-2 bg-gold text-navy px-8 py-3 hover:bg-gold-light transition-colors"
             style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
           >
-            Partner With Us
+            Submit a Proposal
             <ArrowRight className="w-4 h-4" />
-          </a>
+          </Link>
         </div>
       </section>
     </div>
