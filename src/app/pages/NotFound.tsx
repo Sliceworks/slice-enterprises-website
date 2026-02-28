@@ -15,7 +15,7 @@ export function NotFound() {
         </p>
         <Link
           to="/"
-          className="inline-flex items-center gap-2 bg-gold text-navy px-8 py-3 hover:bg-gold-light transition-colors"
+          className="inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
           style={{ fontSize: "14px", fontWeight: 600 }}
         >
           <ArrowLeft className="w-4 h-4" />

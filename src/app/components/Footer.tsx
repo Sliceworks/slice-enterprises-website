@@ -21,10 +21,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-8 h-8 bg-gold flex items-center justify-center">
-                <span className="text-navy tracking-wider" style={{ fontSize: "12px", fontWeight: 700 }}>SE</span>
-              </div>
+            <div className="flex items-center gap-1.5 mb-6">
+              <img
+                src="/logo.png"
+                alt="Slice Enterprises"
+                className="w-11 h-11 object-contain"
+              />
               <span className="text-foreground tracking-widest" style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.15em" }}>
                 SLICE ENTERPRISES
               </span>

@@ -283,7 +283,7 @@ export function KreativesHub() {
                 />
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 bg-gold text-navy py-3 hover:bg-gold-light transition-colors"
+                  className="w-full flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 hover:bg-gold-light transition-colors"
                   style={{ fontSize: "14px", fontWeight: 600 }}
                 >
                   Submit Access Request
@@ -357,7 +357,7 @@ export function KreativesHub() {
             </div>
             <button
               type="submit"
-              className="flex items-center gap-2 bg-gold text-navy px-10 py-3 hover:bg-gold-light transition-colors"
+              className="flex items-center gap-2 bg-gold text-navy-brand px-10 py-3 hover:bg-gold-light transition-colors"
               style={{ fontSize: "14px", fontWeight: 600 }}
             >
               <Send className="w-4 h-4" />

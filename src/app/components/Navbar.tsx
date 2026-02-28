@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navLinks = [
   { name: "Verified Property", path: "/verified-property" },
@@ -20,12 +21,14 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 shrink-0">
-            <div className="w-8 h-8 bg-gold flex items-center justify-center">
-              <span className="text-navy tracking-wider" style={{ fontSize: "12px", fontWeight: 700 }}>SE</span>
-            </div>
+          <Link to="/" className="flex items-center gap-1.5 shrink-0">
+            <img
+              src="/logo.png"
+              alt="Slice Enterprises"
+              className="w-11 h-11 object-contain"
+            />
             <div className="hidden sm:block">
-              <span className="text-foreground tracking-widest" style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.15em" }}>
+              <span className="text-foreground tracking-widest" style={{ fontSize: "15px", fontWeight: 700, letterSpacing: "0.15em" }}>
                 SLICE ENTERPRISES
               </span>
             </div>
@@ -47,15 +50,20 @@ export function Navbar() {
                 {link.name}
               </Link>
             ))}
+            <div className="w-px h-5 bg-gold/15 mx-2" />
+            <ThemeToggle />
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-muted-foreground hover:text-foreground transition-colors"
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          <div className="flex items-center gap-1 lg:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 

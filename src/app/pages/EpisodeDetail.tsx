@@ -99,7 +99,7 @@ export function EpisodeDetail() {
           <div className="bg-charcoal border border-gold/10 p-6 mb-10">
             <div className="flex items-center gap-4">
               <button className="w-12 h-12 bg-gold flex items-center justify-center shrink-0 hover:bg-gold-light transition-colors">
-                <svg viewBox="0 0 24 24" className="w-5 h-5 text-navy fill-current">
+                <svg viewBox="0 0 24 24" className="w-5 h-5 text-navy-brand fill-current">
                   <polygon points="5 3 19 12 5 21 5 3" />
                 </svg>
               </button>

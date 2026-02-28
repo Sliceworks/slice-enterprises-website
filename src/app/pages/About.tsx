@@ -17,10 +17,10 @@ const milestones = [
 ];
 
 const divisions = [
-  { name: "Verified Property", icon: <Building2 className="w-5 h-5" />, description: "Structured land acquisition and investment under defined governance standards.", color: "gold" },
-  { name: "Vision Web Builders", icon: <Globe className="w-5 h-5" />, description: "Enterprise digital infrastructure and scalable system development.", color: "blue" },
-  { name: "The Kreative's Hub", icon: <Music className="w-5 h-5" />, description: "Integrated media production and brand content systems.", color: "gold" },
-  { name: "The Rules Podcast", icon: <BookOpen className="w-5 h-5" />, description: "Strategic discourse and long-form intellectual platforms.", color: "gold" },
+  { name: "Verified Property", icon: <Building2 className="w-5 h-5" />, description: "Structured land acquisition and investment under defined governance standards.", color: "gold", path: "/verified-property" },
+  { name: "Vision Web Builders", icon: <Globe className="w-5 h-5" />, description: "Enterprise digital infrastructure and scalable system development.", color: "blue", path: "/vision-web-builders" },
+  { name: "The Kreative's Hub", icon: <Music className="w-5 h-5" />, description: "Integrated media production and brand content systems.", color: "gold", path: "/kreatives-hub" },
+  { name: "The Rules Podcast", icon: <BookOpen className="w-5 h-5" />, description: "Strategic discourse and long-form intellectual platforms.", color: "gold", path: "/rules-podcast" },
 ];
 
 const values = [
@@ -146,19 +146,24 @@ export function About() {
 
           <div className="mt-16 space-y-4">
             {divisions.map((div) => (
-              <div key={div.name} className="flex items-center gap-6 bg-charcoal border border-gold/10 p-6 md:p-8">
-                <div className={`p-3 ${div.color === "blue" ? "bg-tech-blue/10 text-tech-blue" : "bg-gold/10 text-gold"} shrink-0`}>
+              <div key={div.name} className="flex items-center gap-6 bg-charcoal border border-gold/10 p-6 md:p-8 group group-hover:border-gold/30 transition-all duration-300">
+                <Link
+                  to={div.path}
+                  className={`p-3 ${div.color === "blue" ? "bg-tech-blue/10 text-tech-blue" : "bg-gold/10 text-gold"} shrink-0 transition-all duration-300 hover:scale-110 hover:bg-gold/20`}
+                >
                   {div.icon}
-                </div>
+                </Link>
                 <div className="flex-1 min-w-0">
                   <h3 className="text-foreground" style={{ fontSize: "16px", fontWeight: 600 }}>
-                    {div.name}
+                    <Link to={div.path} className="hover:text-gold transition-colors duration-300">
+                      {div.name}
+                    </Link>
                   </h3>
                   <p className="text-muted-foreground mt-1" style={{ fontSize: "14px" }}>
                     {div.description}
                   </p>
                 </div>
-                <div className={`w-2 h-2 shrink-0 ${div.color === "blue" ? "bg-tech-blue" : "bg-gold"}`} />
+                <div className={`w-2 h-2 shrink-0 ${div.color === "blue" ? "bg-tech-blue" : "bg-gold"} group-hover:scale-150 transition-transform duration-500`} />
               </div>
             ))}
           </div>
@@ -220,7 +225,7 @@ export function About() {
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-gold text-navy px-8 py-3 hover:bg-gold-light transition-colors"
+            className="inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
             style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
           >
             Contact Us

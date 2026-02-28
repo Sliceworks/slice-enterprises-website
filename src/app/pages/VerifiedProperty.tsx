@@ -170,7 +170,7 @@ export function VerifiedProperty() {
           />
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 mt-10 bg-gold text-navy px-8 py-3 hover:bg-gold-light transition-colors"
+            className="inline-flex items-center gap-2 mt-10 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
             style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
           >
             Submit Inquiry

@@ -57,7 +57,7 @@ export function Home() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 bg-gold text-navy px-8 py-3 hover:bg-gold-light transition-colors"
+              className="inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
               style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
             >
               You're Welcome
@@ -219,7 +219,7 @@ export function Home() {
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-gold text-navy px-8 py-3 hover:bg-gold-light transition-colors"
+            className="inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
             style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
           >
             Submit a Proposal

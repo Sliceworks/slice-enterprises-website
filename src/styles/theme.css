@@ -2,6 +2,11 @@
 
 :root {
   --font-size: 16px;
+
+  /* Surface colors (theme-aware) */
+  --surface-navy: #0B0F19;
+  --surface-charcoal: #111827;
+
   --background: #0B0F19;
   --foreground: #F9FAFB;
   --card: #111827;
@@ -38,6 +43,47 @@
   --sidebar-accent: #1F2937;
   --sidebar-accent-foreground: #F9FAFB;
   --sidebar-border: rgba(198, 167, 94, 0.15);
+  --sidebar-ring: #C6A75E;
+}
+
+/* ──── Light mode overrides ──── */
+:root.light {
+  --surface-navy: #FAFAF7;
+  --surface-charcoal: #F0EDE6;
+
+  --background: #FAFAF7;
+  --foreground: #111827;
+  --card: #F0EDE6;
+  --card-foreground: #111827;
+  --popover: #FFFFFF;
+  --popover-foreground: #111827;
+  --primary: #C6A75E;
+  --primary-foreground: #0B0F19;
+  --secondary: #E8E4DB;
+  --secondary-foreground: #111827;
+  --muted: #E8E4DB;
+  --muted-foreground: #5C574F;
+  --accent: #C6A75E;
+  --accent-foreground: #0B0F19;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(198, 167, 94, 0.22);
+  --input: transparent;
+  --input-background: #F0EDE6;
+  --switch-background: #D6D1C7;
+  --ring: #C6A75E;
+  --chart-1: #C6A75E;
+  --chart-2: #2563EB;
+  --chart-3: #6B7280;
+  --chart-4: #111827;
+  --chart-5: #D6D1C7;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #111827;
+  --sidebar-primary: #C6A75E;
+  --sidebar-primary-foreground: #0B0F19;
+  --sidebar-accent: #F0EDE6;
+  --sidebar-accent-foreground: #111827;
+  --sidebar-border: rgba(198, 167, 94, 0.22);
   --sidebar-ring: #C6A75E;
 }
 
@@ -80,8 +126,9 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-navy: #0B0F19;
-  --color-charcoal: #111827;
+  --color-navy: var(--surface-navy);
+  --color-charcoal: var(--surface-charcoal);
+  --color-navy-brand: #0B0F19;
   --color-gold: #C6A75E;
   --color-gold-light: #D4BA7A;
   --color-gold-dark: #A88B3D;
@@ -97,6 +144,7 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   html {

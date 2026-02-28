@@ -259,7 +259,7 @@ export function PropertyDetail() {
                     />
                     <button
                       type="submit"
-                      className="w-full flex items-center justify-center gap-2 bg-gold text-navy py-3 hover:bg-gold-light transition-colors"
+                      className="w-full flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 hover:bg-gold-light transition-colors"
                       style={{ fontSize: "14px", fontWeight: 600 }}
                     >
                       <Send className="w-4 h-4" />
