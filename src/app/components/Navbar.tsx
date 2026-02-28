@@ -28,7 +28,7 @@ export function Navbar() {
               className="w-11 h-11 object-contain"
             />
             <div className="hidden sm:block">
-              <span className="text-foreground tracking-widest" style={{ fontSize: "15px", fontWeight: 700, letterSpacing: "0.15em" }}>
+              <span className="text-foreground tracking-widest" style={{ fontSize: "14.5px", fontWeight: 650, letterSpacing: "0.15em" }}>
                 SLICE ENTERPRISES
               </span>
             </div>
