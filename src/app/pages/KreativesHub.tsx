@@ -4,6 +4,7 @@ import {
   Building2, FileText, Film, Camera, ArrowRight, Send, Sparkles,
 } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
+import { SEO } from "../components/SEO";
 import { kreativeServices, portfolioItems, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { toast, Toaster } from "sonner";
@@ -25,9 +26,6 @@ export function KreativesHub() {
   const [requestForm, setRequestForm] = useState({
     name: "", email: "", service: "", description: "",
   });
-  const [dreamersForm, setDreamersForm] = useState({
-    name: "", email: "", age: "", interest: "", message: "",
-  });
 
   const handleProjectRequest = (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,22 +33,21 @@ export function KreativesHub() {
     setRequestForm({ name: "", email: "", service: "", description: "" });
   };
 
-  const handleDreamersRequest = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast.success("Young Dreamers access request submitted. We'll review and respond shortly.");
-    setDreamersForm({ name: "", email: "", age: "", interest: "", message: "" });
-  };
-
   return (
     <div>
       <Toaster position="top-right" theme="dark" />
+      <SEO
+        title="Professional Music & Media Production Studio | The Kreative's Hub – Slice Enterprises"
+        description="The Kreative's Hub is a professional music production studio and commercial media production company delivering audio engineering services, brand content production, and artist development for funded artists and commercial brands."
+        canonical="/kreatives-hub"
+      />
 
       {/* Hero */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
             src={IMAGES.studio}
-            alt="The Kreative's Hub"
+            alt="The Kreative's Hub — professional music production and media engineering studio"
             className="w-full h-full object-cover opacity-15"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
@@ -66,12 +63,12 @@ export function KreativesHub() {
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            Media Production &
-            <span className="text-gold"> Creative Services</span>
+            Professional Music &
+            <span className="text-gold"> Media Production</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Kreative Hub delivers structured media solutions across music production, visual storytelling, and  
-            audio engineering — supporting artists, brands, and long-form content platforms.
+            A brand-focused music production studio and commercial audio production company delivering
+            audio engineering services, podcast production, and creative brand development for artists and commercial clients.
           </p>
         </div>
       </section>
@@ -81,8 +78,8 @@ export function KreativesHub() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="SERVICES"
-            title="Creative Capabilities"
-            description="Comprehensive production, branding, and media execution services delivered with operational structure and measurable standards."
+            title="Brand & Commercial Production Capabilities"
+            description="Media production for businesses, brand content production, audio engineering services, and creative strategy — delivered with operational structure and measurable standards."
           />
 
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
@@ -152,7 +149,7 @@ export function KreativesHub() {
               <div className="aspect-[4/3] overflow-hidden">
                 <ImageWithFallback
                   src={IMAGES.filmProduction}
-                  alt="Production capabilities"
+                  alt="Professional media production equipment and studio infrastructure at The Kreative's Hub"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -161,8 +158,8 @@ export function KreativesHub() {
             <div>
               <SectionHeading
                 label="INFRASTRUCTURE"
-                title="Production Capabilities"
-                description="Our production infrastructure supports projects from concept to completion, backed by industry-standard equipment and experienced professionals."
+                title="Studio & Recording Infrastructure"
+                description="Professional recording studio services and production infrastructure supporting projects from concept to completion — backed by industry-standard equipment and experienced engineers."
                 align="left"
               />
               <div className="mt-8 space-y-4">
@@ -207,7 +204,7 @@ export function KreativesHub() {
               </h2>
               <div className="w-12 h-0.5 bg-gold mb-6" />
               <p className="text-muted-foreground mb-8" style={{ fontSize: "15px", lineHeight: "1.8" }}>
-                Young Dreamers is our dedicated development program for emerging young talent. We provide
+                Young Dreamers is our free dedicated development program for emerging young talent. We provide
                 mentorship, studio access, skill development workshops, and guided project experience to
                 help aspiring creatives build professional foundations.
               </p>
@@ -226,69 +223,28 @@ export function KreativesHub() {
               </div>
             </div>
 
-            {/* Access Request Form */}
-            <div className="bg-navy border border-gold/10 p-8">
-              <h3 className="text-foreground mb-6" style={{ fontSize: "18px", fontWeight: 600 }}>
+            {/* Access Request CTA */}
+            <div className="bg-navy border border-gold/10 p-8 flex flex-col justify-center">
+              <div className="p-3 bg-gold/10 text-gold w-fit mb-6">
+                <Sparkles className="w-6 h-6" />
+              </div>
+              <h3 className="text-foreground mb-4" style={{ fontSize: "18px", fontWeight: 600 }}>
                 Request Program Access
               </h3>
-              <form onSubmit={handleDreamersRequest} className="space-y-4">
-                <input
-                  type="text"
-                  value={dreamersForm.name}
-                  onChange={(e) => setDreamersForm({ ...dreamersForm, name: e.target.value })}
-                  placeholder="Full Name"
-                  required
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none"
-                  style={{ fontSize: "14px" }}
-                />
-                <input
-                  type="email"
-                  value={dreamersForm.email}
-                  onChange={(e) => setDreamersForm({ ...dreamersForm, email: e.target.value })}
-                  placeholder="Email Address"
-                  required
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none"
-                  style={{ fontSize: "14px" }}
-                />
-                <input
-                  type="text"
-                  value={dreamersForm.age}
-                  onChange={(e) => setDreamersForm({ ...dreamersForm, age: e.target.value })}
-                  placeholder="Age"
-                  required
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none"
-                  style={{ fontSize: "14px" }}
-                />
-                <select
-                  value={dreamersForm.interest}
-                  onChange={(e) => setDreamersForm({ ...dreamersForm, interest: e.target.value })}
-                  required
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none appearance-none"
-                  style={{ fontSize: "14px" }}
-                >
-                  <option value="">Area of Interest</option>
-                  <option value="music">Music Production</option>
-                  <option value="film">Film & Video</option>
-                  <option value="photography">Photography</option>
-                  <option value="performing">Performing Arts</option>
-                  <option value="writing">Writing & Script</option>
-                </select>
-                <textarea
-                  value={dreamersForm.message}
-                  onChange={(e) => setDreamersForm({ ...dreamersForm, message: e.target.value })}
-                  placeholder="Tell us about your creative goals..."
-                  rows={4}
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none resize-none"
-                  style={{ fontSize: "14px" }}
-                />
-                <button
-                  type="submit"
-                  className="w-full flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 hover:bg-gold-light transition-colors"
-                  style={{ fontSize: "14px", fontWeight: 600 }}
-                >
-                  Submit Access Request
-                </button>
-              </form>
+              <p className="text-muted-foreground mb-8" style={{ fontSize: "14px", lineHeight: "1.7" }}>
+                Interested in joining the Young Dreamers program? Fill out our short application form
+                and our team will review your submission and get back to you.
+              </p>
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSeRlUuYNcUCQXy5qvlycVMMxwcfZLlQwjq-Riyxem0At9IbFQ/viewform"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 px-8 hover:bg-gold-light transition-colors w-full sm:w-auto"
+                style={{ fontSize: "14px", fontWeight: 600 }}
+              >
+                Apply Now
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </div>
           </div>
         </div>

@@ -24,15 +24,17 @@ export function Footer() {
             <div className="flex items-center gap-1.5 mb-6">
               <img
                 src="/logo.png"
-                alt="Slice Enterprises"
+                alt="Slice Enterprises logo"
                 className="w-11 h-11 object-contain"
+                loading="eager"
+                decoding="async"
               />
               <span className="text-foreground tracking-widest" style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.15em" }}>
                 SLICE ENTERPRISES
               </span>
             </div>
             <p className="text-muted-foreground max-w-xs" style={{ fontSize: "14px", lineHeight: "1.7" }}>
-              A multi-division enterprise platform operating across real estate, media, and digital infrastructure.
+              An infrastructure-focused enterprise holding company operating across structured land investment, enterprise web development, professional music production, and strategic business publishing.
             </p>
           </div>
 

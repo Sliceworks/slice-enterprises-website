@@ -24,8 +24,11 @@ export function Navbar() {
           <Link to="/" className="flex items-center gap-1.5 shrink-0">
             <img
               src="/logo.png"
-              alt="Slice Enterprises"
+              alt="Slice Enterprises logo"
               className="w-11 h-11 object-contain"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
             />
             <div className="hidden sm:block">
               <span className="text-foreground tracking-widest" style={{ fontSize: "14.5px", fontWeight: 650, letterSpacing: "0.15em" }}>

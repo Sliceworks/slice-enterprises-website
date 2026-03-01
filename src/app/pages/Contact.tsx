@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
 import {
   Mail, Phone, MapPin, Send, Building2, Globe, Music,
-  BookOpen, Handshake, ArrowRight,
+  BookOpen, Handshake, ArrowRight, Loader2, CheckCircle2,
 } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
-import { toast, Toaster } from "sonner";
+import { SEO } from "../components/SEO";
 
 const branchOptions = [
   { value: "general", label: "General Inquiry", icon: <Mail className="w-4 h-4" /> },
@@ -24,29 +24,16 @@ const partnershipTypes = [
 ];
 
 export function Contact() {
-  const [contactForm, setContactForm] = useState({
-    name: "", email: "", phone: "", branch: "", subject: "", message: "",
-  });
-  const [partnerForm, setPartnerForm] = useState({
-    name: "", organization: "", email: "", type: "", description: "",
-  });
-
-  const handleContactSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const branchLabel = branchOptions.find(b => b.value === contactForm.branch)?.label || "General";
-    toast.success(`Inquiry routed to ${branchLabel}. We'll respond within 24-48 hours.`);
-    setContactForm({ name: "", email: "", phone: "", branch: "", subject: "", message: "" });
-  };
-
-  const handlePartnerSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast.success("Partnership proposal received. Our strategic team will review and respond.");
-    setPartnerForm({ name: "", organization: "", email: "", type: "", description: "" });
-  };
+  const [contactState, handleContactSubmit] = useForm("mnjbyael");
+  const [partnerState, handlePartnerSubmit] = useForm("maqdzwrz");
 
   return (
     <div>
-      <Toaster position="top-right" theme="dark" />
+      <SEO
+        title="Contact & Strategic Partnerships | Slice Enterprises"
+        description="Connect with Slice Enterprises for strategic partnerships, investment inquiries, and enterprise collaboration across all divisions."
+        canonical="/contact"
+      />
 
       {/* Hero */}
       <section className="py-20 md:py-28">
@@ -135,6 +122,16 @@ export function Contact() {
                 </p>
 
                 <form onSubmit={handleContactSubmit} className="space-y-6">
+                  {contactState.succeeded ? (
+                    <div className="flex flex-col items-center justify-center py-16 text-center">
+                      <CheckCircle2 className="w-12 h-12 text-gold mb-4" />
+                      <h4 className="text-foreground mb-2" style={{ fontSize: "18px", fontWeight: 600 }}>Inquiry Submitted</h4>
+                      <p className="text-muted-foreground" style={{ fontSize: "14px" }}>
+                        We'll respond within 24–48 business hours.
+                      </p>
+                    </div>
+                  ) : (
+                  <>
                   {/* Branch Selection */}
                   <div>
                     <label className="block text-muted-foreground mb-3" style={{ fontSize: "13px", fontWeight: 500 }}>
@@ -142,20 +139,22 @@ export function Contact() {
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {branchOptions.map((branch) => (
-                        <button
+                        <label
                           key={branch.value}
-                          type="button"
-                          onClick={() => setContactForm({ ...contactForm, branch: branch.value })}
-                          className={`flex items-center gap-2 px-4 py-3 border transition-colors text-left ${
-                            contactForm.branch === branch.value
-                              ? "border-gold bg-gold/10 text-gold"
-                              : "border-gold/10 text-muted-foreground hover:text-foreground hover:border-gold/30"
-                          }`}
+                          className={`flex items-center gap-2 px-4 py-3 border transition-colors text-left cursor-pointer`}
                           style={{ fontSize: "13px", fontWeight: 500 }}
                         >
-                          {branch.icon}
-                          <span className="truncate">{branch.label}</span>
-                        </button>
+                          <input
+                            type="radio"
+                            name="branch"
+                            value={branch.label}
+                            className="sr-only peer"
+                          />
+                          <span className="flex items-center gap-2 peer-checked:text-gold text-muted-foreground hover:text-foreground peer-checked:border-gold border-transparent">
+                            {branch.icon}
+                            <span className="truncate">{branch.label}</span>
+                          </span>
+                        </label>
                       ))}
                     </div>
                   </div>
@@ -165,23 +164,23 @@ export function Contact() {
                       <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Full Name *</label>
                       <input
                         type="text"
-                        value={contactForm.name}
-                        onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                        name="name"
                         required
                         className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
                         style={{ fontSize: "14px" }}
                       />
+                      <ValidationError prefix="Name" field="name" errors={contactState.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                     </div>
                     <div>
                       <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Email *</label>
                       <input
                         type="email"
-                        value={contactForm.email}
-                        onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                        name="email"
                         required
                         className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
                         style={{ fontSize: "14px" }}
                       />
+                      <ValidationError prefix="Email" field="email" errors={contactState.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                     </div>
                   </div>
 
@@ -190,8 +189,7 @@ export function Contact() {
                       <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Phone</label>
                       <input
                         type="tel"
-                        value={contactForm.phone}
-                        onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
+                        name="phone"
                         className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
                         style={{ fontSize: "14px" }}
                       />
@@ -200,35 +198,41 @@ export function Contact() {
                       <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Subject *</label>
                       <input
                         type="text"
-                        value={contactForm.subject}
-                        onChange={(e) => setContactForm({ ...contactForm, subject: e.target.value })}
+                        name="subject"
                         required
                         className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
                         style={{ fontSize: "14px" }}
                       />
+                      <ValidationError prefix="Subject" field="subject" errors={contactState.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                     </div>
                   </div>
 
                   <div>
                     <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Message *</label>
                     <textarea
-                      value={contactForm.message}
-                      onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                      name="message"
                       required
                       rows={5}
                       className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none resize-none"
                       style={{ fontSize: "14px" }}
                     />
+                    <ValidationError prefix="Message" field="message" errors={contactState.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                   </div>
 
                   <button
                     type="submit"
-                    className="flex items-center gap-2 bg-gold text-navy-brand px-10 py-3 hover:bg-gold-light transition-colors"
+                    disabled={contactState.submitting}
+                    className="flex items-center gap-2 bg-gold text-navy-brand px-10 py-3 hover:bg-gold-light transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                     style={{ fontSize: "14px", fontWeight: 600 }}
                   >
-                    <Send className="w-4 h-4" />
-                    Submit Inquiry
+                    {contactState.submitting ? (
+                      <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                    ) : (
+                      <><Send className="w-4 h-4" /> Submit Inquiry</>
+                    )}
                   </button>
+                  </>
+                  )}
                 </form>
               </div>
             </div>
@@ -274,72 +278,89 @@ export function Contact() {
               </p>
 
               <form onSubmit={handlePartnerSubmit} className="space-y-4">
+                {partnerState.succeeded ? (
+                  <div className="flex flex-col items-center justify-center py-16 text-center">
+                    <CheckCircle2 className="w-12 h-12 text-gold mb-4" />
+                    <h4 className="text-foreground mb-2" style={{ fontSize: "18px", fontWeight: 600 }}>Proposal Submitted</h4>
+                    <p className="text-muted-foreground" style={{ fontSize: "14px" }}>
+                      Our strategic team will review and follow up shortly.
+                    </p>
+                  </div>
+                ) : (
+                <>
                 <div>
                   <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Name *</label>
                   <input
                     type="text"
-                    value={partnerForm.name}
-                    onChange={(e) => setPartnerForm({ ...partnerForm, name: e.target.value })}
+                    name="name"
                     required
                     className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
                     style={{ fontSize: "14px" }}
                   />
+                  <ValidationError prefix="Name" field="name" errors={partnerState.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                 </div>
                 <div>
                   <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Organization *</label>
                   <input
                     type="text"
-                    value={partnerForm.organization}
-                    onChange={(e) => setPartnerForm({ ...partnerForm, organization: e.target.value })}
+                    name="organization"
                     required
                     className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
                     style={{ fontSize: "14px" }}
                   />
+                  <ValidationError prefix="Organization" field="organization" errors={partnerState.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                 </div>
                 <div>
                   <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Email *</label>
                   <input
                     type="email"
-                    value={partnerForm.email}
-                    onChange={(e) => setPartnerForm({ ...partnerForm, email: e.target.value })}
+                    name="email"
                     required
                     className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
                     style={{ fontSize: "14px" }}
                   />
+                  <ValidationError prefix="Email" field="email" errors={partnerState.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                 </div>
                 <div>
                   <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Partnership Type *</label>
                   <select
-                    value={partnerForm.type}
-                    onChange={(e) => setPartnerForm({ ...partnerForm, type: e.target.value })}
+                    name="type"
                     required
+                    defaultValue=""
                     className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none appearance-none"
                     style={{ fontSize: "14px" }}
                   >
                     <option value="">Select Type</option>
                     {partnershipTypes.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
+                  <ValidationError prefix="Type" field="type" errors={partnerState.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                 </div>
                 <div>
                   <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Proposal Details *</label>
                   <textarea
-                    value={partnerForm.description}
-                    onChange={(e) => setPartnerForm({ ...partnerForm, description: e.target.value })}
+                    name="description"
                     required
                     rows={5}
                     placeholder="Describe your partnership proposal, objectives, and expected synergies..."
                     className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none resize-none"
                     style={{ fontSize: "14px" }}
                   />
+                  <ValidationError prefix="Description" field="description" errors={partnerState.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                 </div>
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 hover:bg-gold-light transition-colors"
+                  disabled={partnerState.submitting}
+                  className="w-full flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 hover:bg-gold-light transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   style={{ fontSize: "14px", fontWeight: 600 }}
                 >
-                  <Handshake className="w-4 h-4" />
-                  Submit Proposal
+                  {partnerState.submitting ? (
+                    <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                  ) : (
+                    <><Handshake className="w-4 h-4" /> Submit Proposal</>
+                  )}
                 </button>
+                </>
+                )}
               </form>
             </div>
           </div>

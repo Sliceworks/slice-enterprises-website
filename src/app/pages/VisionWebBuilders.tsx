@@ -4,6 +4,7 @@ import {
   ArrowRight, CheckCircle2, ChevronRight, Send
 } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
+import { SEO } from "../components/SEO";
 import { vwbServices, caseStudies, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { toast, Toaster } from "sonner";
@@ -35,13 +36,18 @@ export function VisionWebBuilders() {
   return (
     <div>
       <Toaster position="top-right" theme="dark" />
+      <SEO
+        title="Enterprise Web Development Company | Vision Web Builders – Slice Enterprises"
+        description="Vision Web Builders is an enterprise web development company delivering scalable website infrastructure, custom web systems for companies, business automation frameworks, and backend solutions for operational growth."
+        canonical="/vision-web-builders"
+      />
 
       {/* Hero */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
             src={IMAGES.webDev}
-            alt="Vision Web Builders"
+            alt="Vision Web Builders — enterprise web development and scalable digital infrastructure engineering"
             className="w-full h-full object-cover opacity-15"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
@@ -57,12 +63,12 @@ export function VisionWebBuilders() {
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            Digital Infrastructure
-            <span className="text-tech-blue"> Engineering</span>
+            Enterprise Web Systems &
+            <span className="text-tech-blue"> Digital Infrastructure</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Vision Web Builders designs and deploys structured web systems and scalable
-            digital infrastructure that power organization and enterprise operations.
+            A digital infrastructure firm designing custom web systems for companies, scalable
+            website infrastructure, and business automation systems built for enterprise-level operations.
           </p>
           <a
             href="#quote"
@@ -80,8 +86,8 @@ export function VisionWebBuilders() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="CAPABILITIES"
-            title="Engineering Solutions at Scale"
-            description="Comprehensive digital infrastructure services designed for enterprises that demand reliability, security, and performance."
+            title="Scalable Web Architecture & Automation"
+            description="Enterprise digital infrastructure services including custom web development, backend automation for business, and scalable platforms designed for reliability, security, and performance."
             accentColor="blue"
           />
 
@@ -173,8 +179,8 @@ export function VisionWebBuilders() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="REQUEST A QUOTE"
-            title="Start Your Project"
-            description="Provide your project details and our engineering team will prepare a comprehensive proposal within 48 hours."
+            title="Start Your Enterprise Project"
+            description="Provide your project details and our enterprise web development team will prepare a comprehensive proposal within 48 hours."
             accentColor="blue"
           />
 

@@ -4,6 +4,7 @@ import {
   Twitter, MessageCircle, ExternalLink,
 } from "lucide-react";
 import { episodes } from "../data/mock-data";
+import { SEO } from "../components/SEO";
 import { toast, Toaster } from "sonner";
 
 function formatDate(dateStr: string) {
@@ -42,6 +43,25 @@ export function EpisodeDetail() {
   return (
     <div>
       <Toaster position="top-right" theme="dark" />
+      <SEO
+        title={`${episode.title} | The Rules Podcast – Slice Enterprises`}
+        description={episode.description.slice(0, 160)}
+        canonical={`/rules-podcast/${episode.id}`}
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "PodcastEpisode",
+          "name": episode.title,
+          "description": episode.description,
+          "url": `https://sliceenterprises.site/rules-podcast/${episode.id}`,
+          "datePublished": episode.date,
+          "duration": episode.duration,
+          "partOfSeries": {
+            "@type": "PodcastSeries",
+            "name": "The Rules Podcast",
+            "url": "https://sliceenterprises.site/rules-podcast"
+          }
+        }}
+      />
 
       {/* Breadcrumb */}
       <section className="bg-charcoal border-b border-gold/10">

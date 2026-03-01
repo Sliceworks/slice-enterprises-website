@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { properties, type PropertyStatus } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { SEO } from "../components/SEO";
 import { toast, Toaster } from "sonner";
 
 const statusColors: Record<PropertyStatus, string> = {
@@ -44,6 +45,25 @@ export function PropertyDetail() {
   return (
     <div>
       <Toaster position="top-right" theme="dark" />
+      <SEO
+        title={`${property.title} | Verified Property – Slice Enterprises`}
+        description={property.description.slice(0, 160)}
+        canonical={`/verified-property/${property.id}`}
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "RealEstateListing",
+          "name": property.title,
+          "description": property.description,
+          "url": `https://sliceenterprises.site/verified-property/${property.id}`,
+          "image": property.image,
+          "offers": {
+            "@type": "Offer",
+            "price": property.price,
+            "priceCurrency": "USD",
+            "availability": property.status === "Available" ? "https://schema.org/InStock" : "https://schema.org/SoldOut"
+          }
+        }}
+      />
 
       {/* Breadcrumb */}
       <section className="bg-charcoal border-b border-gold/10">

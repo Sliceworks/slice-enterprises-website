@@ -4,23 +4,24 @@ import {
   Target, Layers, TrendingUp, Shield,
 } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
+import { SEO } from "../components/SEO";
 import { IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
 const milestones = [
-  { year: "Foundation", description: "Slice Enterprises established as a structured multi-division holding company." },
-  { year: "Real Estate", description: "Verified Property division launched with institutional-grade listing and transaction systems." },
-  { year: "Digital", description: "Vision Web Builders deployed, providing enterprise software and infrastructure solutions." },
-  { year: "Media", description: "The Kreative's Hub launched, consolidating creative services under one production umbrella." },
-  { year: "Publishing", description: "The Rules Podcast launched as an intellectual publishing and discourse platform." },
-  { year: "Expansion", description: "Continued scaling across all divisions with AI integration and international market entry planned." },
+  { year: "Foundation", description: "Slice Enterprises established by Onovo Michael as a structured enterprise holding company." },
+  { year: "Real Estate", description: "Verified Property division launched as a land acquisition investment firm with off-market property deal systems." },
+  { year: "Digital", description: "Vision Web Builders deployed as an enterprise web development company delivering custom web systems and backend automation." },
+  { year: "Media", description: "The Kreative's Hub launched as a professional music production studio and commercial media production company." },
+  { year: "Publishing", description: "The Rules Podcast launched as a strategic business podcast for founders and enterprise leaders." },
+  { year: "Expansion", description: "Continued scaling across all divisions with AI-integrated digital infrastructure and international market entry planned." },
 ];
 
 const divisions = [
-  { name: "Verified Property", icon: <Building2 className="w-5 h-5" />, description: "Structured land acquisition and investment under defined governance standards.", color: "gold", path: "/verified-property" },
-  { name: "Vision Web Builders", icon: <Globe className="w-5 h-5" />, description: "Enterprise digital infrastructure and scalable system development.", color: "blue", path: "/vision-web-builders" },
-  { name: "The Kreative's Hub", icon: <Music className="w-5 h-5" />, description: "Integrated media production and brand content systems.", color: "gold", path: "/kreatives-hub" },
-  { name: "The Rules Podcast", icon: <BookOpen className="w-5 h-5" />, description: "Strategic discourse and long-form intellectual platforms.", color: "gold", path: "/rules-podcast" },
+  { name: "Verified Property", icon: <Building2 className="w-5 h-5" />, description: "Structured land acquisition investment company offering off-market land deals and property investment partnerships.", color: "gold", path: "/verified-property" },
+  { name: "Vision Web Builders", icon: <Globe className="w-5 h-5" />, description: "Enterprise web development company delivering custom web systems for companies and backend automation for business.", color: "blue", path: "/vision-web-builders" },
+  { name: "The Kreative's Hub", icon: <Music className="w-5 h-5" />, description: "Professional music production studio and commercial media production company for brands and artists.", color: "gold", path: "/kreatives-hub" },
+  { name: "The Rules Podcast", icon: <BookOpen className="w-5 h-5" />, description: "Strategic business podcast for founders and enterprise leaders exploring entrepreneurship strategy and governance.", color: "gold", path: "/rules-podcast" },
 ];
 
 const values = [
@@ -33,12 +34,18 @@ const values = [
 export function About() {
   return (
     <div>
+      <SEO
+        title="About the Enterprise | Slice Enterprises"
+        description="Slice Enterprises is an infrastructure-focused enterprise holding company founded by Onovo Michael, operating across structured land investment, enterprise web development, professional music production, and strategic business publishing under centralized governance."
+        canonical="/about"
+      />
+
       {/* Hero */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
             src={IMAGES.boardroom}
-            alt="About Slice Enterprises"
+            alt="Slice Enterprises multi-division enterprise headquarters and governance center"
             className="w-full h-full object-cover opacity-15"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
@@ -58,7 +65,7 @@ export function About() {
             <span className="text-gold"> Multi-Industry Ecosystem.</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Slice Enterprises is an integrated enterprise platform operating across real assets, digital infrastructure, media systems, and strategic thought platforms — structured under centralized governance and long-term institutional design.
+            Slice Enterprises is an infrastructure-focused enterprise holding company operating across structured land investment, enterprise web development, professional music production, and strategic business publishing — structured under centralized governance and long-term institutional design.
           </p>
         </div>
       </section>
@@ -70,8 +77,8 @@ export function About() {
             <div className="relative">
               <div className="aspect-[3/4] max-w-md overflow-hidden">
                 <ImageWithFallback
-                  src={IMAGES.executive}
-                  alt="Founder"
+                  src="/founder.png"
+                  alt="Onovo Michael — Founder and Chief Executive of Slice Enterprises"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -94,13 +101,13 @@ export function About() {
               <div className="w-12 h-0.5 bg-gold mb-6" />
               <div className="space-y-4 text-muted-foreground" style={{ fontSize: "15px", lineHeight: "1.8" }}>
                 <p>
-                  Slice Enterprises was established to build a unified enterprise ecosystem where multiple industries operate under centralized strategic governance, shared infrastructure, and compounding institutional value.
+                  Slice Enterprises was established by Onovo Michael to build a unified enterprise holding company where land acquisition, web development, media production, and strategic publishing operate under centralized governance, shared infrastructure, and compounding institutional value.
                 </p>
                 <p>
                   The founder’s approach prioritizes structural design over short-term execution — developing divisions as load-bearing components within a larger operational architecture. Each unit functions not as an isolated venture, but as an integrated node within an expanding enterprise system.
                 </p>
                 <p>
-                  The long-term vision extends into international expansion, AI-integrated infrastructure, institutional partnerships, and multi-generational asset development.
+                  The long-term vision extends into international expansion, AI-integrated digital infrastructure, institutional investment partnerships, and multi-generational real estate asset development.
                 </p>
               </div>
             </div>
@@ -141,7 +148,7 @@ export function About() {
           <SectionHeading
             label="STRUCTURE"
             title="Enterprise Architecture"
-            description="Four operational divisions, each serving a defined sector while operating under centralized governance, shared infrastructure, and unified strategic direction."
+            description="Four operational divisions — land investment, web development, music production, and business publishing — each serving a defined sector under centralized governance and unified strategic direction."
           />
 
           <div className="mt-16 space-y-4">
@@ -220,7 +227,7 @@ export function About() {
             Ready to Engage?
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto mb-10" style={{ fontSize: "15px", lineHeight: "1.8" }}>
-            Whether you're seeking services, exploring partnerships, or investigating investment opportunities —
+            Whether you're seeking enterprise web development, exploring property investment partnerships, or investigating strategic business opportunities —
             connect with the enterprise.
           </p>
           <Link

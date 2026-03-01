@@ -1,9 +1,15 @@
 import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
+import { SEO } from "../components/SEO";
 
 export function NotFound() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center">
+      <SEO
+        title="Page Not Found | Slice Enterprises"
+        description="The page you're looking for doesn't exist or has been relocated."
+        noindex
+      />
       <div className="text-center max-w-lg px-4">
         <p className="text-gold mb-4" style={{ fontSize: "72px", fontWeight: 700 }}>404</p>
         <h1 className="text-foreground mb-4" style={{ fontSize: "24px", fontWeight: 600 }}>

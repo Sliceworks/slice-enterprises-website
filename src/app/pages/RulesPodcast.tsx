@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { Clock, Calendar, Tag, ArrowRight, Quote } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
+import { SEO } from "../components/SEO";
 import { episodes, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
@@ -16,12 +17,33 @@ export function RulesPodcast() {
 
   return (
     <div>
+      <SEO
+        title="Strategic Business Podcast | The Rules Podcast – Slice Enterprises"
+        description="The Rules Podcast is a strategic business podcast and enterprise leadership platform featuring long-form discourse on institutional thinking, governance systems, and scalable business architecture for founders and enterprise operators."
+        canonical="/rules-podcast"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "PodcastSeries",
+          "name": "The Rules Podcast",
+          "description": "A strategic business podcast and enterprise leadership platform exploring institutional thinking, governance systems, and scalable business architecture.",
+          "url": "https://sliceenterprises.site/rules-podcast",
+          "author": {
+            "@type": "Person",
+            "name": "Onovo Michael"
+          },
+          "publisher": {
+            "@type": "Corporation",
+            "name": "Slice Enterprises"
+          }
+        }}
+      />
+
       {/* Hero */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
             src={IMAGES.podcast}
-            alt="The Rules Podcast"
+            alt="The Rules Podcast — strategic enterprise and leadership discourse by Slice Enterprises"
             className="w-full h-full object-cover opacity-15"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
@@ -37,12 +59,12 @@ export function RulesPodcast() {
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            Intellectual Publishing &
-            <span className="text-gold"> Strategic Discourse</span>
+            Strategic Enterprise &
+            <span className="text-gold"> Leadership Podcast</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Long-form explorations of strategy, wealth architecture, ownership psychology,
-            and the structural mechanics of power and enterprise.
+            Long-form discourse on entrepreneurship strategy, institutional thinking, governance and scale,
+            and the structural mechanics of building and operating enterprises for long-term growth.
           </p>
         </div>
       </section>
@@ -110,7 +132,7 @@ export function RulesPodcast() {
           <SectionHeading
             label="ARCHIVE"
             title="Episode Library"
-            description="Browse the complete archive of episodes, organized chronologically. Each episode includes show notes, quotes, and long-form insights."
+            description="Browse the complete archive of strategic discourse episodes. Each episode features show notes, key insights, and long-form analysis designed for founders and enterprise leaders."
           />
 
           <div className="mt-12 space-y-4">

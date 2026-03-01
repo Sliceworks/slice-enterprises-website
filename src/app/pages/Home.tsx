@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { ArrowRight, Building2, Globe, Music, BookOpen, ChevronRight } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
+import { SEO } from "../components/SEO";
 import { divisions, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
@@ -21,13 +22,19 @@ const stats = [
 export function Home() {
   return (
     <div>
+      <SEO
+        title="Enterprise Holding Company | Slice Enterprises"
+        description="Slice Enterprises is an infrastructure-focused holding company operating across structured land investment, enterprise web development, professional music production, and strategic business publishing."
+        canonical="/"
+      />
+
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
-            src={IMAGES.heroSkyline}
-            alt="Enterprise skyline"
-            className="w-full h-full object-cover opacity-20"
+            src="/hero-bg.png"
+            alt="Slice Enterprises — structured enterprise holding company and multi-division infrastructure group"
+            className="w-full h-full object-cover opacity-25"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/60 to-navy" />
         </div>
@@ -51,8 +58,8 @@ export function Home() {
             className="text-muted-foreground max-w-2xl mx-auto mb-10"
             style={{ fontSize: "17px", lineHeight: "1.8" }}
           >
-            A multi-division infrastructure company building digital systems, structuring real assets,
-            and operating creative platforms under one controlled framework.
+            An infrastructure-focused enterprise holding company building scalable digital systems,
+            structuring real estate assets, and operating professional media platforms under centralized governance.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
@@ -100,8 +107,8 @@ export function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="DIVISIONS"
-            title="Four Pillars of Enterprise"
-            description="Four operating divisions structured to build, transact, produce, and publish. Each engineered for performance and long-term scalability. Select a division to explore its capabilities."
+            title="Multi-Division Infrastructure"
+            description="Four operating divisions structured to build, transact, produce, and publish — each engineered for performance, institutional governance, and long-term scalability."
           />
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -155,16 +162,16 @@ export function Home() {
             <div>
               <SectionHeading
                 label="THE ENTERPRISE"
-                title="Built for Structure. Engineered for Scale."
-                description="A multi-venture holding ecosystem operating across real estate, media, creative production, and digital systems — all structured under one strategic framework."
+                title="Modular Operational Architecture"
+                description="A multi-division enterprise ecosystem operating across real estate investment, media production, creative services, and digital infrastructure — engineered under one centralized governance framework."
                 align="left"
               />
               <div className="mt-10 space-y-4">
                 {[
-                  "Modular division architecture",
-                  "Centralized operational framework",
-                  "Scalable infrastructure design",
-                  "Cross-division resource integration",
+                  "Structured enterprise ecosystem",
+                  "Centralized operational governance",
+                  "Scalable business infrastructure",
+                  "Cross-division integration framework",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
                     <div className="w-1.5 h-1.5 bg-gold shrink-0" />
@@ -184,9 +191,9 @@ export function Home() {
             <div className="relative">
               <div className="aspect-[4/3] overflow-hidden">
                 <ImageWithFallback
-                  src={IMAGES.boardroom}
-                  alt="Enterprise boardroom"
-                  className="w-full h-full object-cover"
+                  src="/enterprise-overview.png"
+                  alt="Slice Enterprises integrated operational architecture and cross-division governance framework"
+                  className="w-full h-full object-cover opacity-85"
                 />
               </div>
               <div className="absolute -bottom-4 -left-4 w-24 h-24 border-l-2 border-b-2 border-gold/30" />
@@ -215,7 +222,7 @@ export function Home() {
             className="text-muted-foreground max-w-xl mx-auto mb-10"
             style={{ fontSize: "15px", lineHeight: "1.8" }}
           >
-            Slice Enterprises partners with organizations, developers, and institutions that meet our standards for execution, integrity, and scalable growth.
+            Slice Enterprises partners with organizations, developers, and institutional investors aligned with our standards for operational governance, integrity, and scalable infrastructure growth.
           </p>
           <Link
             to="/contact"

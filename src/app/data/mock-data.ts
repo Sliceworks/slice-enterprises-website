@@ -398,8 +398,8 @@ export const divisions = [
   {
     id: "verified-property",
     name: "Verified Property",
-    tagline: "Structured Property Acquisition",
-    description: "Verified real estate listings with transparent pricing, structured payment plans, and secure documentation workflows.",
+    tagline: "Structured Land Investment & Acquisition",
+    description: "A structured land investment firm offering property investment partnerships, real estate asset structuring, and long-term portfolio development under institutional governance.",
     path: "/verified-property",
     color: "gold" as const,
     image: IMAGES.apartment,
@@ -407,8 +407,8 @@ export const divisions = [
   {
     id: "vision-web-builders",
     name: "Vision Web Builders",
-    tagline: "Digital Systems & Infrastructure",
-    description: "Custom websites, mobile & web applications, enterprise software systems, automation infrastructure, surveillance platforms, and AI-integrated digital solutions.",
+    tagline: "Enterprise Web Development & Automation",
+    description: "An enterprise web development company delivering scalable website infrastructure, custom web systems for companies, backend automation solutions, and digital infrastructure engineering.",
     path: "/vision-web-builders",
     color: "blue" as const,
     image: IMAGES.webDev,
@@ -416,8 +416,8 @@ export const divisions = [
   {
     id: "kreatives-hub",
     name: "The Kreative's Hub",
-    tagline: "Music, Media & Creative Production",
-    description: "Full-spectrum creative services spanning music production, artist development, film, photography, podcast engineering, visual design, and strategic content management.",
+    tagline: "Professional Music & Media Production",
+    description: "A professional music production studio and commercial media production company delivering audio engineering, brand content systems, artist development, and creative production for funded artists and commercial brands.",
     path: "/kreatives-hub",
     color: "gold" as const,
     image: IMAGES.studio,
@@ -425,8 +425,8 @@ export const divisions = [
   {
     id: "rules-podcast",
     name: "The Rules Podcast",
-    tagline: "Conversations on the Rules We Should Live By.",
-    description: "We explore the fundamental rules that govern how life operates. Timeless principles, subtle patterns, and the deeper rules that guide our choices and outcomes. This is a space for reflection, insight, understanding unseen forces and discovering how life truly unfolds.",
+    tagline: "Strategic Business & Leadership Discourse",
+    description: "A strategic business podcast exploring enterprise leadership, institutional thinking, governance systems, and the structural mechanics of building scalable companies. Long-form discourse for founders, investors, and enterprise operators.",
     path: "/rules-podcast",
     color: "gold" as const,
     image: IMAGES.podcast,

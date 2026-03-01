@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { MapPin, BedDouble, Bath, Maximize2, ArrowRight, Search, SlidersHorizontal } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
+import { SEO } from "../components/SEO";
 import { properties, IMAGES, type PropertyStatus } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
@@ -26,12 +27,18 @@ export function VerifiedProperty() {
 
   return (
     <div>
+      <SEO
+        title="Structured Land Investment Firm | Verified Property – Slice Enterprises"
+        description="Verified Property is a structured land investment firm specializing in land acquisition, property investment partnerships, real estate asset structuring, and long-term portfolio development under institutional governance."
+        canonical="/verified-property"
+      />
+
       {/* Hero */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
             src={IMAGES.apartment}
-            alt="Verified Property"
+            alt="Verified Property — structured land investment and real estate acquisition under enterprise governance"
             className="w-full h-full object-cover opacity-15"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
@@ -47,12 +54,13 @@ export function VerifiedProperty() {
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            Structured Property
-            <span className="text-gold"> Access</span>
+            Structured Land & Real Estate
+            <span className="text-gold"> Investment</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Verified listings with transparent pricing, structured payment options, and secure documentation,
-            available for review, inquiry, and inspection scheduling.
+            A land acquisition investment company offering off-market land acquisition, strategic land
+            development investment, and structured payment frameworks — engineered for strategic investors,
+            developers, and institutional partners.
           </p>
         </div>
       </section>
@@ -165,8 +173,8 @@ export function VerifiedProperty() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <SectionHeading
             label="INVESTMENT INQUIRY"
-            title="Ready to Acquire?"
-            description="Submit an investment inquiry to begin the structured acquisition process. Our team will guide you through verification, allocation, and secure document release."
+            title="Begin Strategic Acquisition"
+            description="Submit an investment inquiry to start the structured land acquisition process. Our team will guide you through property investment partnership options, asset allocation, and secure documentation."
           />
           <Link
             to="/contact"
