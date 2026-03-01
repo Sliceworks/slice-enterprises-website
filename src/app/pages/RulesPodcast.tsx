@@ -26,7 +26,7 @@ export function RulesPodcast() {
           "@type": "PodcastSeries",
           "name": "The Rules Podcast",
           "description": "A strategic business podcast and enterprise leadership platform exploring institutional thinking, governance systems, and scalable business architecture.",
-          "url": "https://sliceenterprises.site/rules-podcast",
+          "url": "https://sliceincorporated.site/rules-podcast",
           "author": {
             "@type": "Person",
             "name": "Onovo Michael"

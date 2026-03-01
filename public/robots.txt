@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://sliceenterprises.site/sitemap.xml
+Sitemap: https://sliceincorporated.site/sitemap.xml

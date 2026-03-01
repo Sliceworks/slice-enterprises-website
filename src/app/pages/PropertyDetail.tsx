@@ -54,7 +54,7 @@ export function PropertyDetail() {
           "@type": "RealEstateListing",
           "name": property.title,
           "description": property.description,
-          "url": `https://sliceenterprises.site/verified-property/${property.id}`,
+          "url": `https://sliceincorporated.site/verified-property/${property.id}`,
           "image": property.image,
           "offers": {
             "@type": "Offer",

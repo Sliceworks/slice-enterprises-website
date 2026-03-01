@@ -33,7 +33,7 @@ export function EpisodeDetail() {
     );
   }
 
-  const shareUrl = `https://sliceenterprises.site/rules-podcast/${episode.id}`;
+  const shareUrl = `https://sliceincorporated.site/rules-podcast/${episode.id}`;
 
   const copyLink = () => {
     navigator.clipboard.writeText(shareUrl);
@@ -52,13 +52,13 @@ export function EpisodeDetail() {
           "@type": "PodcastEpisode",
           "name": episode.title,
           "description": episode.description,
-          "url": `https://sliceenterprises.site/rules-podcast/${episode.id}`,
+          "url": `https://sliceincorporated.site/rules-podcast/${episode.id}`,
           "datePublished": episode.date,
           "duration": episode.duration,
           "partOfSeries": {
             "@type": "PodcastSeries",
             "name": "The Rules Podcast",
-            "url": "https://sliceenterprises.site/rules-podcast"
+            "url": "https://sliceincorporated.site/rules-podcast"
           }
         }}
       />
