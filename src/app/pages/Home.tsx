@@ -23,7 +23,7 @@ export function Home() {
   return (
     <div>
       <SEO
-        title="Enterprise Holding Company | Slice Enterprises"
+        title="Slice Enterprises: Access, Legacy and Freedom"
         description="Slice Enterprises is an infrastructure-focused holding company operating across structured land investment, enterprise web development, professional music production, and strategic business publishing."
         canonical="/"
       />
