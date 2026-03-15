@@ -31,7 +31,7 @@ export function Navbar() {
               decoding="async"
             />
             <div className="hidden sm:block">
-              <span className="text-foreground tracking-widest" style={{ fontSize: "14.5px", fontWeight: 650, letterSpacing: "0.15em" }}>
+              <span className="brand-wordmark" style={{ fontSize: "15.5px" }}>
                 SLICE ENTERPRISES
               </span>
             </div>

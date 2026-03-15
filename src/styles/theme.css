@@ -2,6 +2,7 @@
 
 :root {
   --font-size: 16px;
+  --font-brand: 'Inter', system-ui, -apple-system, sans-serif;
 
   /* Surface colors (theme-aware) */
   --surface-navy: #0B0F19;
@@ -300,6 +301,26 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .brand-wordmark {
+    font-family: var(--font-brand);
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: linear-gradient(130deg, #f7efd9 0%, #e7d3a2 48%, #cfb06e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 1px 10px rgba(231, 211, 162, 0.14);
+  }
+
+  :root.light .brand-wordmark {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #111827;
+    text-shadow: none;
   }
 
   .engineered-nav-link::after {

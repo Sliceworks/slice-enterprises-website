@@ -29,7 +29,7 @@ export function Footer() {
                 loading="eager"
                 decoding="async"
               />
-              <span className="text-foreground tracking-widest" style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.15em" }}>
+              <span className="brand-wordmark" style={{ fontSize: "15px" }}>
                 SLICE ENTERPRISES
               </span>
             </div>
