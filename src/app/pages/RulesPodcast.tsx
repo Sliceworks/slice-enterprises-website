@@ -4,6 +4,7 @@ import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
 import { episodes, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { Reveal } from "../components/Reveal";
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("en-US", {
@@ -48,7 +49,7 @@ export function RulesPodcast() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
           <p
             className="text-gold tracking-widest mb-4"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
@@ -66,31 +67,35 @@ export function RulesPodcast() {
             Long-form discourse on entrepreneurship strategy, institutional thinking, governance and scale,
             and the structural mechanics of building and operating enterprises for long-term growth.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       {/* Latest Episode */}
       <section className="py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p
-            className="text-gold tracking-widest mb-8"
-            style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}
-          >
-            LATEST EPISODE
-          </p>
+          <Reveal>
+            <p
+              className="text-gold tracking-widest mb-8"
+              style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}
+            >
+              LATEST EPISODE
+            </p>
+          </Reveal>
 
-          <Link
+          <Reveal delay={80}>
+            <Link
             to={`/rules-podcast/${latestEpisode.id}`}
-            className="group grid grid-cols-1 lg:grid-cols-2 gap-0 bg-charcoal border border-gold/10 hover:border-gold/25 transition-all duration-300 overflow-hidden"
+            className="group division-card grid grid-cols-1 lg:grid-cols-2 gap-0 bg-charcoal border border-gold/10 hover:border-gold/25 transition-all duration-300 overflow-hidden"
           >
             <div className="aspect-[16/10] lg:aspect-auto overflow-hidden">
               <ImageWithFallback
                 src={latestEpisode.image}
                 alt={latestEpisode.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                className="division-card__bg w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
             <div className="p-8 md:p-10 flex flex-col justify-center">
+              <div className="division-card__line mb-4" />
               <div className="flex items-center gap-4 text-muted-foreground mb-4">
                 <span className="text-gold" style={{ fontSize: "12px", fontWeight: 600 }}>
                   S{latestEpisode.season} E{latestEpisode.number}
@@ -119,37 +124,42 @@ export function RulesPodcast() {
               )}
               <div className="flex items-center gap-2 text-gold group-hover:text-gold-light transition-colors" style={{ fontSize: "14px", fontWeight: 500 }}>
                 Listen & Read
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="division-card__arrow w-4 h-4" />
               </div>
             </div>
-          </Link>
+            </Link>
+          </Reveal>
         </div>
       </section>
 
       {/* Archive */}
       <section className="py-16 md:py-20 bg-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="ARCHIVE"
-            title="Episode Library"
-            description="Browse the complete archive of strategic discourse episodes. Each episode features show notes, key insights, and long-form analysis designed for founders and enterprise leaders."
-          />
+          <Reveal>
+            <SectionHeading
+              label="ARCHIVE"
+              title="Episode Library"
+              description="Browse the complete archive of strategic discourse episodes. Each episode features show notes, key insights, and long-form analysis designed for founders and enterprise leaders."
+            />
+          </Reveal>
 
           <div className="mt-12 space-y-4">
-            {archiveEpisodes.map((episode) => (
-              <Link
+            {archiveEpisodes.map((episode, index) => (
+              <Reveal key={episode.id} delay={index * 100}>
+                <Link
                 key={episode.id}
                 to={`/rules-podcast/${episode.id}`}
-                className="group flex flex-col md:flex-row gap-6 bg-navy border border-gold/10 hover:border-gold/25 p-6 transition-all duration-300"
+                className="group division-card flex flex-col md:flex-row gap-6 bg-navy border border-gold/10 hover:border-gold/25 p-6 transition-all duration-300"
               >
                 <div className="shrink-0 w-full md:w-48 aspect-[16/10] md:aspect-square overflow-hidden">
                   <ImageWithFallback
                     src={episode.image}
                     alt={episode.title}
-                    className="w-full h-full object-cover"
+                    className="division-card__bg w-full h-full object-cover"
                   />
                 </div>
                 <div className="flex-1 min-w-0">
+                  <div className="division-card__line mb-3" />
                   <div className="flex items-center gap-3 text-muted-foreground mb-3 flex-wrap">
                     <span className="text-gold" style={{ fontSize: "12px", fontWeight: 600 }}>
                       S{episode.season} E{episode.number}
@@ -179,7 +189,8 @@ export function RulesPodcast() {
                     ))}
                   </div>
                 </div>
-              </Link>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -188,15 +199,19 @@ export function RulesPodcast() {
       {/* Featured Quotes */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="INSIGHTS"
-            title="From the Archive"
-          />
+          <Reveal>
+            <SectionHeading
+              label="INSIGHTS"
+              title="From the Archive"
+            />
+          </Reveal>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
             {episodes.slice(0, 3).map((ep) => (
               ep.quotes[0] && (
-                <div key={ep.id} className="bg-charcoal border border-gold/10 p-8">
+                <Reveal key={ep.id} delay={(ep.number - 1) * 100}>
+                <div className="division-card bg-charcoal border border-gold/10 p-8">
+                  <div className="division-card__line mb-4" />
                   <Quote className="w-6 h-6 text-gold/30 mb-4" />
                   <p className="text-foreground/90 italic mb-6" style={{ fontSize: "15px", lineHeight: "1.7" }}>
                     "{ep.quotes[0]}"
@@ -207,6 +222,7 @@ export function RulesPodcast() {
                     </p>
                   </div>
                 </div>
+                </Reveal>
               )
             ))}
           </div>

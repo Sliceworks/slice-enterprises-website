@@ -1,9 +1,12 @@
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Building2, Globe, Music, BookOpen, ChevronRight } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
-import { divisions, IMAGES } from "../data/mock-data";
+import { divisions } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { Reveal } from "../components/Reveal";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 const divisionIcons: Record<string, React.ReactNode> = {
   "verified-property": <Building2 className="w-6 h-6" />,
@@ -19,7 +22,28 @@ const stats = [
   { label: "Enterprise Clients", value: "36" },
 ];
 
+const headlineText = "Structured Enterprise.";
+
 export function Home() {
+  const prefersReducedMotion = useReducedMotion();
+  const [heroReady, setHeroReady] = useState(false);
+  const headlineCharacters = useMemo(() => headlineText.split(""), []);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setHeroReady(true);
+      return;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      setHeroReady(true);
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+    };
+  }, [prefersReducedMotion]);
+
   return (
     <div>
       <SEO
@@ -29,50 +53,65 @@ export function Home() {
       />
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+      <section className="hero-system relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <ImageWithFallback
-            src="/hero-bg.png"
-            alt="Slice Enterprises — structured enterprise holding company and multi-division infrastructure group"
-            className="w-full h-full object-cover opacity-25"
-          />
+          <div className="hero-system__bg-wrap">
+            <ImageWithFallback
+              src="/hero-bg.png"
+              alt="Slice Enterprises — structured enterprise holding company and multi-division infrastructure group"
+              className="hero-system__bg w-full h-full object-cover opacity-25"
+            />
+          </div>
+          <div className={`hero-system__grid${heroReady ? " is-ready" : ""}`} />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/60 to-navy" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+        <div className={`hero-system__content relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center${heroReady ? " is-ready" : ""}`}>
           <p
-            className="text-gold tracking-widest mb-6"
+            className="hero-system__eyebrow text-gold tracking-widest mb-6"
             style={{ fontSize: "13px", fontWeight: 600, letterSpacing: "0.3em" }}
           >
             SLICE ENTERPRISES
           </p>
           <h1
-            className="text-foreground mb-6 max-w-4xl mx-auto"
+            className="hero-headline text-foreground mb-6 max-w-4xl mx-auto"
             style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 700, lineHeight: 1.15 }}
           >
-            Structured Enterprise.
+            <span className="hero-headline__line hero-headline__line--primary">
+              {headlineCharacters.map((character, index) => (
+                <span
+                  key={`${character}-${index}`}
+                  className={`hero-headline__char${heroReady ? " is-ready" : ""}${character === " " ? " is-space" : ""}`}
+                  style={{ animationDelay: `${index * 0.032}s` }}
+                >
+                  {character === " " ? "\u00A0" : character}
+                </span>
+              ))}
+            </span>
             <br />
-            <span className="text-gold">Engineered Scale.</span>
+            <span className={`hero-headline__line hero-headline__line--accent${heroReady ? " is-ready" : ""}`}>
+              <span className="text-gold">Engineered Scale.</span>
+            </span>
           </h1>
           <p
-            className="text-muted-foreground max-w-2xl mx-auto mb-10"
+            className="hero-system__description text-muted-foreground max-w-2xl mx-auto mb-10"
             style={{ fontSize: "17px", lineHeight: "1.8" }}
           >
             An infrastructure-focused enterprise holding company building scalable digital systems,
             structuring real estate assets, and operating professional media platforms under centralized governance.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="hero-system__actions flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
+              className="engineered-button engineered-button--primary inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
               style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
             >
               You're Welcome
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="motion-arrow w-4 h-4" />
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 border border-gold/30 text-foreground px-8 py-3 hover:border-gold/60 transition-colors"
+              className="engineered-button engineered-button--secondary inline-flex items-center gap-2 border border-gold/30 text-foreground px-8 py-3 hover:border-gold/60 transition-colors"
               style={{ fontSize: "14px", fontWeight: 500, letterSpacing: "0.05em" }}
             >
               Strategic Partnerships
@@ -86,52 +125,54 @@ export function Home() {
 
       {/* Stats Bar */}
       <section className="bg-charcoal border-y border-gold/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-gold/10">
-            {stats.map((stat) => (
-              <div key={stat.label} className="py-8 md:py-10 text-center">
+            {stats.map((stat, index) => (
+              <Reveal key={stat.label} delay={index * 80} className="py-8 md:py-10 text-center">
                 <p className="text-gold mb-1" style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 700 }}>
                   {stat.value}
                 </p>
                 <p className="text-muted-foreground tracking-wider" style={{ fontSize: "12px", fontWeight: 500, letterSpacing: "0.1em" }}>
                   {stat.label.toUpperCase()}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Divisions Grid */}
       <section className="py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="DIVISIONS"
             title="Multi-Division Infrastructure"
             description="Four operating divisions structured to build, transact, produce, and publish — each engineered for performance, institutional governance, and long-term scalability."
           />
 
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {divisions.map((division) => (
-              <Link
-                key={division.id}
+          <div className="relative mt-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {divisions.map((division, index) => (
+              <Reveal key={division.id} delay={index * 120}>
+                <Link
                 to={division.path}
-                className="group relative overflow-hidden bg-charcoal border border-gold/10 hover:border-gold/30 transition-all duration-300"
+                className="group division-card relative overflow-hidden bg-charcoal border border-gold/10 hover:border-gold/30 transition-all duration-300"
               >
                 <div className="absolute inset-0">
                   <ImageWithFallback
                     src={division.image}
                     alt={division.name}
-                    className="w-full h-full object-cover opacity-10 group-hover:opacity-15 transition-opacity duration-500 group-hover:scale-105"
+                    className="division-card__bg w-full h-full object-cover opacity-10 group-hover:opacity-15 transition-opacity duration-500 group-hover:scale-105"
                     style={{ transition: "opacity 0.5s, transform 8s" }}
                   />
                 </div>
                 <div className="relative p-8 md:p-10">
+                  <div className="division-card__line mb-6" />
                   <div className="flex items-start justify-between mb-6">
                     <div className={`p-3 ${division.color === "blue" ? "bg-tech-blue/10 text-tech-blue" : "bg-gold/10 text-gold"}`}>
                       {divisionIcons[division.id]}
                     </div>
-                    <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-gold transition-colors" />
+                    <ChevronRight className="division-card__arrow w-5 h-5 text-muted-foreground group-hover:text-gold transition-colors" />
                   </div>
                   <h3
                     className="text-foreground mb-2"
@@ -149,17 +190,19 @@ export function Home() {
                     {division.description}
                   </p>
                 </div>
-              </Link>
+                </Link>
+              </Reveal>
             ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Enterprise Overview */}
       <section className="py-20 md:py-28 bg-charcoal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
+            <Reveal>
               <SectionHeading
                 label="THE ENTERPRISE"
                 title="Modular Operational Architecture"
@@ -181,14 +224,14 @@ export function Home() {
               </div>
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 mt-10 text-gold hover:text-gold-light transition-colors"
+                className="engineered-text-link inline-flex items-center gap-2 mt-10 text-gold hover:text-gold-light transition-colors"
                 style={{ fontSize: "14px", fontWeight: 500 }}
               >
                 Learn More About the Enterprise
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="motion-arrow w-4 h-4" />
               </Link>
-            </div>
-            <div className="relative">
+            </Reveal>
+            <Reveal className="relative" delay={120}>
               <div className="aspect-[4/3] overflow-hidden">
                 <ImageWithFallback
                   src="/enterprise-overview.png"
@@ -198,14 +241,14 @@ export function Home() {
               </div>
               <div className="absolute -bottom-4 -left-4 w-24 h-24 border-l-2 border-b-2 border-gold/30" />
               <div className="absolute -top-4 -right-4 w-24 h-24 border-t-2 border-r-2 border-gold/30" />
-            </div>
+            </Reveal>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* CTA */}
       <section className="py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p
             className="text-gold tracking-widest mb-4"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}
@@ -226,13 +269,13 @@ export function Home() {
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
+            className="engineered-button engineered-button--primary inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
             style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
           >
             Submit a Proposal
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="motion-arrow w-4 h-4" />
           </Link>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

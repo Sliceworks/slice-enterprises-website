@@ -5,6 +5,7 @@ import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
 import { properties, IMAGES, type PropertyStatus } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { Reveal } from "../components/Reveal";
 
 const statusColors: Record<PropertyStatus, string> = {
   Available: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
@@ -43,7 +44,7 @@ export function VerifiedProperty() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
           <p
             className="text-gold tracking-widest mb-4"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
@@ -62,12 +63,12 @@ export function VerifiedProperty() {
             development investment, and structured payment frameworks — engineered for strategic investors,
             developers, and institutional partners.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       {/* Filters & Search */}
       <section className="bg-charcoal border-y border-gold/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
             <div className="flex items-center gap-2 flex-wrap">
               <SlidersHorizontal className="w-4 h-4 text-muted-foreground mr-1" />
@@ -98,7 +99,7 @@ export function VerifiedProperty() {
               />
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Listings */}
@@ -111,17 +112,18 @@ export function VerifiedProperty() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((property) => (
-              <Link
+            {filtered.map((property, index) => (
+              <Reveal key={property.id} delay={index * 90}>
+                <Link
                 key={property.id}
                 to={`/verified-property/${property.id}`}
-                className="group bg-charcoal border border-gold/10 hover:border-gold/25 transition-all duration-300 overflow-hidden"
+                className="group division-card bg-charcoal border border-gold/10 hover:border-gold/25 transition-all duration-300 overflow-hidden"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <ImageWithFallback
                     src={property.image}
                     alt={property.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="division-card__bg w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute top-3 right-3">
                     <span
@@ -138,9 +140,13 @@ export function VerifiedProperty() {
                   </div>
                 </div>
                 <div className="p-5">
+                  <div className="division-card__line mb-4" />
+                  <div className="flex items-start justify-between gap-3">
                   <h3 className="text-foreground mb-1" style={{ fontSize: "16px", fontWeight: 600 }}>
                     {property.title}
                   </h3>
+                  <ArrowRight className="division-card__arrow w-4 h-4 text-muted-foreground" />
+                  </div>
                   <div className="flex items-center gap-1 text-muted-foreground mb-4">
                     <MapPin className="w-3.5 h-3.5" />
                     <span style={{ fontSize: "13px" }}>{property.location}</span>
@@ -162,7 +168,8 @@ export function VerifiedProperty() {
                     </div>
                   </div>
                 </div>
-              </Link>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -170,7 +177,7 @@ export function VerifiedProperty() {
 
       {/* CTA */}
       <section className="py-16 md:py-20 bg-charcoal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <SectionHeading
             label="INVESTMENT INQUIRY"
             title="Begin Strategic Acquisition"
@@ -178,13 +185,13 @@ export function VerifiedProperty() {
           />
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 mt-10 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
+            className="engineered-button engineered-button--primary inline-flex items-center gap-2 mt-10 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
             style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
           >
             Submit Inquiry
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="motion-arrow w-4 h-4" />
           </Link>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

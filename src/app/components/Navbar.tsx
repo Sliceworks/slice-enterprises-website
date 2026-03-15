@@ -43,9 +43,9 @@ export function Navbar() {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`px-3 xl:px-4 py-2 transition-colors duration-200 ${
+                className={`engineered-nav-link px-3 xl:px-4 py-2 transition-colors duration-200 ${
                   location.pathname.startsWith(link.path)
-                    ? "text-gold"
+                    ? "text-gold is-active"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
                 style={{ fontSize: "13px", fontWeight: 500, letterSpacing: "0.05em" }}

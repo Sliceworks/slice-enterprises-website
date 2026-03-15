@@ -7,6 +7,7 @@ import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
 import { IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { Reveal } from "../components/Reveal";
 
 const milestones = [
   { year: "Foundation", description: "Slice Enterprises established by Onovo Michael as a structured enterprise holding company." },
@@ -50,7 +51,7 @@ export function About() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
           <p
             className="text-gold tracking-widest mb-4"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
@@ -67,14 +68,14 @@ export function About() {
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
             Slice Enterprises is an infrastructure-focused enterprise holding company operating across structured land investment, enterprise web development, professional music production, and strategic business publishing — structured under centralized governance and long-term institutional design.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       {/* Founder Section */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative">
+            <Reveal className="relative" delay={40}>
               <div className="aspect-[3/4] max-w-md overflow-hidden">
                 <ImageWithFallback
                   src="/founder.png"
@@ -84,8 +85,8 @@ export function About() {
               </div>
               <div className="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-gold/30" />
               <div className="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-gold/30" />
-            </div>
-            <div>
+            </Reveal>
+            <Reveal delay={140}>
               <p
                 className="text-gold tracking-widest mb-4"
                 style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}
@@ -110,7 +111,7 @@ export function About() {
                   The long-term vision extends into international expansion, AI-integrated digital infrastructure, institutional investment partnerships, and multi-generational real estate asset development.
                 </p>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -118,15 +119,19 @@ export function About() {
       {/* Mission & Values */}
       <section className="py-20 md:py-28 bg-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="PRINCIPLES"
-            title="Core Values & Mission"
-            description="Our operational philosophy is guided by four structural principles that inform governance, expansion, and long-term enterprise design."
-          />
+          <Reveal>
+            <SectionHeading
+              label="PRINCIPLES"
+              title="Core Values & Mission"
+              description="Our operational philosophy is guided by four structural principles that inform governance, expansion, and long-term enterprise design."
+            />
+          </Reveal>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {values.map((value) => (
-              <div key={value.title} className="bg-navy border border-gold/10 p-8">
+            {values.map((value, index) => (
+              <Reveal key={value.title} delay={index * 120}>
+                <div className="division-card bg-navy border border-gold/10 p-8">
+                <div className="division-card__line mb-6" />
                 <div className="p-3 bg-gold/10 text-gold w-fit mb-6">
                   {value.icon}
                 </div>
@@ -136,7 +141,8 @@ export function About() {
                 <p className="text-muted-foreground" style={{ fontSize: "14px", lineHeight: "1.7" }}>
                   {value.description}
                 </p>
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -145,15 +151,18 @@ export function About() {
       {/* Enterprise Structure */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="STRUCTURE"
-            title="Enterprise Architecture"
-            description="Four operational divisions — land investment, web development, music production, and business publishing — each serving a defined sector under centralized governance and unified strategic direction."
-          />
+          <Reveal>
+            <SectionHeading
+              label="STRUCTURE"
+              title="Enterprise Architecture"
+              description="Four operational divisions — land investment, web development, music production, and business publishing — each serving a defined sector under centralized governance and unified strategic direction."
+            />
+          </Reveal>
 
           <div className="mt-16 space-y-4">
-            {divisions.map((div) => (
-              <div key={div.name} className="flex items-center gap-6 bg-charcoal border border-gold/10 p-6 md:p-8 group group-hover:border-gold/30 transition-all duration-300">
+            {divisions.map((div, index) => (
+              <Reveal key={div.name} delay={index * 120}>
+                <div className="division-card flex items-center gap-6 bg-charcoal border border-gold/10 p-6 md:p-8 group group-hover:border-gold/30 transition-all duration-300">
                 <Link
                   to={div.path}
                   className={`p-3 ${div.color === "blue" ? "bg-tech-blue/10 text-tech-blue" : "bg-gold/10 text-gold"} shrink-0 transition-all duration-300 hover:scale-110 hover:bg-gold/20`}
@@ -170,8 +179,9 @@ export function About() {
                     {div.description}
                   </p>
                 </div>
-                <div className={`w-2 h-2 shrink-0 ${div.color === "blue" ? "bg-tech-blue" : "bg-gold"} group-hover:scale-150 transition-transform duration-500`} />
-              </div>
+                <ArrowRight className="division-card__arrow w-4 h-4 text-muted-foreground" />
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -180,11 +190,13 @@ export function About() {
       {/* Roadmap */}
       <section className="py-20 md:py-28 bg-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="TRAJECTORY"
-            title="Expansion Roadmap"
-            description="A structured timeline of enterprise development, from foundation through current operations to planned expansion."
-          />
+          <Reveal>
+            <SectionHeading
+              label="TRAJECTORY"
+              title="Expansion Roadmap"
+              description="A structured timeline of enterprise development, from foundation through current operations to planned expansion."
+            />
+          </Reveal>
 
           <div className="mt-16 relative">
             {/* Timeline Line */}
@@ -192,8 +204,9 @@ export function About() {
 
             <div className="space-y-8">
               {milestones.map((milestone, idx) => (
-                <div
+                <Reveal
                   key={milestone.year}
+                  delay={idx * 90}
                   className={`relative flex items-start gap-6 md:gap-0 ${
                     idx % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                   }`}
@@ -210,7 +223,7 @@ export function About() {
                       {milestone.description}
                     </p>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -219,7 +232,7 @@ export function About() {
 
       {/* CTA */}
       <section className="py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2
             className="text-foreground mb-6"
             style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 600, lineHeight: 1.3 }}
@@ -232,13 +245,13 @@ export function About() {
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
+            className="engineered-button engineered-button--primary inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
             style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
           >
             Contact Us
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="motion-arrow w-4 h-4" />
           </Link>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

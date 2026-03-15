@@ -7,6 +7,7 @@ import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
 import { vwbServices, caseStudies, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { Reveal } from "../components/Reveal";
 import { toast, Toaster } from "sonner";
 
 const iconMap: Record<string, React.ReactNode> = {
@@ -52,7 +53,7 @@ export function VisionWebBuilders() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
           <p
             className="text-tech-blue tracking-widest mb-4"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
@@ -72,31 +73,35 @@ export function VisionWebBuilders() {
           </p>
           <a
             href="#quote"
-            className="inline-flex items-center gap-2 mt-8 bg-tech-blue text-white px-8 py-3 hover:bg-tech-blue-light transition-colors"
+            className="engineered-button inline-flex items-center gap-2 mt-8 bg-tech-blue text-white px-8 py-3 hover:bg-tech-blue-light transition-colors"
             style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
           >
             Request a Quote
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="motion-arrow w-4 h-4" />
           </a>
-        </div>
+        </Reveal>
       </section>
 
       {/* Services */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="CAPABILITIES"
-            title="Scalable Web Architecture & Automation"
-            description="Enterprise digital infrastructure services including custom web development, backend automation for business, and scalable platforms designed for reliability, security, and performance."
-            accentColor="blue"
-          />
+          <Reveal>
+            <SectionHeading
+              label="CAPABILITIES"
+              title="Scalable Web Architecture & Automation"
+              description="Enterprise digital infrastructure services including custom web development, backend automation for business, and scalable platforms designed for reliability, security, and performance."
+              accentColor="blue"
+            />
+          </Reveal>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {vwbServices.map((service) => (
-              <div
+            {vwbServices.map((service, index) => (
+              <Reveal key={service.id} delay={index * 90}>
+                <div
                 key={service.id}
-                className="bg-charcoal border border-gold/10 p-8 hover:border-tech-blue/30 transition-all duration-300 group"
+                className="division-card bg-charcoal border border-gold/10 p-8 hover:border-tech-blue/30 transition-all duration-300 group"
               >
+                <div className="division-card__line mb-6" />
                 <div className="p-3 bg-tech-blue/10 text-tech-blue w-fit mb-6 group-hover:bg-tech-blue/20 transition-colors">
                   {iconMap[service.icon]}
                 </div>
@@ -114,7 +119,8 @@ export function VisionWebBuilders() {
                     </li>
                   ))}
                 </ul>
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -123,27 +129,31 @@ export function VisionWebBuilders() {
       {/* Case Studies */}
       <section className="py-20 md:py-28 bg-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="CASE STUDIES"
-            title="Proven Delivery"
-            description="Selected projects demonstrating our engineering capabilities across industries and scales."
-            accentColor="blue"
-          />
+          <Reveal>
+            <SectionHeading
+              label="CASE STUDIES"
+              title="Proven Delivery"
+              description="Selected projects demonstrating our engineering capabilities across industries and scales."
+              accentColor="blue"
+            />
+          </Reveal>
 
           <div className="mt-16 space-y-8">
-            {caseStudies.map((study) => (
-              <div
+            {caseStudies.map((study, index) => (
+              <Reveal key={study.id} delay={index * 120}>
+                <div
                 key={study.id}
-                className="grid grid-cols-1 lg:grid-cols-3 gap-0 bg-navy border border-gold/10 overflow-hidden group"
+                className="division-card grid grid-cols-1 lg:grid-cols-3 gap-0 bg-navy border border-gold/10 overflow-hidden group"
               >
                 <div className="aspect-[16/10] lg:aspect-auto overflow-hidden">
                   <ImageWithFallback
                     src={study.image}
                     alt={study.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="division-card__bg w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>
                 <div className="lg:col-span-2 p-8 md:p-10 flex flex-col justify-center">
+                  <div className="division-card__line mb-4" />
                   <p className="text-tech-blue mb-2" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em" }}>
                     {study.category.toUpperCase()}
                   </p>
@@ -168,7 +178,8 @@ export function VisionWebBuilders() {
                     ))}
                   </div>
                 </div>
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -176,7 +187,7 @@ export function VisionWebBuilders() {
 
       {/* Quote Form */}
       <section id="quote" className="py-20 md:py-28">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="REQUEST A QUOTE"
             title="Start Your Enterprise Project"
@@ -278,14 +289,14 @@ export function VisionWebBuilders() {
 
             <button
               type="submit"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-tech-blue text-white px-10 py-3 hover:bg-tech-blue-light transition-colors"
+              className="engineered-button w-full sm:w-auto flex items-center justify-center gap-2 bg-tech-blue text-white px-10 py-3 hover:bg-tech-blue-light transition-colors"
               style={{ fontSize: "14px", fontWeight: 600 }}
             >
-              <Send className="w-4 h-4" />
+              <Send className="motion-arrow w-4 h-4" />
               Submit Quote Request
             </button>
           </form>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

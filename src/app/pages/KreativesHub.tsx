@@ -7,6 +7,7 @@ import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
 import { kreativeServices, portfolioItems, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { Reveal } from "../components/Reveal";
 import { toast, Toaster } from "sonner";
 
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -52,7 +53,7 @@ export function KreativesHub() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
           <p
             className="text-gold tracking-widest mb-4"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
@@ -70,24 +71,28 @@ export function KreativesHub() {
             A brand-focused music production studio and commercial audio production company delivering
             audio engineering services, podcast production, and creative brand development for artists and commercial clients.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       {/* Services Grid */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="SERVICES"
-            title="Brand & Commercial Production Capabilities"
-            description="Media production for businesses, brand content production, audio engineering services, and creative strategy — delivered with operational structure and measurable standards."
-          />
+          <Reveal>
+            <SectionHeading
+              label="SERVICES"
+              title="Brand & Commercial Production Capabilities"
+              description="Media production for businesses, brand content production, audio engineering services, and creative strategy — delivered with operational structure and measurable standards."
+            />
+          </Reveal>
 
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-            {kreativeServices.map((service) => (
-              <div
+            {kreativeServices.map((service, index) => (
+              <Reveal key={service.title} delay={index * 80}>
+                <div
                 key={service.title}
-                className="bg-charcoal border border-gold/10 p-6 hover:border-gold/25 transition-all duration-300 group"
+                className="division-card bg-charcoal border border-gold/10 p-6 hover:border-gold/25 transition-all duration-300 group"
               >
+                <div className="division-card__line mb-4" />
                 <div className="p-2.5 bg-gold/10 text-gold w-fit mb-4 group-hover:bg-gold/20 transition-colors">
                   {serviceIcons[service.icon]}
                 </div>
@@ -97,7 +102,8 @@ export function KreativesHub() {
                 <p className="text-muted-foreground" style={{ fontSize: "13px", lineHeight: "1.6" }}>
                   {service.description}
                 </p>
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -106,27 +112,31 @@ export function KreativesHub() {
       {/* Portfolio */}
       <section className="py-20 md:py-28 bg-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="PORTFOLIO"
-            title="Selected Work"
-            description="A curated selection of recent productions across music, film, photography, and audio engineering."
-          />
+          <Reveal>
+            <SectionHeading
+              label="PORTFOLIO"
+              title="Selected Work"
+              description="A curated selection of recent productions across music, film, photography, and audio engineering."
+            />
+          </Reveal>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {portfolioItems.map((item) => (
-              <div
+            {portfolioItems.map((item, index) => (
+              <Reveal key={item.id} delay={index * 120}>
+                <div
                 key={item.id}
-                className="group relative overflow-hidden bg-navy border border-gold/10"
+                className="group division-card relative overflow-hidden bg-navy border border-gold/10"
               >
                 <div className="aspect-[16/10] overflow-hidden">
                   <ImageWithFallback
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="division-card__bg w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-transparent" />
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <div className="division-card__line mb-3" />
                   <p className="text-gold mb-1" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em" }}>
                     {item.category.toUpperCase()}
                   </p>
@@ -135,7 +145,8 @@ export function KreativesHub() {
                   </h3>
                   <p className="text-muted-foreground" style={{ fontSize: "13px" }}>{item.description}</p>
                 </div>
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -145,7 +156,7 @@ export function KreativesHub() {
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative">
+            <Reveal className="relative" delay={60}>
               <div className="aspect-[4/3] overflow-hidden">
                 <ImageWithFallback
                   src={IMAGES.filmProduction}
@@ -154,8 +165,8 @@ export function KreativesHub() {
                 />
               </div>
               <div className="absolute -bottom-4 -right-4 w-20 h-20 border-b-2 border-r-2 border-gold/30" />
-            </div>
-            <div>
+            </Reveal>
+            <Reveal delay={150}>
               <SectionHeading
                 label="INFRASTRUCTURE"
                 title="Studio & Recording Infrastructure"
@@ -177,7 +188,7 @@ export function KreativesHub() {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -186,7 +197,7 @@ export function KreativesHub() {
       <section className="py-20 md:py-28 bg-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <div>
+            <Reveal>
               <div className="flex items-center gap-3 mb-6">
                 <Sparkles className="w-5 h-5 text-gold" />
                 <p
@@ -221,10 +232,11 @@ export function KreativesHub() {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
 
             {/* Access Request CTA */}
-            <div className="bg-navy border border-gold/10 p-8 flex flex-col justify-center">
+            <Reveal delay={130} className="division-card bg-navy border border-gold/10 p-8 flex flex-col justify-center">
+              <div className="division-card__line mb-6" />
               <div className="p-3 bg-gold/10 text-gold w-fit mb-6">
                 <Sparkles className="w-6 h-6" />
               </div>
@@ -239,20 +251,20 @@ export function KreativesHub() {
                 href="https://docs.google.com/forms/d/e/1FAIpQLSeRlUuYNcUCQXy5qvlycVMMxwcfZLlQwjq-Riyxem0At9IbFQ/viewform"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 px-8 hover:bg-gold-light transition-colors w-full sm:w-auto"
+                className="engineered-button engineered-button--primary inline-flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 px-8 hover:bg-gold-light transition-colors w-full sm:w-auto"
                 style={{ fontSize: "14px", fontWeight: 600 }}
               >
                 Apply Now
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="motion-arrow w-4 h-4" />
               </a>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* Project Request */}
       <section className="py-20 md:py-28">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="START A PROJECT"
             title="Submit a Project Request"
@@ -313,14 +325,14 @@ export function KreativesHub() {
             </div>
             <button
               type="submit"
-              className="flex items-center gap-2 bg-gold text-navy-brand px-10 py-3 hover:bg-gold-light transition-colors"
+              className="engineered-button engineered-button--primary flex items-center gap-2 bg-gold text-navy-brand px-10 py-3 hover:bg-gold-light transition-colors"
               style={{ fontSize: "14px", fontWeight: 600 }}
             >
-              <Send className="w-4 h-4" />
+              <Send className="motion-arrow w-4 h-4" />
               Submit Request
             </button>
           </form>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

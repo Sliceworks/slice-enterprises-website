@@ -86,7 +86,9 @@ export function Footer() {
 
         <div className="mt-16 pt-8 border-t border-gold/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground" style={{ fontSize: "13px" }}>
-            &copy; {new Date().getFullYear()} Slice Enterprises. All rights reserved.
+            © 2026 Slice Enterprises Limited | RC 9406946
+            <br />
+            All rights reserved.
           </p>
           <p className="text-muted-foreground/60" style={{ fontSize: "12px", letterSpacing: "0.1em" }}>
            ACCESS. LEGACY. FREEDOM.
