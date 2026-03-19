@@ -8,6 +8,7 @@ import { SEO } from "../components/SEO";
 import { IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Reveal } from "../components/Reveal";
+import { MagneticGlowButton } from "../components/MagneticGlowButton";
 
 const milestones = [
   { year: "Foundation", description: "Slice Enterprises established by Onovo Michael as a structured enterprise holding company." },
@@ -243,14 +244,10 @@ export function About() {
             Whether you're seeking enterprise web development, exploring property investment partnerships, or investigating strategic business opportunities —
             connect with the enterprise.
           </p>
-          <Link
-            to="/contact"
-            className="engineered-button engineered-button--primary inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
-            style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
-          >
+          <MagneticGlowButton to="/contact">
             Contact Us
-            <ArrowRight className="motion-arrow w-4 h-4" />
-          </Link>
+            <ArrowRight className="motion-arrow w-4 h-4 ml-2" />
+          </MagneticGlowButton>
         </Reveal>
       </section>
     </div>

@@ -7,6 +7,7 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Reveal } from "../components/Reveal";
 import { SmashText } from "../components/SmashText";
 import { SpeedRampText } from "../components/SpeedRampText";
+import { LetterTrail } from "../components/LetterTrail";
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("en-US", {
@@ -20,6 +21,7 @@ export function RulesPodcast() {
 
   return (
     <div>
+      <LetterTrail />
       <SEO
         title="Strategic Business Podcast | The Rules Podcast – Slice Enterprises"
         description="The Rules Podcast is a strategic business podcast and enterprise leadership platform featuring long-form discourse on institutional thinking, governance systems, and scalable business architecture for founders and enterprise operators."

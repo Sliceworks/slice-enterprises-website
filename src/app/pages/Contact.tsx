@@ -6,6 +6,7 @@ import {
 import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
 import { WordMorphText } from "../components/WordMorphText";
+import { NumberTrail } from "../components/NumberTrail";
 
 const branchOptions = [
   { value: "general", label: "General Inquiry", icon: <Mail className="w-4 h-4" /> },
@@ -30,6 +31,7 @@ export function Contact() {
 
   return (
     <div>
+      <NumberTrail />
       <SEO
         title="Contact & Strategic Partnerships | Slice Enterprises"
         description="Connect with Slice Enterprises for strategic partnerships, investment inquiries, and enterprise collaboration across all divisions."
