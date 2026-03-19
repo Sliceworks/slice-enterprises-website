@@ -13,7 +13,7 @@ export function ThemeToggle() {
     >
       {/* Sun — visible in light mode */}
       <Sun
-        className={`absolute w-[18px] h-[18px] transition-all duration-500 ${
+        className={`absolute w-[21px] h-[21px] transition-all duration-500 ${
           isLight
             ? "rotate-0 scale-100 opacity-100"
             : "rotate-90 scale-0 opacity-0"
@@ -23,7 +23,7 @@ export function ThemeToggle() {
 
       {/* Moon (crescent) — visible in dark mode */}
       <Moon
-        className={`absolute w-[18px] h-[18px] transition-all duration-500 ${
+        className={`absolute w-[21px] h-[21px] transition-all duration-500 ${
           isLight
             ? "-rotate-90 scale-0 opacity-0"
             : "rotate-0 scale-100 opacity-100"

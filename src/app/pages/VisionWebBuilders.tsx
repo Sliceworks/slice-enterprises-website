@@ -49,7 +49,7 @@ export function VisionWebBuilders() {
       />
 
       {/* Hero */}
-      <section className="relative py-20 md:py-28 overflow-hidden">
+      <section className="relative pt-20 pb-8 md:pt-28 md:pb-12 overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
             src={IMAGES.webDev}
@@ -100,7 +100,7 @@ export function VisionWebBuilders() {
       </section>
 
       {/* Services */}
-      <section className="py-20 md:py-28">
+      <section className="pt-8 pb-20 md:pt-12 md:pb-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading

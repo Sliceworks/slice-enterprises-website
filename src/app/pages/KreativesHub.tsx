@@ -116,7 +116,7 @@ export function KreativesHub() {
               className="text-gold tracking-widest mb-4 flex items-center min-h-[24px]"
               style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em", textTransform: "uppercase" }}
             >
-              <AutoCorrectText 
+              <AutoCorrectText
                 phrases={[
                   "BASIC STUDIO TIME ❌",
                   "JUST MAKING BEATS ❌",
@@ -146,45 +146,45 @@ export function KreativesHub() {
             prefersReducedMotion
               ? undefined
               : {
-                  rotateX: contentRotateX,
-                  opacity: contentOpacity,
-                  transformOrigin: "top center",
-                }
+                rotateX: contentRotateX,
+                opacity: contentOpacity,
+                transformOrigin: "top center",
+              }
           }
         >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              label="SERVICES"
-              title="Brand & Commercial Production Capabilities"
-              description="Media production for businesses, brand content production, audio engineering services, and creative strategy — delivered with operational structure and measurable standards."
-              typewriter
-            />
-          </Reveal>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <SectionHeading
+                label="SERVICES"
+                title="Brand & Commercial Production Capabilities"
+                description="Media production for businesses, brand content production, audio engineering services, and creative strategy — delivered with operational structure and measurable standards."
+                typewriter
+              />
+            </Reveal>
 
-          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-            {kreativeServices.map((service, index) => (
-              <ZoomReveal key={service.title} delay={index * 0.08}>
-                <div
-                key={service.title}
-                className="division-card bg-charcoal border border-gold/10 p-6 hover:border-gold/25 transition-all duration-300 group"
-              >
-                <div className="division-card__line mb-4" />
-                <div className="p-2.5 bg-gold/10 text-gold w-fit mb-4 group-hover:bg-gold/20 transition-colors">
-                  {serviceIcons[service.icon]}
-                </div>
-                <h3 className="text-foreground mb-2" style={{ fontSize: "15px", fontWeight: 600 }}>
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground" style={{ fontSize: "13px", lineHeight: "1.6" }}>
-                  {service.description}
-                </p>
-                </div>
-              </ZoomReveal>
-            ))}
+            <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              {kreativeServices.map((service, index) => (
+                <ZoomReveal key={service.title} delay={index * 0.08}>
+                  <div
+                    key={service.title}
+                    className="division-card bg-charcoal border border-gold/10 p-6 hover:border-gold/25 transition-all duration-300 group"
+                  >
+                    <div className="division-card__line mb-4" />
+                    <div className="p-2.5 bg-gold/10 text-gold w-fit mb-4 group-hover:bg-gold/20 transition-colors">
+                      {serviceIcons[service.icon]}
+                    </div>
+                    <h3 className="text-foreground mb-2" style={{ fontSize: "15px", fontWeight: 600 }}>
+                      {service.title}
+                    </h3>
+                    <p className="text-muted-foreground" style={{ fontSize: "13px", lineHeight: "1.6" }}>
+                      {service.description}
+                    </p>
+                  </div>
+                </ZoomReveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </motion.section>
+        </motion.section>
       </div>
 
       {/* Portfolio */}
@@ -203,27 +203,27 @@ export function KreativesHub() {
             {portfolioItems.map((item, index) => (
               <ZoomReveal key={item.id} delay={index * 0.12}>
                 <div
-                key={item.id}
-                className="group division-card relative overflow-hidden bg-navy border border-gold/10"
-              >
-                <div className="aspect-[16/10] overflow-hidden">
-                  <ImageWithFallback
-                    src={item.image}
-                    alt={item.title}
-                    className="division-card__bg w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-transparent" />
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <div className="division-card__line mb-3" />
-                  <p className="text-gold mb-1" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em" }}>
-                    {item.category.toUpperCase()}
-                  </p>
-                  <h3 className="text-foreground mb-2" style={{ fontSize: "18px", fontWeight: 600 }}>
-                    {item.title}
-                  </h3>
-                  <p className="text-muted-foreground" style={{ fontSize: "13px" }}>{item.description}</p>
-                </div>
+                  key={item.id}
+                  className="group division-card relative overflow-hidden bg-navy border border-gold/10"
+                >
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <ImageWithFallback
+                      src={item.image}
+                      alt={item.title}
+                      className="division-card__bg w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-transparent" />
+                  </div>
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <div className="division-card__line mb-3" />
+                    <p className="text-gold mb-1" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em" }}>
+                      {item.category.toUpperCase()}
+                    </p>
+                    <h3 className="text-foreground mb-2" style={{ fontSize: "18px", fontWeight: 600 }}>
+                      {item.title}
+                    </h3>
+                    <p className="text-muted-foreground" style={{ fontSize: "13px" }}>{item.description}</p>
+                  </div>
                 </div>
               </ZoomReveal>
             ))}

@@ -21,7 +21,7 @@ export function Navbar() {
   const isVisionPage = location.pathname === "/vision-web-builders";
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur-md border-b border-gold/10">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-navy/45 backdrop-blur-xl border-b border-white/20 shadow-[0_8px_32px_rgba(2,6,23,0.35)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
@@ -52,17 +52,17 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center ml-auto">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`engineered-nav-link px-3 xl:px-4 py-2 transition-colors duration-200 ${
+                className={`engineered-nav-link px-2.5 xl:px-3 py-2 transition-colors duration-200 ${
                   location.pathname.startsWith(link.path)
                     ? "text-gold is-active"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
-                style={{ fontSize: "13px", fontWeight: 500, letterSpacing: "0.05em" }}
+                style={{ fontSize: "14px", fontWeight: 500, letterSpacing: "0.05em" }}
               >
                 {link.name}
               </Link>
@@ -78,7 +78,7 @@ export function Navbar() {
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 text-muted-foreground hover:text-foreground transition-colors"
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
             </button>
           </div>
         </div>
@@ -98,7 +98,7 @@ export function Navbar() {
                     ? "text-gold bg-gold/5 border-l-2 border-gold"
                     : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                 }`}
-                style={{ fontSize: "14px", fontWeight: 500, letterSpacing: "0.05em" }}
+                style={{ fontSize: "15.5px", fontWeight: 500, letterSpacing: "0.05em" }}
               >
                 {link.name}
               </Link>
