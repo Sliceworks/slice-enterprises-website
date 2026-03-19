@@ -7,6 +7,8 @@ import { divisions } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Reveal } from "../components/Reveal";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { MagneticText } from "../components/MagneticText";
+import { WordMorphText } from "../components/WordMorphText";
 
 const divisionIcons: Record<string, React.ReactNode> = {
   "verified-property": <Building2 className="w-6 h-6" />,
@@ -67,12 +69,15 @@ export function Home() {
         </div>
 
         <div className={`hero-system__content relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center${heroReady ? " is-ready" : ""}`}>
-          <p
-            className="hero-system__eyebrow brand-wordmark mb-6"
+          <div
+            className="hero-system__eyebrow brand-wordmark mb-6 flex items-center justify-center min-h-[22px]"
             style={{ fontSize: "14.5px", letterSpacing: "0.3em" }}
           >
-            SLICE ENTERPRISES
-          </p>
+            <WordMorphText 
+              words={["SLICE ENTERPRISES", "SLICE INCORPORATED", "SLICE WORKS", "ONOVO MICHAEL"]} 
+              intervalDelay={2400} 
+            />
+          </div>
           <h1
             className="hero-headline text-foreground mb-6 max-w-4xl mx-auto"
             style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 700, lineHeight: 1.15 }}
@@ -93,13 +98,14 @@ export function Home() {
               <span className="text-gold">Engineered Scale.</span>
             </span>
           </h1>
-          <p
+          <div
             className="hero-system__description text-muted-foreground max-w-2xl mx-auto mb-10"
             style={{ fontSize: "17px", lineHeight: "1.8" }}
           >
-            An infrastructure-focused enterprise holding company building scalable digital systems,
-            structuring real estate assets, and operating professional media platforms under centralized governance.
-          </p>
+            <MagneticText
+              text="An infrastructure-focused enterprise holding company building scalable digital systems, structuring real estate assets, and operating professional media platforms under centralized governance."
+            />
+          </div>
           <div className="hero-system__actions flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/about"

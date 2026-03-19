@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
+import { WordMorphText } from "../components/WordMorphText";
 
 const branchOptions = [
   { value: "general", label: "General Inquiry", icon: <Mail className="w-4 h-4" /> },
@@ -38,12 +39,12 @@ export function Contact() {
       {/* Hero */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p
-            className="text-gold tracking-widest mb-4"
+          <div
+            className="text-gold tracking-widest mb-4 flex items-center min-h-[18px]"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
           >
-            CONTACT
-          </p>
+            <WordMorphText words={["CONTACT", "CONNECT", "COLLABORATE", "PARTNER"]} />
+          </div>
           <h1
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}

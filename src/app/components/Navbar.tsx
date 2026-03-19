@@ -3,6 +3,8 @@ import { Link, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
+import { GlitchText } from "./GlitchText";
+
 const navLinks = [
   { name: "Verified Property", path: "/verified-property" },
   { name: "Vision Web Builders", path: "/vision-web-builders" },
@@ -15,6 +17,8 @@ const navLinks = [
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+
+  const isVisionPage = location.pathname === "/vision-web-builders";
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur-md border-b border-gold/10">
@@ -31,9 +35,19 @@ export function Navbar() {
               decoding="async"
             />
             <div className="hidden sm:block">
-              <span className="brand-wordmark" style={{ fontSize: "15.5px" }}>
-                SLICE ENTERPRISES
-              </span>
+              {isVisionPage ? (
+                <GlitchText 
+                  text="SLICE ENTERPRISES" 
+                  enabled={true} 
+                  className="font-[800] tracking-[0.2em] uppercase" 
+                  doneClassName="brand-wordmark" 
+                  style={{ fontSize: "15.5px" }}
+                />
+              ) : (
+                <span className="brand-wordmark" style={{ fontSize: "15.5px" }}>
+                  SLICE ENTERPRISES
+                </span>
+              )}
             </div>
           </Link>
 

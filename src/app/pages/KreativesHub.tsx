@@ -12,6 +12,10 @@ import { Reveal } from "../components/Reveal";
 import { ZoomReveal } from "../components/ZoomReveal";
 import { MagneticGlowCard } from "../components/ui/MagneticGlowCard";
 import { toast, Toaster } from "sonner";
+import { AutoCorrectText } from "../components/AutoCorrectText";
+import { EnergyButton } from "../components/EnergyButton";
+import { SparkleTrail } from "../components/SparkleTrail";
+import { CoinAttractionButton } from "../components/CoinAttractionButton";
 
 const serviceIcons: Record<string, React.ReactNode> = {
   Music: <Music className="w-5 h-5" />,
@@ -58,6 +62,7 @@ export function KreativesHub() {
 
   return (
     <div>
+      <SparkleTrail />
       <style>{`
         .shimmer-text {
           background-image: linear-gradient(to right, 
@@ -107,12 +112,18 @@ export function KreativesHub() {
             <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
           </div>
           <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
-            <p
-              className="text-gold tracking-widest mb-4"
-              style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
+            <div
+              className="text-gold tracking-widest mb-4 flex items-center min-h-[24px]"
+              style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em", textTransform: "uppercase" }}
             >
-              THE KREATIVE'S HUB
-            </p>
+              <AutoCorrectText 
+                phrases={[
+                  "BASIC STUDIO TIME ❌",
+                  "JUST MAKING BEATS ❌",
+                  "THE KREATIVE'S HUB ✅"
+                ]}
+              />
+            </div>
             <h1
               className="text-foreground max-w-3xl"
               style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
@@ -317,7 +328,7 @@ export function KreativesHub() {
                   Interested in joining the Young Dreamers program? Fill out our short application form
                   and our team will review your submission and get back to you.
                 </p>
-                <a
+                <CoinAttractionButton
                   href="https://docs.google.com/forms/d/e/1FAIpQLSeRlUuYNcUCQXy5qvlycVMMxwcfZLlQwjq-Riyxem0At9IbFQ/viewform"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -326,7 +337,7 @@ export function KreativesHub() {
                 >
                   Apply Now
                   <ArrowRight className="motion-arrow w-4 h-4" />
-                </a>
+                </CoinAttractionButton>
               </MagneticGlowCard>
             </ZoomReveal>
           </div>
@@ -395,14 +406,15 @@ export function KreativesHub() {
                 style={{ fontSize: "14px" }}
               />
             </div>
-            <button
+            <EnergyButton
               type="submit"
-              className="engineered-button engineered-button--primary flex items-center gap-2 bg-gold text-navy-brand px-10 py-3 hover:bg-gold-light transition-colors"
+              theme="gold"
+              className="engineered-button engineered-button--primary flex items-center justify-center gap-2 bg-gold text-navy-brand px-10 py-3 hover:bg-gold-light transition-colors"
               style={{ fontSize: "14px", fontWeight: 600 }}
             >
               <Send className="motion-arrow w-4 h-4" />
               Submit Request
-            </button>
+            </EnergyButton>
           </form>
         </Reveal>
       </section>

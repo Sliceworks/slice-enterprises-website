@@ -8,7 +8,11 @@ import { SEO } from "../components/SEO";
 import { vwbServices, caseStudies, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Reveal } from "../components/Reveal";
+import { AIThinkingText } from "../components/AIThinkingText";
+import { MagneticText } from "../components/MagneticText";
 import { toast, Toaster } from "sonner";
+import { EnergyButton } from "../components/EnergyButton";
+import { CodeTrail } from "../components/CodeTrail";
 
 const iconMap: Record<string, React.ReactNode> = {
   Globe: <Globe className="w-6 h-6" />,
@@ -36,6 +40,7 @@ export function VisionWebBuilders() {
 
   return (
     <div>
+      <CodeTrail />
       <Toaster position="top-right" theme="dark" />
       <SEO
         title="Enterprise Web Development Company | Vision Web Builders – Slice Enterprises"
@@ -54,12 +59,23 @@ export function VisionWebBuilders() {
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
         </div>
         <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
-          <p
-            className="text-tech-blue tracking-widest mb-4"
+          <div
+            className="text-tech-blue tracking-widest mb-4 flex items-center h-[24px]"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
           >
-            VISION WEB BUILDERS
-          </p>
+            <AIThinkingText 
+              thinkingLines={[
+                "initializing system architecture...",
+                "analyzing scale parameters...",
+                "compiling infrastructure nodes...",
+                "routing secure endpoints...",
+                "verifying network integrity...",
+                "optimizing payload delivery...",
+                "establishing quantum sync..."
+              ]}
+              finalText="VISION WEB BUILDERS"
+            />
+          </div>
           <h1
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
@@ -67,10 +83,11 @@ export function VisionWebBuilders() {
             Enterprise Web Systems &
             <span className="text-tech-blue"> Digital Infrastructure</span>
           </h1>
-          <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            A digital infrastructure firm designing custom web systems for companies, scalable
-            website infrastructure, and business automation systems built for enterprise-level operations.
-          </p>
+          <div className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
+            <MagneticText 
+              text="A digital infrastructure firm designing custom web systems for companies, scalable website infrastructure, and business automation systems built for enterprise-level operations."
+            />
+          </div>
           <a
             href="#quote"
             className="engineered-button inline-flex items-center gap-2 mt-8 bg-tech-blue text-white px-8 py-3 hover:bg-tech-blue-light transition-colors"
@@ -287,14 +304,15 @@ export function VisionWebBuilders() {
               />
             </div>
 
-            <button
+            <EnergyButton
               type="submit"
+              theme="blue"
               className="engineered-button w-full sm:w-auto flex items-center justify-center gap-2 bg-tech-blue text-white px-10 py-3 hover:bg-tech-blue-light transition-colors"
               style={{ fontSize: "14px", fontWeight: 600 }}
             >
               <Send className="motion-arrow w-4 h-4" />
               Submit Quote Request
-            </button>
+            </EnergyButton>
           </form>
         </Reveal>
       </section>

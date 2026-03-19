@@ -5,6 +5,8 @@ import { SEO } from "../components/SEO";
 import { episodes, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Reveal } from "../components/Reveal";
+import { SmashText } from "../components/SmashText";
+import { SpeedRampText } from "../components/SpeedRampText";
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("en-US", {
@@ -50,18 +52,33 @@ export function RulesPodcast() {
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
         </div>
         <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
-          <p
-            className="text-gold tracking-widest mb-4"
-            style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
+          <div
+            className="text-gold tracking-widest mb-4 flex items-center min-h-[24px]"
+            style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em", textTransform: "uppercase" }}
           >
-            THE RULES PODCAST
-          </p>
+            <SpeedRampText
+              phrases={[
+                "JUST ANOTHER PODCAST...",
+                "GENERIC BUSINESS TALK...",
+                "MOTIVATIONAL FLUFF...",
+                "THE RULES PODCAST"
+              ]}
+            />
+          </div>
           <h1
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            Strategic Enterprise &
-            <span className="text-gold"> Leadership Podcast</span>
+            <SmashText 
+              initialText="HUSTLE CULTURE & TACTICS"
+              finalText={
+                <>
+                  Strategic Enterprise &
+                  <br className="hidden lg:block space-y-2" />
+                  <span className="text-gold"> Leadership Podcast</span>
+                </>
+              }
+            />
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
             Long-form discourse on entrepreneurship strategy, institutional thinking, governance and scale,
