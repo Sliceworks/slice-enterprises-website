@@ -1,9 +1,9 @@
-import { useState, useRef } from "react";
+import { memo, useEffect, useState, useRef } from "react";
 import {
   Music, Star, Search, Mic, Sliders, Headphones,
   Building2, FileText, Film, Camera, ArrowRight, Send, Sparkles,
 } from "lucide-react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
 import { kreativeServices, portfolioItems, IMAGES } from "../data/mock-data";
@@ -30,6 +30,19 @@ const serviceIcons: Record<string, React.ReactNode> = {
   Camera: <Camera className="w-5 h-5" />,
 };
 
+const ServicesSectionHeading = memo(function ServicesSectionHeading() {
+  return (
+    <Reveal>
+      <SectionHeading
+        label="SERVICES"
+        title="Brand & Commercial Production Capabilities"
+        description="Media production for businesses, brand content production, audio engineering services, and creative strategy — delivered with operational structure and measurable standards."
+        typewriter
+      />
+    </Reveal>
+  );
+});
+
 export function KreativesHub() {
   const [requestForm, setRequestForm] = useState({
     name: "", email: "", service: "", description: "",
@@ -53,6 +66,43 @@ export function KreativesHub() {
   /* Content section folds up (3D hinge effect) */
   const contentRotateX = useTransform(scrollYProgress, [0, 1], ["-45deg", "0deg"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [0.3, 1]);
+
+  const servicesScrollRef = useRef<HTMLDivElement>(null);
+  const servicesViewportRef = useRef<HTMLDivElement>(null);
+  const servicesTrackRef = useRef<HTMLDivElement>(null);
+  const [servicesProgress, setServicesProgress] = useState(0);
+  const [servicesMaxTranslate, setServicesMaxTranslate] = useState(0);
+
+  const { scrollYProgress: servicesScrollProgress } = useScroll({
+    target: servicesScrollRef,
+    offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(servicesScrollProgress, "change", (latest) => {
+    setServicesProgress(latest);
+  });
+
+  useEffect(() => {
+    const updateServicesMetrics = () => {
+      const viewportEl = servicesViewportRef.current;
+      const trackEl = servicesTrackRef.current;
+
+      if (!viewportEl || !trackEl) {
+        return;
+      }
+
+      setServicesMaxTranslate(Math.max(0, trackEl.scrollWidth - viewportEl.clientWidth));
+    };
+
+    updateServicesMetrics();
+    window.addEventListener("resize", updateServicesMetrics);
+
+    return () => {
+      window.removeEventListener("resize", updateServicesMetrics);
+    };
+  }, []);
+
+  const servicesTrackX = useTransform(servicesScrollProgress, [0, 1], [0, -servicesMaxTranslate]);
 
   const handleProjectRequest = (e: React.FormEvent) => {
     e.preventDefault();
@@ -153,35 +203,46 @@ export function KreativesHub() {
           }
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Reveal>
-              <SectionHeading
-                label="SERVICES"
-                title="Brand & Commercial Production Capabilities"
-                description="Media production for businesses, brand content production, audio engineering services, and creative strategy — delivered with operational structure and measurable standards."
-                typewriter
-              />
-            </Reveal>
+            <div ref={servicesScrollRef} className="relative mt-2 h-[260vh]">
+              <div className="sticky top-16 md:top-20">
+                <ServicesSectionHeading />
 
-            <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-              {kreativeServices.map((service, index) => (
-                <ZoomReveal key={service.title} delay={index * 0.08}>
-                  <div
-                    key={service.title}
-                    className="division-card bg-charcoal border border-gold/10 p-6 hover:border-gold/25 transition-all duration-300 group"
+                <div ref={servicesViewportRef} className="mt-16 overflow-hidden">
+                  <motion.div
+                    ref={servicesTrackRef}
+                    className="flex gap-4 w-max pr-4"
+                    style={{ x: servicesTrackX }}
                   >
-                    <div className="division-card__line mb-4" />
-                    <div className="p-2.5 bg-gold/10 text-gold w-fit mb-4 group-hover:bg-gold/20 transition-colors">
-                      {serviceIcons[service.icon]}
-                    </div>
-                    <h3 className="text-foreground mb-2" style={{ fontSize: "15px", fontWeight: 600 }}>
-                      {service.title}
-                    </h3>
-                    <p className="text-muted-foreground" style={{ fontSize: "13px", lineHeight: "1.6" }}>
-                      {service.description}
-                    </p>
-                  </div>
-                </ZoomReveal>
-              ))}
+                    {kreativeServices.map((service, index) => {
+                      const normalizedCenter =
+                        kreativeServices.length > 1 ? index / (kreativeServices.length - 1) : 0;
+                      const distanceFromCenter = Math.abs(servicesProgress - normalizedCenter);
+                      const scale = Math.max(0.82, 1.08 - distanceFromCenter * 1.25);
+
+                      return (
+                        <motion.div
+                          key={service.title}
+                          style={{ scale }}
+                          className="origin-center transition-transform duration-150"
+                        >
+                          <div className="division-card bg-charcoal border border-gold/10 p-6 hover:border-gold/25 transition-all duration-300 group w-[260px] sm:w-[280px]">
+                            <div className="division-card__line mb-4" />
+                            <div className="p-2.5 bg-gold/10 text-gold w-fit mb-4 group-hover:bg-gold/20 transition-colors">
+                              {serviceIcons[service.icon]}
+                            </div>
+                            <h3 className="text-foreground mb-2" style={{ fontSize: "15px", fontWeight: 600 }}>
+                              {service.title}
+                            </h3>
+                            <p className="text-muted-foreground" style={{ fontSize: "13px", lineHeight: "1.6" }}>
+                              {service.description}
+                            </p>
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+                  </motion.div>
+                </div>
+              </div>
             </div>
           </div>
         </motion.section>
