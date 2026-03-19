@@ -10,6 +10,7 @@ import { kreativeServices, portfolioItems, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Reveal } from "../components/Reveal";
 import { ZoomReveal } from "../components/ZoomReveal";
+import { MagneticGlowCard } from "../components/ui/MagneticGlowCard";
 import { toast, Toaster } from "sonner";
 
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -57,6 +58,31 @@ export function KreativesHub() {
 
   return (
     <div>
+      <style>{`
+        .shimmer-text {
+          background-image: linear-gradient(to right, 
+            var(--color-foreground) 0%, 
+            var(--color-foreground) 45%, 
+            var(--color-gold) 50%, 
+            #ffffff 55%, 
+            var(--color-gold) 60%, 
+            var(--color-foreground) 100%
+          );
+          background-size: 200% auto;
+          color: transparent;
+          background-clip: text;
+          -webkit-background-clip: text;
+          background-position: 0% center;
+        }
+        .group:hover .shimmer-text {
+          animation: shine 3s linear infinite;
+        }
+        @keyframes shine {
+          to {
+            background-position: -200% center;
+          }
+        }
+      `}</style>
       <Toaster position="top-right" theme="dark" />
       <SEO
         title="Professional Music & Media Production Studio | The Kreative's Hub – Slice Enterprises"
@@ -278,28 +304,30 @@ export function KreativesHub() {
             </Reveal>
 
             {/* Access Request CTA */}
-            <ZoomReveal delay={0.13} className="division-card bg-navy border border-gold/10 p-8 flex flex-col justify-center">
-              <div className="division-card__line mb-6" />
-              <div className="p-3 bg-gold/10 text-gold w-fit mb-6">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <h3 className="text-foreground mb-4" style={{ fontSize: "18px", fontWeight: 600 }}>
-                Request Program Access
-              </h3>
-              <p className="text-muted-foreground mb-8" style={{ fontSize: "14px", lineHeight: "1.7" }}>
-                Interested in joining the Young Dreamers program? Fill out our short application form
-                and our team will review your submission and get back to you.
-              </p>
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSeRlUuYNcUCQXy5qvlycVMMxwcfZLlQwjq-Riyxem0At9IbFQ/viewform"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="engineered-button engineered-button--primary inline-flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 px-8 hover:bg-gold-light transition-colors w-full sm:w-auto"
-                style={{ fontSize: "14px", fontWeight: 600 }}
-              >
-                Apply Now
-                <ArrowRight className="motion-arrow w-4 h-4" />
-              </a>
+            <ZoomReveal delay={0.13}>
+              <MagneticGlowCard className="division-card border border-gold/10 rounded-xl" style={{ perspective: "1000px" }}>
+                <div className="division-card__line mb-6" />
+                <div className="p-3 bg-gold/10 text-gold w-fit mb-6 pointer-events-none">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <h3 className="text-foreground mb-4 shimmer-text" style={{ fontSize: "18px", fontWeight: 600 }}>
+                  Request Program Access
+                </h3>
+                <p className="text-muted-foreground mb-8 pointer-events-none" style={{ fontSize: "14px", lineHeight: "1.7" }}>
+                  Interested in joining the Young Dreamers program? Fill out our short application form
+                  and our team will review your submission and get back to you.
+                </p>
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSeRlUuYNcUCQXy5qvlycVMMxwcfZLlQwjq-Riyxem0At9IbFQ/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="engineered-button engineered-button--primary inline-flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 px-8 hover:bg-gold-light transition-colors w-full sm:w-auto mt-auto"
+                  style={{ fontSize: "14px", fontWeight: 600 }}
+                >
+                  Apply Now
+                  <ArrowRight className="motion-arrow w-4 h-4" />
+                </a>
+              </MagneticGlowCard>
             </ZoomReveal>
           </div>
         </div>
