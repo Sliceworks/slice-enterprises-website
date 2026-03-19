@@ -13,6 +13,7 @@ import { MagneticText } from "../components/MagneticText";
 import { toast, Toaster } from "sonner";
 import { EnergyButton } from "../components/EnergyButton";
 import { CodeTrail } from "../components/CodeTrail";
+import { ScrollBlendRevealHeading } from "../components/ScrollBlendRevealHeading";
 
 const iconMap: Record<string, React.ReactNode> = {
   Globe: <Globe className="w-6 h-6" />,
@@ -49,7 +50,7 @@ export function VisionWebBuilders() {
       />
 
       {/* Hero */}
-      <section className="relative pt-20 pb-8 md:pt-28 md:pb-12 overflow-hidden">
+      <section className="relative pt-20 pb-10 md:pt-28 md:pb-16 overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
             src={IMAGES.webDev}
@@ -100,16 +101,14 @@ export function VisionWebBuilders() {
       </section>
 
       {/* Services */}
-      <section className="pt-8 pb-20 md:pt-12 md:pb-28">
+      <section className="pt-10 pb-20 md:pt-16 md:pb-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              label="CAPABILITIES"
-              title="Scalable Web Architecture & Automation"
-              description="Enterprise digital infrastructure services including custom web development, backend automation for business, and scalable platforms designed for reliability, security, and performance."
-              accentColor="blue"
-            />
-          </Reveal>
+          <ScrollBlendRevealHeading
+            label="CAPABILITIES"
+            title="Scalable Web Architecture & Automation"
+            description={"Enterprise digital infrastructure services including custom web development, backend\nautomation for business, and scalable platforms designed for reliability, security, and\nperformance."}
+            accentColor="blue"
+          />
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {vwbServices.map((service, index) => (
