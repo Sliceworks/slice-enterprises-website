@@ -416,6 +416,42 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* ── Scroll-up reveal (Hero → next section) ── */
+  /* ── Scroll-up reveal (Hero → next section) ── */
+  .scroll-reveal-wrap {
+    position: relative;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+  }
+
+  .scroll-reveal-hero {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    transform-style: preserve-3d;
+  }
+
+  .scroll-reveal-content {
+    position: relative;
+    z-index: 10;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.45);
+    background-color: var(--surface-navy);
+    transform-origin: top center;
+    transform-style: preserve-3d;
+  }
+
+  /* ── Scroll-triggered typewriter (character-level) ── */
+  .scroll-typewriter-word {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .scroll-typewriter-char {
+    display: inline-block;
+  }
 }
 
 @keyframes fade-up-enter {
@@ -493,6 +529,14 @@
   .reveal.is-visible {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .scroll-reveal-wrap {
+    height: auto !important;
+  }
+
+  .scroll-reveal-hero {
+    position: relative !important;
   }
 
   .engineered-button:hover,

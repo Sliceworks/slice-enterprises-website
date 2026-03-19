@@ -1,13 +1,15 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   Music, Star, Search, Mic, Sliders, Headphones,
   Building2, FileText, Film, Camera, ArrowRight, Send, Sparkles,
 } from "lucide-react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
 import { kreativeServices, portfolioItems, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Reveal } from "../components/Reveal";
+import { ZoomReveal } from "../components/ZoomReveal";
 import { toast, Toaster } from "sonner";
 
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -28,6 +30,25 @@ export function KreativesHub() {
     name: "", email: "", service: "", description: "",
   });
 
+  /* ── Scroll-up reveal: Hero → Services Grid ── */
+  const contentRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Track the window where the top of the content slides from bottom of viewport to top of viewport */
+  const { scrollYProgress } = useScroll({
+    target: contentRef,
+    offset: ["start end", "start start"],
+  });
+
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.85]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
+
+  /* Content section folds up (3D hinge effect) */
+  const contentRotateX = useTransform(scrollYProgress, [0, 1], ["-45deg", "0deg"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [0.3, 1]);
+
   const handleProjectRequest = (e: React.FormEvent) => {
     e.preventDefault();
     toast.success("Project request submitted. Our creative team will reach out within 48 hours.");
@@ -43,51 +64,70 @@ export function KreativesHub() {
         canonical="/kreatives-hub"
       />
 
-      {/* Hero */}
-      <section className="relative py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0">
-          <ImageWithFallback
-            src={IMAGES.studio}
-            alt="The Kreative's Hub — professional music production and media engineering studio"
-            className="w-full h-full object-cover opacity-15"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
-        </div>
-        <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
-          <p
-            className="text-gold tracking-widest mb-4"
-            style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
-          >
-            THE KREATIVE'S HUB
-          </p>
-          <h1
-            className="text-foreground max-w-3xl"
-            style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
-          >
-            Professional Music &
-            <span className="text-gold"> Media Production</span>
-          </h1>
-          <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            A brand-focused music production studio and commercial audio production company delivering
-            audio engineering services, podcast production, and creative brand development for artists and commercial clients.
-          </p>
-        </Reveal>
-      </section>
+      {/* Scroll-up reveal wrapper grouping BOTH Hero and Content */}
+      <div className="scroll-reveal-wrap">
+        <motion.section
+          className="scroll-reveal-hero relative min-h-screen flex items-center overflow-hidden"
+          style={
+            prefersReducedMotion ? undefined : { scale: heroScale, opacity: heroOpacity }
+          }
+        >
+          <div className="absolute inset-0">
+            <ImageWithFallback
+              src={IMAGES.studio}
+              alt="The Kreative's Hub — professional music production and media engineering studio"
+              className="w-full h-full object-cover opacity-15"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
+          </div>
+          <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
+            <p
+              className="text-gold tracking-widest mb-4"
+              style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
+            >
+              THE KREATIVE'S HUB
+            </p>
+            <h1
+              className="text-foreground max-w-3xl"
+              style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
+            >
+              Professional Music &
+              <span className="text-gold"> Media Production</span>
+            </h1>
+            <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
+              A brand-focused music production studio and commercial audio production company delivering
+              audio engineering services, podcast production, and creative brand development for artists and commercial clients.
+            </p>
+          </Reveal>
+        </motion.section>
 
-      {/* Services Grid */}
-      <section className="py-20 md:py-28">
+        {/* Services Grid — floats up over the pinned Hero in 3D */}
+        <motion.section
+          ref={contentRef}
+          className="scroll-reveal-content py-20 md:py-28"
+          style={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  rotateX: contentRotateX,
+                  opacity: contentOpacity,
+                  transformOrigin: "top center",
+                }
+          }
+        >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               label="SERVICES"
               title="Brand & Commercial Production Capabilities"
               description="Media production for businesses, brand content production, audio engineering services, and creative strategy — delivered with operational structure and measurable standards."
+              typewriter
             />
           </Reveal>
 
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             {kreativeServices.map((service, index) => (
-              <Reveal key={service.title} delay={index * 80}>
+              <ZoomReveal key={service.title} delay={index * 0.08}>
                 <div
                 key={service.title}
                 className="division-card bg-charcoal border border-gold/10 p-6 hover:border-gold/25 transition-all duration-300 group"
@@ -103,11 +143,12 @@ export function KreativesHub() {
                   {service.description}
                 </p>
                 </div>
-              </Reveal>
+              </ZoomReveal>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
+      </div>
 
       {/* Portfolio */}
       <section className="py-20 md:py-28 bg-charcoal">
@@ -117,12 +158,13 @@ export function KreativesHub() {
               label="PORTFOLIO"
               title="Selected Work"
               description="A curated selection of recent productions across music, film, photography, and audio engineering."
+              typewriter
             />
           </Reveal>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
             {portfolioItems.map((item, index) => (
-              <Reveal key={item.id} delay={index * 120}>
+              <ZoomReveal key={item.id} delay={index * 0.12}>
                 <div
                 key={item.id}
                 className="group division-card relative overflow-hidden bg-navy border border-gold/10"
@@ -146,7 +188,7 @@ export function KreativesHub() {
                   <p className="text-muted-foreground" style={{ fontSize: "13px" }}>{item.description}</p>
                 </div>
                 </div>
-              </Reveal>
+              </ZoomReveal>
             ))}
           </div>
         </div>
@@ -172,6 +214,7 @@ export function KreativesHub() {
                 title="Studio & Recording Infrastructure"
                 description="Professional recording studio services and production infrastructure supporting projects from concept to completion — backed by industry-standard equipment and experienced engineers."
                 align="left"
+                typewriter
               />
               <div className="mt-8 space-y-4">
                 {[
@@ -235,7 +278,7 @@ export function KreativesHub() {
             </Reveal>
 
             {/* Access Request CTA */}
-            <Reveal delay={130} className="division-card bg-navy border border-gold/10 p-8 flex flex-col justify-center">
+            <ZoomReveal delay={0.13} className="division-card bg-navy border border-gold/10 p-8 flex flex-col justify-center">
               <div className="division-card__line mb-6" />
               <div className="p-3 bg-gold/10 text-gold w-fit mb-6">
                 <Sparkles className="w-6 h-6" />
@@ -257,7 +300,7 @@ export function KreativesHub() {
                 Apply Now
                 <ArrowRight className="motion-arrow w-4 h-4" />
               </a>
-            </Reveal>
+            </ZoomReveal>
           </div>
         </div>
       </section>
@@ -269,6 +312,7 @@ export function KreativesHub() {
             label="START A PROJECT"
             title="Submit a Project Request"
             description="Tell us about your creative project and our production team will prepare a tailored proposal."
+            typewriter
           />
 
           <form onSubmit={handleProjectRequest} className="mt-12 space-y-6">
