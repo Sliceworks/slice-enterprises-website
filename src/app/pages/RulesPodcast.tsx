@@ -1,5 +1,6 @@
 import { Link } from "react-router";
-import { Clock, Calendar, Tag, ArrowRight, Quote } from "lucide-react";
+import { useState, useRef } from "react";
+import { Clock, Calendar, Tag, ArrowRight, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
 import { episodes, IMAGES } from "../data/mock-data";
@@ -18,6 +19,56 @@ function formatDate(dateStr: string) {
 export function RulesPodcast() {
   const latestEpisode = episodes[0];
   const archiveEpisodes = episodes.slice(1);
+
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleScroll = () => {
+    if (!carouselRef.current) return;
+    const container = carouselRef.current;
+    const scrollPosition = container.scrollLeft + container.clientWidth / 2;
+    
+    let closestIndex = 0;
+    let minDistance = Infinity;
+    
+    Array.from(container.children).forEach((child, index) => {
+      const el = child as HTMLElement;
+      const childCenter = el.offsetLeft + el.clientWidth / 2;
+      const distance = Math.abs(scrollPosition - childCenter);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    if (activeIndex !== closestIndex) {
+        setActiveIndex(closestIndex);
+    }
+  };
+
+  const scrollCarousel = (direction: "left" | "right") => {
+    if (!carouselRef.current) return;
+    const container = carouselRef.current;
+    // Scroll by ~80% of container width to show the next item peeking slightly
+    const scrollAmount = container.clientWidth * 0.8;
+    container.scrollBy({
+      left: direction === "left" ? -scrollAmount : scrollAmount,
+      behavior: "smooth"
+    });
+  };
+
+  const scrollToIndex = (index: number) => {
+     if (!carouselRef.current) return;
+     const container = carouselRef.current;
+     const child = container.children[index] as HTMLElement;
+     if (child) {
+        const scrollLeft = child.offsetLeft - (container.clientWidth / 2) + (child.clientWidth / 2);
+        container.scrollTo({
+           left: scrollLeft,
+           behavior: 'smooth'
+        });
+     }
+  };
 
   return (
     <div>
@@ -162,55 +213,100 @@ export function RulesPodcast() {
             />
           </Reveal>
 
-          <div className="mt-12 space-y-4">
-            {archiveEpisodes.map((episode, index) => (
-              <Reveal key={episode.id} delay={index * 100}>
-                <Link
-                key={episode.id}
-                to={`/rules-podcast/${episode.id}`}
-                className="group division-card flex flex-col md:flex-row gap-6 bg-navy border border-gold/10 hover:border-gold/25 p-6 transition-all duration-300"
+          <div className="mt-12 relative w-full">
+            <style>{`
+              .hide-scroll::-webkit-scrollbar {
+                display: none;
+              }
+            `}</style>
+            <div 
+              ref={carouselRef}
+              onScroll={handleScroll}
+              className="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 hide-scroll"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
+              {archiveEpisodes.map((episode, index) => (
+                <div key={episode.id} className="shrink-0 w-[90%] md:w-[600px] lg:w-[650px] snap-center flex">
+                  <Reveal delay={index * 100} className="w-full flex">
+                    <Link
+                      to={`/rules-podcast/${episode.id}`}
+                      className="group division-card flex flex-col md:flex-row gap-6 bg-navy border border-gold/10 hover:border-gold/25 p-6 transition-all duration-300 w-full"
+                    >
+                      <div className="shrink-0 w-full md:w-48 aspect-[16/10] md:aspect-square overflow-hidden">
+                        <ImageWithFallback
+                          src={episode.image}
+                          alt={episode.title}
+                          className="division-card__bg w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="division-card__line mb-3" />
+                        <div className="flex items-center gap-3 text-muted-foreground mb-3 flex-wrap">
+                          <span className="text-gold" style={{ fontSize: "12px", fontWeight: 600 }}>
+                            S{episode.season} E{episode.number}
+                          </span>
+                          <span style={{ fontSize: "13px" }}>{formatDate(episode.date)}</span>
+                          <span className="flex items-center gap-1" style={{ fontSize: "13px" }}>
+                            <Clock className="w-3.5 h-3.5" />
+                            {episode.duration}
+                          </span>
+                        </div>
+                        <h3 className="text-foreground mb-2 group-hover:text-gold transition-colors" style={{ fontSize: "18px", fontWeight: 600 }}>
+                          {episode.title}
+                        </h3>
+                        <p className="text-muted-foreground mb-4 line-clamp-2" style={{ fontSize: "14px", lineHeight: "1.7" }}>
+                          {episode.description}
+                        </p>
+                        <div className="flex items-center gap-2 flex-wrap mt-auto">
+                          {episode.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="flex items-center gap-1 bg-gold/5 border border-gold/10 text-muted-foreground px-2.5 py-1"
+                              style={{ fontSize: "11px", fontWeight: 500 }}
+                            >
+                              <Tag className="w-3 h-3" />
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </Link>
+                  </Reveal>
+                </div>
+              ))}
+            </div>
+
+            {/* Pagination Controls */}
+            <div className="flex items-center justify-center gap-4 mt-8 pb-4">
+              <button 
+                onClick={() => scrollCarousel("left")}
+                className="p-2.5 rounded-full bg-navy border border-gold/10 hover:border-gold/30 text-muted-foreground hover:text-gold transition-colors"
+                aria-label="Previous slide"
               >
-                <div className="shrink-0 w-full md:w-48 aspect-[16/10] md:aspect-square overflow-hidden">
-                  <ImageWithFallback
-                    src={episode.image}
-                    alt={episode.title}
-                    className="division-card__bg w-full h-full object-cover"
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-navy border border-gold/10">
+                {archiveEpisodes.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => scrollToIndex(i)}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      activeIndex === i ? "w-7 bg-gold" : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50"
+                    }`}
+                    aria-label={`Go to slide ${i + 1}`}
                   />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="division-card__line mb-3" />
-                  <div className="flex items-center gap-3 text-muted-foreground mb-3 flex-wrap">
-                    <span className="text-gold" style={{ fontSize: "12px", fontWeight: 600 }}>
-                      S{episode.season} E{episode.number}
-                    </span>
-                    <span style={{ fontSize: "13px" }}>{formatDate(episode.date)}</span>
-                    <span className="flex items-center gap-1" style={{ fontSize: "13px" }}>
-                      <Clock className="w-3.5 h-3.5" />
-                      {episode.duration}
-                    </span>
-                  </div>
-                  <h3 className="text-foreground mb-2 group-hover:text-gold transition-colors" style={{ fontSize: "18px", fontWeight: 600 }}>
-                    {episode.title}
-                  </h3>
-                  <p className="text-muted-foreground mb-4 line-clamp-2" style={{ fontSize: "14px", lineHeight: "1.7" }}>
-                    {episode.description}
-                  </p>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    {episode.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="flex items-center gap-1 bg-gold/5 border border-gold/10 text-muted-foreground px-2.5 py-1"
-                        style={{ fontSize: "11px", fontWeight: 500 }}
-                      >
-                        <Tag className="w-3 h-3" />
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                </Link>
-              </Reveal>
-            ))}
+                ))}
+              </div>
+
+              <button 
+                onClick={() => scrollCarousel("right")}
+                className="p-2.5 rounded-full bg-navy border border-gold/10 hover:border-gold/30 text-muted-foreground hover:text-gold transition-colors"
+                aria-label="Next slide"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
