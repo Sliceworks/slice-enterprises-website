@@ -76,7 +76,7 @@ export function VisionWebBuilders() {
   };
 
   return (
-    <div>
+    <div className="overflow-x-clip">
       {showCodeTrail && <CodeTrail />}
       <Toaster position="top-right" theme="dark" />
       <SEO

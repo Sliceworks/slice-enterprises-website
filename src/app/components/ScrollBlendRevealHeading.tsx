@@ -44,8 +44,7 @@ function RevealText({
     <span className={className} style={style}>
       {chars.map((char, index) => {
         const isVisibleChar = index < revealCount;
-        const isSpace = char === " ";
-        const content = isSpace ? "\u00A0" : char;
+        const content = char;
 
         return (
           <span
@@ -136,7 +135,7 @@ export function ScrollBlendRevealHeading({
           )}
 
           <h2
-            className="mb-4"
+            className="mb-4 break-words [overflow-wrap:anywhere]"
             style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)", fontWeight: 600, lineHeight: 1.2 }}
             aria-label={title}
           >
@@ -158,7 +157,7 @@ export function ScrollBlendRevealHeading({
 
           {description && (
             <p
-              className={`whitespace-pre-line ${align === "center" ? "max-w-2xl mx-auto" : "max-w-xl"}`}
+              className={`whitespace-pre-line break-words [overflow-wrap:anywhere] ${align === "center" ? "max-w-2xl mx-auto" : "max-w-xl"}`}
               style={{ fontSize: "15px", lineHeight: "1.8" }}
               aria-label={description}
             >

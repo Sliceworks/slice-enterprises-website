@@ -123,6 +123,7 @@ export function MagneticText({
     >
       {text.split("").map((char, index) => {
         const isVisible = index < visibleCount;
+        const renderedChar = char === " " ? "\u00A0" : char;
         return (
           <span
             key={index}
@@ -133,7 +134,7 @@ export function MagneticText({
               willChange: disableMagnetic ? "opacity" : "transform, font-weight, color, text-shadow",
             }}
           >
-            {char}
+            {renderedChar}
           </span>
         );
       })}
