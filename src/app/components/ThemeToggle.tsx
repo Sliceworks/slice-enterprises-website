@@ -1,14 +1,18 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  className?: string;
+}
+
+export function ThemeToggle({ className = "" }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme();
   const isLight = theme === "light";
 
   return (
     <button
       onClick={toggleTheme}
-      className="relative w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-gold transition-colors duration-300"
+      className={`relative w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-gold transition-colors duration-300 mix-blend-normal opacity-100 ${className}`}
       aria-label={`Switch to ${isLight ? "dark" : "light"} mode`}
     >
       {/* Sun — visible in light mode */}

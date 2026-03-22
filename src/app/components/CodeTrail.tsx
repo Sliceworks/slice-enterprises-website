@@ -101,7 +101,7 @@ export function CodeTrail() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+    <div className="pointer-events-none fixed inset-0 z-40 overflow-hidden">
       <AnimatePresence>
         {particles.map((particle) => {
           const rad = (particle.angle * Math.PI) / 180;

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { useTheme } from "../hooks/useTheme";
 
 import { GlitchText } from "./GlitchText";
 
@@ -17,15 +18,17 @@ const navLinks = [
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   const isVisionPage = location.pathname === "/vision-web-builders";
+  const isLight = theme === "light";
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-navy/45 backdrop-blur-xl border-b border-white/20 shadow-[0_8px_32px_rgba(2,6,23,0.35)]">
+    <nav className="fixed top-0 left-0 right-0 z-[60] bg-navy/45 backdrop-blur-xl border-b border-white/20 shadow-[0_8px_32px_rgba(2,6,23,0.35)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className="flex items-center justify-between h-16 lg:h-20 min-w-0">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-1.5 shrink-0">
+          <Link to="/" className="flex items-center gap-1.5 shrink-0 min-w-0">
             <img
               src="/logo.png"
               alt="Slice Enterprises logo"
@@ -34,7 +37,7 @@ export function Navbar() {
               fetchPriority="high"
               decoding="async"
             />
-            <div className="hidden sm:block">
+            <div className={isVisionPage ? "hidden xl:block min-w-0" : "hidden md:block min-w-0"}>
               {isVisionPage ? (
                 <GlitchText 
                   text="SLICE ENTERPRISES" 
@@ -72,14 +75,35 @@ export function Navbar() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-1 lg:hidden">
-            <ThemeToggle />
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {isOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
-            </button>
+          <div className={`flex items-center gap-1 lg:hidden ${isVisionPage ? "relative z-[75]" : ""}`}>
+            {isVisionPage ? (
+              <>
+                <button
+                  onClick={toggleTheme}
+                  aria-label={`Switch to ${isLight ? "dark" : "light"} mode`}
+                  className="w-9 h-9 rounded-md inline-flex items-center justify-center text-white text-[18px] leading-none bg-black/30 border border-white/25 hover:text-gold transition-colors drop-shadow-[0_1px_8px_rgba(2,6,23,0.75)]"
+                >
+                  {isLight ? "☀" : "☾"}
+                </button>
+                <button
+                  onClick={() => setIsOpen(!isOpen)}
+                  aria-label={isOpen ? "Close menu" : "Open menu"}
+                  className="w-9 h-9 rounded-md inline-flex items-center justify-center text-white text-[21px] leading-none bg-black/30 border border-white/25 hover:text-gold transition-colors drop-shadow-[0_1px_8px_rgba(2,6,23,0.75)]"
+                >
+                  {isOpen ? "×" : "☰"}
+                </button>
+              </>
+            ) : (
+              <>
+                <ThemeToggle />
+                <button
+                  onClick={() => setIsOpen(!isOpen)}
+                  className="p-2 rounded-md text-muted-foreground hover:text-foreground transition-colors mix-blend-normal"
+                >
+                  {isOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>

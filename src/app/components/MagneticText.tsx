@@ -4,9 +4,15 @@ interface MagneticTextProps {
   text: string;
   className?: string;
   style?: React.CSSProperties;
+  disableMagnetic?: boolean;
 }
 
-export function MagneticText({ text, className = "", style = {} }: MagneticTextProps) {
+export function MagneticText({ 
+  text, 
+  className = "", 
+  style = {}, 
+  disableMagnetic = false 
+}: MagneticTextProps) {
   const [visibleCount, setVisibleCount] = useState(0);
   const [isTyping, setIsTyping] = useState(true);
   
@@ -51,7 +57,7 @@ export function MagneticText({ text, className = "", style = {} }: MagneticTextP
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (!containerRef.current) return;
+    if (disableMagnetic || !containerRef.current) return;
     
     const { clientX, clientY } = e;
     const effectRadius = 140; // The magnetic pull range
@@ -95,6 +101,7 @@ export function MagneticText({ text, className = "", style = {} }: MagneticTextP
   };
 
   const handlePointerLeave = () => {
+    if (disableMagnetic) return;
     // Smooth reset on mouse leave
     letterRefs.current.forEach((ref) => {
       if (!ref) return;
@@ -108,7 +115,7 @@ export function MagneticText({ text, className = "", style = {} }: MagneticTextP
   return (
     <div 
       ref={containerRef}
-      className={`relative cursor-crosshair touch-none select-none ${className}`}
+      className={`relative ${disableMagnetic ? "" : "cursor-crosshair"} touch-none select-none ${className}`}
       style={style}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
@@ -123,8 +130,7 @@ export function MagneticText({ text, className = "", style = {} }: MagneticTextP
             className="inline-block transition-all duration-[60ms] ease-out"
             style={{
               opacity: isVisible ? 1 : 0,
-              whiteSpace: char === " " ? "pre" : "normal", // Preserve spaces correctly
-              willChange: "transform, font-weight, color, text-shadow",
+              willChange: disableMagnetic ? "opacity" : "transform, font-weight, color, text-shadow",
             }}
           >
             {char}
@@ -142,3 +148,4 @@ export function MagneticText({ text, className = "", style = {} }: MagneticTextP
     </div>
   );
 }
+

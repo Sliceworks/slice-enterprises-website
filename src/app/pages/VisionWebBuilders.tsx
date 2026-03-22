@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Globe, Puzzle, GraduationCap, Shield, Building, Cpu,
   ArrowRight, CheckCircle2, ChevronRight, Send
@@ -29,9 +29,45 @@ const timelines = ["1-3 Months", "3-6 Months", "6-12 Months", "12+ Months", "Fle
 const projectTypes = ["Website", "Web Application", "Plugin / Integration", "School System", "Surveillance System", "Enterprise Software", "Automation", "Other"];
 
 export function VisionWebBuilders() {
+  const [showCodeTrail, setShowCodeTrail] = useState(false);
+  const [disableHeroMagnetic, setDisableHeroMagnetic] = useState(false);
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
   const [quoteForm, setQuoteForm] = useState({
     name: "", email: "", company: "", projectType: "", budget: "", timeline: "", description: "",
   });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const updateCodeTrail = (e: MediaQueryList | MediaQueryListEvent) => {
+      setShowCodeTrail(e.matches);
+    };
+
+    updateCodeTrail(mediaQuery);
+    mediaQuery.addEventListener("change", updateCodeTrail);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateCodeTrail);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const compactMotionQuery = window.matchMedia("(max-width: 1023px)");
+    const updateMagneticMode = (e: MediaQueryList | MediaQueryListEvent) => {
+      setDisableHeroMagnetic(e.matches);
+      setIsCompactViewport(e.matches);
+    };
+
+    updateMagneticMode(compactMotionQuery);
+    compactMotionQuery.addEventListener("change", updateMagneticMode);
+
+    return () => {
+      compactMotionQuery.removeEventListener("change", updateMagneticMode);
+    };
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,7 +77,7 @@ export function VisionWebBuilders() {
 
   return (
     <div>
-      <CodeTrail />
+      {showCodeTrail && <CodeTrail />}
       <Toaster position="top-right" theme="dark" />
       <SEO
         title="Enterprise Web Development Company | Vision Web Builders – Slice Enterprises"
@@ -64,18 +100,22 @@ export function VisionWebBuilders() {
             className="text-tech-blue tracking-widest mb-4 flex items-center h-[24px]"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
           >
-            <AIThinkingText 
-              thinkingLines={[
-                "initializing system architecture...",
-                "analyzing scale parameters...",
-                "compiling infrastructure nodes...",
-                "routing secure endpoints...",
-                "verifying network integrity...",
-                "optimizing payload delivery...",
-                "establishing quantum sync..."
-              ]}
-              finalText="VISION WEB BUILDERS"
-            />
+            {isCompactViewport ? (
+              <span className="text-tech-blue/90">→ VISION WEB BUILDERS</span>
+            ) : (
+              <AIThinkingText 
+                thinkingLines={[
+                  "initializing system architecture...",
+                  "analyzing scale parameters...",
+                  "compiling infrastructure nodes...",
+                  "routing secure endpoints...",
+                  "verifying network integrity...",
+                  "optimizing payload delivery...",
+                  "establishing quantum sync..."
+                ]}
+                finalText="VISION WEB BUILDERS"
+              />
+            )}
           </div>
           <h1
             className="text-foreground max-w-3xl"
@@ -87,6 +127,7 @@ export function VisionWebBuilders() {
           <div className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
             <MagneticText 
               text="A digital infrastructure firm designing custom web systems for companies, scalable website infrastructure, and business automation systems built for enterprise-level operations."
+              disableMagnetic={disableHeroMagnetic}
             />
           </div>
           <a
