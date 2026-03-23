@@ -43,7 +43,7 @@ export function About() {
       />
 
       {/* Hero */}
-      <section className="relative py-20 md:py-28 overflow-hidden">
+      <section className="relative pt-20 md:pt-28 pb-10 md:pb-14 overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
             src={IMAGES.boardroom}
@@ -73,7 +73,7 @@ export function About() {
       </section>
 
       {/* Founder Section */}
-      <section className="py-20 md:py-28">
+      <section className="pt-10 md:pt-14 pb-20 md:pb-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <Reveal className="relative" delay={40}>

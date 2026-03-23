@@ -48,6 +48,22 @@ export function KreativesHub() {
     name: "", email: "", service: "", description: "",
   });
 
+  // Handle direct links with hashes (e.g., #request-access) on load
+  useEffect(() => {
+    const { hash } = window.location;
+    if (hash) {
+      const id = hash.substring(1);
+      const element = document.getElementById(id);
+      if (element) {
+        // Small delay to ensure the component and its animations context are ready
+        const timer = setTimeout(() => {
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 800);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, []);
+
   /* ── Scroll-up reveal: Hero → Services Grid ── */
   const contentRef = useRef<HTMLElement>(null);
   const prefersReducedMotion =
