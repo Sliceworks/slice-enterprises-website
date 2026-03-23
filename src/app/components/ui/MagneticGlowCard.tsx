@@ -5,9 +5,10 @@ interface MagneticGlowCardProps {
   children: React.ReactNode;
   className?: string;
   style?: React.CSSProperties;
+  id?: string;
 }
 
-export function MagneticGlowCard({ children, className = "", style }: MagneticGlowCardProps) {
+export function MagneticGlowCard({ children, className = "", style, id }: MagneticGlowCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   // Mouse position relative to the container for the gradient mask
@@ -67,6 +68,7 @@ export function MagneticGlowCard({ children, className = "", style }: MagneticGl
   return (
     <motion.div
       ref={cardRef}
+      id={id}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}

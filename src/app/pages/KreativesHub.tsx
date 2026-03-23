@@ -377,7 +377,11 @@ export function KreativesHub() {
 
             {/* Access Request CTA */}
             <ZoomReveal delay={0.13}>
-              <MagneticGlowCard className="division-card border border-gold/10 rounded-xl" style={{ perspective: "1000px" }}>
+              <MagneticGlowCard
+                id="request-access"
+                className="division-card border border-gold/10 rounded-xl scroll-mt-24"
+                style={{ perspective: "1000px" }}
+              >
                 <div className="division-card__line mb-6" />
                 <div className="p-3 bg-gold/10 text-gold w-fit mb-6 pointer-events-none">
                   <Sparkles className="w-6 h-6" />
