@@ -112,10 +112,14 @@ export function MagneticText({
     });
   };
 
+  const interactionClass = disableMagnetic
+    ? "touch-auto"
+    : "cursor-crosshair touch-pan-y";
+
   return (
     <div 
       ref={containerRef}
-      className={`relative ${disableMagnetic ? "" : "cursor-crosshair"} touch-none select-none ${className}`}
+      className={`relative ${interactionClass} select-none ${className}`}
       style={style}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
