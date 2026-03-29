@@ -26,7 +26,11 @@ export function SEO({
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
   const canonicalUrl = canonical ? `${SITE_URL}${canonical}` : undefined;
   const image = ogImage || DEFAULT_IMAGE;
-  const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+  
+  // Normalize schemas to an array
+  const schemas = schema 
+    ? (Array.isArray(schema) ? schema : [schema]) 
+    : [];
 
   return (
     <Helmet>

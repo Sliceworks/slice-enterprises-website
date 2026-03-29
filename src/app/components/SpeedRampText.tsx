@@ -102,7 +102,12 @@ export function SpeedRampText({ phrases, className = "", style = {} }: SpeedRamp
 
   return (
     <span className={`relative inline-flex items-center ${className}`} style={style}>
+      {/* Accessibility: Provide the full punchline/phrase to screen readers, hide typing fragments. */}
+      <span className="sr-only">
+        {phrases[currentPhraseIndex]}
+      </span>
       <span
+        aria-hidden="true"
         className={`transition-all duration-150 ${isPunchline ? "font-bold tracking-wider" : ""}`}
         style={{
           textShadow: isPunchline ? "0 0 20px rgba(198, 167, 94, 0.6)" : "none",

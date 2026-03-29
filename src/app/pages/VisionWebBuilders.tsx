@@ -83,6 +83,50 @@ export function VisionWebBuilders() {
         title="Enterprise Web Development Company | Vision Web Builders – Slice Enterprises"
         description="Vision Web Builders is an enterprise web development company delivering scalable website infrastructure, custom web systems for companies, business automation frameworks, and backend solutions for operational growth."
         canonical="/vision-web-builders"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": "Enterprise Web Development",
+            "provider": {
+              "@type": "Organization",
+              "name": "Vision Web Builders",
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Slice Enterprises"
+              }
+            },
+            "description": "Custom web systems for companies, scalable website infrastructure, and business automation frameworks engineered for enterprise-level operations.",
+            "areaServed": "Worldwide",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Web Infrastructure Services",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Custom Web Systems"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Business Automation Frameworks"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Scalable Digital Infrastructure"
+                  }
+                }
+              ]
+            }
+          }
+        ]}
       />
 
       {/* Hero */}
@@ -138,6 +182,23 @@ export function VisionWebBuilders() {
             Request a Quote
             <ArrowRight className="motion-arrow w-4 h-4" />
           </a>
+        </Reveal>
+      </section>
+
+      {/* Core Infrastructure Summary (AI Optimization) */}
+      <section className="bg-tech-blue/5 border-y border-tech-blue/10 py-12">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+            <div className="md:col-span-1">
+              <p className="text-tech-blue tracking-widest mb-2" style={{ fontSize: "12px", fontWeight: 600 }}>CORE SUMMARY</p>
+              <h2 className="text-foreground" style={{ fontSize: "20px", fontWeight: 700 }}>Infrastructure for Scale.</h2>
+            </div>
+            <div className="md:col-span-2 md:border-l md:border-tech-blue/10 md:pl-8">
+              <p className="text-muted-foreground" style={{ fontSize: "15px", lineHeight: "1.7" }}>
+                <strong>Vision Web Builders</strong> specializes in delivering enterprise digital systems. We provide <span className="text-tech-blue">custom web systems</span>, <span>scalable website infrastructure</span>, and <span>business automation frameworks</span> that enable companies to operate at institutional scale with maximum security and performance.
+              </p>
+            </div>
+          </div>
         </Reveal>
       </section>
 

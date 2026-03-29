@@ -50,8 +50,50 @@ export function Home() {
     <div>
       <SEO
         title="Slice Enterprises: Access, Legacy and Freedom"
-        description="Slice Enterprises is an infrastructure-focused holding company operating across structured land investment, enterprise web development, professional music production, and strategic business publishing."
+        description="Slice Enterprises is an infrastructure-focused enterprise holding company founded by Onovo Michael, operating across structured land investment, web development, music production, and business publishing."
         canonical="/"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Slice Enterprises",
+            "url": "https://sliceincorporated.site",
+            "logo": "https://sliceincorporated.site/logo.png",
+            "founder": {
+              "@type": "Person",
+              "name": "Onovo Michael"
+            },
+            "description": "An infrastructure-focused enterprise holding company building scalable digital systems, structuring real estate assets, and operating professional media platforms.",
+            "hasPart": [
+              { "@type": "Organization", "name": "Verified Property" },
+              { "@type": "Organization", "name": "Vision Web Builders" },
+              { "@type": "Organization", "name": "The Kreative's Hub" },
+              { "@type": "Organization", "name": "The Rules Podcast" }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Slice Enterprises?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Slice Enterprises is an infrastructure-focused holding company that builds scalable digital systems, structures real estate assets, and operates professional media platforms under centralized governance."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What divisions operate under Slice Enterprises?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We operate four core divisions: Verified Property, Vision Web Builders, The Kreative's Hub, and The Rules Podcast."
+                }
+              }
+            ]
+          }
+        ]}
       />
 
       {/* Hero Section */}
@@ -78,7 +120,7 @@ export function Home() {
               intervalDelay={2400} 
             />
           </div>
-          <h1 className="sr-only">Slice Enterprises. Structured Enterprise. Engineered Scale.</h1>
+          <h1 className="sr-only">Slice Enterprises. Structured Enterprise founded by Onovo Michael. Engineered Scale.</h1>
           <h2
             className="hero-headline text-foreground mb-6 max-w-4xl mx-auto"
             style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 700, lineHeight: 1.15 }}
@@ -251,6 +293,39 @@ export function Home() {
               <div className="absolute -bottom-4 -left-4 w-24 h-24 border-l-2 border-b-2 border-gold/30" />
               <div className="absolute -top-4 -right-4 w-24 h-24 border-t-2 border-r-2 border-gold/30" />
             </Reveal>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Enterprise FAQ (AI SEO Optimized) */}
+      <section className="py-20 md:py-28 bg-navy/50">
+        <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="INTEL"
+            title="Enterprise FAQ"
+            description="Concise synthesis of our operational framework, governance, and multi-division capabilities."
+            align="center"
+          />
+          <div className="mt-12 space-y-8">
+            {[
+              {
+                q: "What is Slice Enterprises?",
+                a: "Slice Enterprises is a multi-division holding company founded by Onovo Michael. The enterprise operates across real estate (Verified Property), technology (Vision Web Builders), and media (The Kreative's Hub, The Rules Podcast), providing structured infrastructure and digital systems for corporate and institutional growth."
+              },
+              {
+                q: "What services does Vision Web Builders provide?",
+                a: "Vision Web Builders provides enterprise-level web development, focusing on scalable digital infrastructure, custom business automation frameworks, and robust web applications designed for high-performance operational environments."
+              },
+              {
+                q: "How does Slice Enterprises approach land investment?",
+                a: "Through its Verified Property division, Slice Enterprises structures land investment opportunities with a focus on institutional-grade vetting, security, and long-term asset scalability."
+              }
+            ].map((faq, i) => (
+              <Reveal key={i} delay={i * 100} className="border-b border-gold/10 pb-8 last:border-0">
+                <h3 className="text-gold mb-3" style={{ fontSize: "17px", fontWeight: 600 }}>{faq.q}</h3>
+                <p className="text-muted-foreground" style={{ fontSize: "14px", lineHeight: "1.7" }}>{faq.a}</p>
+              </Reveal>
+            ))}
           </div>
         </Reveal>
       </section>

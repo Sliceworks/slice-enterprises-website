@@ -113,7 +113,9 @@ export function AutoCorrectText({ phrases, className = "", style = {} }: AutoCor
 
   return (
     <span className={`relative inline-flex items-center ${className}`} style={style}>
-      <span>{displayText}</span>
+      {/* Accessibility: Provide the current full phrase to screen readers, hide the typing fragments. */}
+      <span className="sr-only">{phrases.find(p => p.startsWith(displayText)) || displayText}</span>
+      <span aria-hidden="true">{displayText}</span>
       {/* Blinking Cursor */}
       <span 
         className={`ml-[0.2em] inline-block w-[0.4em] h-[1.1em] bg-gold ${phase === "done" ? "hidden" : "animate-pulse"}`}
