@@ -36,6 +36,55 @@ export function Contact() {
         title="Contact & Strategic Partnerships | Slice Enterprises"
         description="Connect with Slice Enterprises for strategic partnerships, investment inquiries, and enterprise collaboration across all divisions."
         canonical="/contact"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            "name": "Contact & Strategic Partnerships",
+            "url": "https://sliceincorporated.site/contact",
+            "isPartOf": {
+              "@id": "https://sliceincorporated.site/#website"
+            },
+            "about": {
+              "@id": "https://sliceincorporated.site/#organization"
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": "https://sliceincorporated.site/#organization",
+            "name": "Slice Enterprises",
+            "url": "https://sliceincorporated.site",
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "contactType": "customer support",
+                "email": "Sliceenterprises24@gmail.com",
+                "telephone": "+234-706-145-5170",
+                "areaServed": "NG",
+                "availableLanguage": ["en"]
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sliceincorporated.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Contact",
+                "item": "https://sliceincorporated.site/contact"
+              }
+            ]
+          }
+        ]}
       />
 
       {/* Hero */}

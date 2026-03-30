@@ -56,6 +56,9 @@ export function EpisodeDetail() {
             "url": `https://sliceincorporated.site/rules-podcast/${episode.id}`,
             "datePublished": episode.date,
             "duration": episode.duration,
+            "publisher": {
+              "@id": "https://sliceincorporated.site/#organization"
+            },
             "partOfSeries": {
               "@type": "PodcastSeries",
               "name": "The Rules Podcast",

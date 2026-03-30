@@ -77,21 +77,43 @@ export function RulesPodcast() {
         title="Strategic Business Podcast | The Rules Podcast – Slice Enterprises"
         description="The Rules Podcast is a strategic business podcast and enterprise leadership platform featuring long-form discourse on institutional thinking, governance systems, and scalable business architecture for founders and enterprise operators."
         canonical="/rules-podcast"
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "PodcastSeries",
-          "name": "The Rules Podcast",
-          "description": "A strategic business podcast and enterprise leadership platform exploring institutional thinking, governance systems, and scalable business architecture.",
-          "url": "https://sliceincorporated.site/rules-podcast",
-          "author": {
-            "@type": "Person",
-            "name": "Onovo Michael"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "PodcastSeries",
+            "name": "The Rules Podcast",
+            "description": "A strategic business podcast and enterprise leadership platform exploring institutional thinking, governance systems, and scalable business architecture.",
+            "url": "https://sliceincorporated.site/rules-podcast",
+            "isPartOf": {
+              "@id": "https://sliceincorporated.site/#website"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Onovo Michael"
+            },
+            "publisher": {
+              "@id": "https://sliceincorporated.site/#organization"
+            }
           },
-          "publisher": {
-            "@type": "Corporation",
-            "name": "Slice Enterprises"
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sliceincorporated.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Rules Podcast",
+                "item": "https://sliceincorporated.site/rules-podcast"
+              }
+            ]
           }
-        }}
+        ]}
       />
 
       {/* Hero */}

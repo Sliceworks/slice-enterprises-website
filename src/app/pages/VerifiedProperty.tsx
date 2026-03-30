@@ -32,6 +32,38 @@ export function VerifiedProperty() {
         title="Structured Land Investment Firm | Verified Property – Slice Enterprises"
         description="Verified Property is a structured land investment firm specializing in land acquisition, property investment partnerships, real estate asset structuring, and long-term portfolio development under institutional governance."
         canonical="/verified-property"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "Verified Property Listings",
+            "url": "https://sliceincorporated.site/verified-property",
+            "isPartOf": {
+              "@id": "https://sliceincorporated.site/#website"
+            },
+            "about": {
+              "@id": "https://sliceincorporated.site/#organization"
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sliceincorporated.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Verified Property",
+                "item": "https://sliceincorporated.site/verified-property"
+              }
+            ]
+          }
+        ]}
       />
 
       {/* Hero */}

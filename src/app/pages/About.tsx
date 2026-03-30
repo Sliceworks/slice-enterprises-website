@@ -40,20 +40,50 @@ export function About() {
         title="About the Enterprise | Slice Enterprises"
         description="Slice Enterprises is an infrastructure-focused enterprise holding company founded by Onovo Michael, operating across structured land investment, enterprise web development, professional music production, and strategic business publishing under centralized governance."
         canonical="/about"
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "Person",
-          "name": "Onovo Michael",
-          "jobTitle": "Founder & Chief Executive",
-          "affiliation": {
-            "@type": "Organization",
-            "name": "Slice Enterprises",
-            "url": "https://sliceincorporated.site"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Onovo Michael",
+            "jobTitle": "Founder & Chief Executive",
+            "affiliation": {
+              "@id": "https://sliceincorporated.site/#organization"
+            },
+            "url": "https://sliceincorporated.site/about",
+            "image": "https://sliceincorporated.site/founder.png",
+            "description": "Onovo Michael is the Founder and Chief Executive of Slice Enterprises, a multi-division enterprise holding company specializing in land investment, web infrastructure, and media production."
           },
-          "url": "https://sliceincorporated.site/about",
-          "image": "https://sliceincorporated.site/founder.png",
-          "description": "Onovo Michael is the Founder and Chief Executive of Slice Enterprises, a multi-division enterprise holding company specializing in land investment, web infrastructure, and media production."
-        }}
+          {
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            "name": "About the Enterprise",
+            "url": "https://sliceincorporated.site/about",
+            "isPartOf": {
+              "@id": "https://sliceincorporated.site/#website"
+            },
+            "about": {
+              "@id": "https://sliceincorporated.site/#organization"
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sliceincorporated.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "About",
+                "item": "https://sliceincorporated.site/about"
+              }
+            ]
+          }
+        ]}
       />
 
       {/* Hero */}

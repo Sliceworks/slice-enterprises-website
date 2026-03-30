@@ -56,6 +56,7 @@ export function Home() {
           {
             "@context": "https://schema.org",
             "@type": "Organization",
+            "@id": "https://sliceincorporated.site/#organization",
             "name": "Slice Enterprises",
             "url": "https://sliceincorporated.site",
             "logo": "https://sliceincorporated.site/logo.png",
@@ -65,10 +66,10 @@ export function Home() {
             },
             "description": "An infrastructure-focused enterprise holding company building scalable digital systems, structuring real estate assets, and operating professional media platforms.",
             "hasPart": [
-              { "@type": "Organization", "name": "Verified Property" },
-              { "@type": "Organization", "name": "Vision Web Builders" },
-              { "@type": "Organization", "name": "The Kreative's Hub" },
-              { "@type": "Organization", "name": "The Rules Podcast" }
+              { "@type": "Organization", "name": "Verified Property", "url": "https://sliceincorporated.site/verified-property" },
+              { "@type": "Organization", "name": "Vision Web Builders", "url": "https://sliceincorporated.site/vision-web-builders" },
+              { "@type": "Organization", "name": "The Kreative's Hub", "url": "https://sliceincorporated.site/kreatives-hub" },
+              { "@type": "Organization", "name": "The Rules Podcast", "url": "https://sliceincorporated.site/rules-podcast" }
             ]
           },
           {

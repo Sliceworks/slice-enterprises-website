@@ -92,8 +92,7 @@ export function VisionWebBuilders() {
               "@type": "Organization",
               "name": "Vision Web Builders",
               "parentOrganization": {
-                "@type": "Organization",
-                "name": "Slice Enterprises"
+                "@id": "https://sliceincorporated.site/#organization"
               }
             },
             "description": "Custom web systems for companies, scalable website infrastructure, and business automation frameworks engineered for enterprise-level operations.",
@@ -125,6 +124,24 @@ export function VisionWebBuilders() {
                 }
               ]
             }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sliceincorporated.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Vision Web Builders",
+                "item": "https://sliceincorporated.site/vision-web-builders"
+              }
+            ]
           }
         ]}
       />

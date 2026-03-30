@@ -57,6 +57,9 @@ export function PropertyDetail() {
             "description": property.description,
             "url": `https://sliceincorporated.site/verified-property/${property.id}`,
             "image": property.image,
+            "provider": {
+              "@id": "https://sliceincorporated.site/#organization"
+            },
             "offers": {
               "@type": "Offer",
               "price": property.price,

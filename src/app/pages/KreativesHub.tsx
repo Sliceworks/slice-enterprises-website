@@ -159,6 +159,37 @@ export function KreativesHub() {
         title="Professional Music & Media Production Studio | The Kreative's Hub – Slice Enterprises"
         description="The Kreative's Hub is a professional music production studio and commercial media production company delivering audio engineering services, brand content production, and artist development for funded artists and commercial brands."
         canonical="/kreatives-hub"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": "Professional Music & Media Production",
+            "provider": {
+              "@id": "https://sliceincorporated.site/#organization"
+            },
+            "serviceType": "Media Production",
+            "url": "https://sliceincorporated.site/kreatives-hub",
+            "description": "Professional music production studio and commercial media production services including audio engineering, podcast production, and brand content execution."
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sliceincorporated.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Kreative's Hub",
+                "item": "https://sliceincorporated.site/kreatives-hub"
+              }
+            ]
+          }
+        ]}
       />
 
       {/* Scroll-up reveal wrapper grouping BOTH Hero and Content */}
