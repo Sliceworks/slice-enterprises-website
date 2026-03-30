@@ -15,6 +15,12 @@ const statusColors: Record<PropertyStatus, string> = {
   Sold: "bg-red-500/10 text-red-400 border-red-500/30",
 };
 
+function getAvailabilityUrl(status: PropertyStatus) {
+  if (status === "Available") return "https://schema.org/InStock";
+  if (status === "Reserved") return "https://schema.org/LimitedAvailability";
+  return "https://schema.org/SoldOut";
+}
+
 export function PropertyDetail() {
   const { id } = useParams();
   const property = properties.find((p) => p.id === id);
@@ -57,6 +63,12 @@ export function PropertyDetail() {
             "description": property.description,
             "url": `https://sliceincorporated.site/verified-property/${property.id}`,
             "image": property.image,
+            "numberOfRooms": property.bedrooms > 0 ? property.bedrooms : undefined,
+            "floorSize": {
+              "@type": "QuantitativeValue",
+              "value": property.area,
+              "unitCode": "FTK"
+            },
             "provider": {
               "@id": "https://sliceincorporated.site/#organization"
             },
@@ -64,7 +76,8 @@ export function PropertyDetail() {
               "@type": "Offer",
               "price": property.price,
               "priceCurrency": "USD",
-              "availability": property.status === "Available" ? "https://schema.org/InStock" : "https://schema.org/SoldOut"
+              "availability": getAvailabilityUrl(property.status),
+              "url": `https://sliceincorporated.site/verified-property/${property.id}`
             }
           },
           {

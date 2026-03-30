@@ -43,6 +43,15 @@ export function VerifiedProperty() {
             },
             "about": {
               "@id": "https://sliceincorporated.site/#organization"
+            },
+            "mainEntity": {
+              "@type": "ItemList",
+              "itemListElement": properties.map((property, index) => ({
+                "@type": "ListItem",
+                "position": index + 1,
+                "url": `https://sliceincorporated.site/verified-property/${property.id}`,
+                "name": property.title
+              }))
             }
           },
           {

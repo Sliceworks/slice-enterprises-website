@@ -13,6 +13,14 @@ function formatDate(dateStr: string) {
   });
 }
 
+function toIsoDuration(durationText: string) {
+  const minutesMatch = durationText.match(/(\d+)\s*min/i);
+  if (minutesMatch) {
+    return `PT${minutesMatch[1]}M`;
+  }
+  return "PT0M";
+}
+
 export function EpisodeDetail() {
   const { id } = useParams();
   const episode = episodes.find((ep) => ep.id === id);
@@ -55,7 +63,9 @@ export function EpisodeDetail() {
             "description": episode.description,
             "url": `https://sliceincorporated.site/rules-podcast/${episode.id}`,
             "datePublished": episode.date,
-            "duration": episode.duration,
+            "duration": toIsoDuration(episode.duration),
+            "episodeNumber": episode.number,
+            "keywords": episode.tags.join(", "),
             "publisher": {
               "@id": "https://sliceincorporated.site/#organization"
             },

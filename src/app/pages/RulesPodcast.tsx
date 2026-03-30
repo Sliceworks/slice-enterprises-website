@@ -87,6 +87,11 @@ export function RulesPodcast() {
             "isPartOf": {
               "@id": "https://sliceincorporated.site/#website"
             },
+            "hasPart": episodes.map((episode) => ({
+              "@type": "PodcastEpisode",
+              "name": episode.title,
+              "url": `https://sliceincorporated.site/rules-podcast/${episode.id}`
+            })),
             "author": {
               "@type": "Person",
               "name": "Onovo Michael"
