@@ -102,6 +102,7 @@ export function Home() {
         <div className="absolute inset-0">
           <div className="hero-system__bg-wrap">
             <ImageWithFallback
+              priority={true}
               src="/hero-bg.png"
               alt="Slice Enterprises — structured enterprise holding company and multi-division infrastructure group"
               className="hero-system__bg w-full h-full object-cover opacity-25"
