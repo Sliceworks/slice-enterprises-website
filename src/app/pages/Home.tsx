@@ -122,11 +122,9 @@ export function Home() {
               intervalDelay={2400} 
             />
           </div>
-          <h1 className="sr-only">Slice Enterprises. Structured Enterprise founded by Onovo Michael. Engineered Scale.</h1>
-          <h2
+          <h1
             className="hero-headline text-foreground mb-6 max-w-4xl mx-auto"
             style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 700, lineHeight: 1.15 }}
-            aria-hidden="true"
           >
             <span className="hero-headline__line hero-headline__line--primary">
               {headlineCharacters.map((character, index) => (
@@ -143,7 +141,7 @@ export function Home() {
             <span className={`hero-headline__line hero-headline__line--accent${heroReady ? " is-ready" : ""}`}>
               <span className="text-gold">Engineered Scale.</span>
             </span>
-          </h2>
+          </h1>
           <div
             className="hero-system__description text-muted-foreground max-w-2xl mx-auto mb-10"
             style={{ fontSize: "17px", lineHeight: "1.8" }}

@@ -32,7 +32,7 @@ export function EpisodeDetail() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-foreground mb-4" style={{ fontSize: "24px", fontWeight: 600 }}>Episode Not Found</h2>
+          <h1 className="text-foreground mb-4" style={{ fontSize: "24px", fontWeight: 600 }}>Episode Not Found</h1>
           <Link to="/rules-podcast" className="text-gold hover:text-gold-light transition-colors" style={{ fontSize: "14px" }}>
             Back to Episodes
           </Link>
