@@ -21,6 +21,16 @@ export function ImageWithFallback({ priority = false, ...props }: ImageWithFallb
     ...(priority ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const }),
   }
 
+  // Helper to get optimized image path
+  const getOptimizedPath = (imageSrc: string | undefined) => {
+    if (!imageSrc) return null;
+    const lastDot = imageSrc.lastIndexOf('.');
+    const basePath = imageSrc.substring(0, lastDot);
+    return basePath;
+  };
+
+  const optimizedBase = getOptimizedPath(src);
+
   return didError ? (
     <div
       className={`inline-block bg-gray-100 text-center align-middle ${className ?? ''}`}
@@ -36,6 +46,21 @@ export function ImageWithFallback({ priority = false, ...props }: ImageWithFallb
         />
       </div>
     </div>
+  ) : optimizedBase ? (
+    <picture>
+      <source srcSet={`${optimizedBase}.avif`} type="image/avif" />
+      <source srcSet={`${optimizedBase}.webp`} type="image/webp" />
+      <img 
+        src={src} 
+        alt={alt} 
+        className={className} 
+        style={style}
+        {...rest}
+        {...performanceAttrs}
+        onError={handleError}
+        decoding="async"
+      />
+    </picture>
   ) : (
     <img 
       src={src} 
@@ -49,4 +74,5 @@ export function ImageWithFallback({ priority = false, ...props }: ImageWithFallb
     />
   )
 }
+
 
