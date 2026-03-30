@@ -49,20 +49,46 @@ export function PropertyDetail() {
         title={`${property.title} | Verified Property – Slice Enterprises`}
         description={property.description.slice(0, 160)}
         canonical={`/verified-property/${property.id}`}
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "RealEstateListing",
-          "name": property.title,
-          "description": property.description,
-          "url": `https://sliceincorporated.site/verified-property/${property.id}`,
-          "image": property.image,
-          "offers": {
-            "@type": "Offer",
-            "price": property.price,
-            "priceCurrency": "USD",
-            "availability": property.status === "Available" ? "https://schema.org/InStock" : "https://schema.org/SoldOut"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "RealEstateListing",
+            "name": property.title,
+            "description": property.description,
+            "url": `https://sliceincorporated.site/verified-property/${property.id}`,
+            "image": property.image,
+            "offers": {
+              "@type": "Offer",
+              "price": property.price,
+              "priceCurrency": "USD",
+              "availability": property.status === "Available" ? "https://schema.org/InStock" : "https://schema.org/SoldOut"
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sliceincorporated.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Verified Property",
+                "item": "https://sliceincorporated.site/verified-property"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": property.title,
+                "item": `https://sliceincorporated.site/verified-property/${property.id}`
+              }
+            ]
           }
-        }}
+        ]}
       />
 
       {/* Breadcrumb */}

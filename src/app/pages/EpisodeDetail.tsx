@@ -47,20 +47,46 @@ export function EpisodeDetail() {
         title={`${episode.title} | The Rules Podcast – Slice Enterprises`}
         description={episode.description.slice(0, 160)}
         canonical={`/rules-podcast/${episode.id}`}
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "PodcastEpisode",
-          "name": episode.title,
-          "description": episode.description,
-          "url": `https://sliceincorporated.site/rules-podcast/${episode.id}`,
-          "datePublished": episode.date,
-          "duration": episode.duration,
-          "partOfSeries": {
-            "@type": "PodcastSeries",
-            "name": "The Rules Podcast",
-            "url": "https://sliceincorporated.site/rules-podcast"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "PodcastEpisode",
+            "name": episode.title,
+            "description": episode.description,
+            "url": `https://sliceincorporated.site/rules-podcast/${episode.id}`,
+            "datePublished": episode.date,
+            "duration": episode.duration,
+            "partOfSeries": {
+              "@type": "PodcastSeries",
+              "name": "The Rules Podcast",
+              "url": "https://sliceincorporated.site/rules-podcast"
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sliceincorporated.site/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Rules Podcast",
+                "item": "https://sliceincorporated.site/rules-podcast"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": episode.title,
+                "item": `https://sliceincorporated.site/rules-podcast/${episode.id}`
+              }
+            ]
           }
-        }}
+        ]}
       />
 
       {/* Breadcrumb */}
