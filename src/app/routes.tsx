@@ -3,6 +3,8 @@ import { lazy, Suspense } from "react";
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+import { RouteErrorPage } from "./pages/RouteErrorPage";
 
 // Lazy-loaded page components to reduce initial bundle size
 const VerifiedProperty = lazy(() => import("./pages/VerifiedProperty").then(m => ({ default: m.VerifiedProperty })));
@@ -31,14 +33,46 @@ export const router = createBrowserRouter([
     Component: Layout,
     children: [
       { index: true, Component: Home },
-      { path: "verified-property", Component: () => <Suspense fallback={<RouteLoader />}><VerifiedProperty /></Suspense> },
-      { path: "verified-property/:id", Component: () => <Suspense fallback={<RouteLoader />}><PropertyDetail /></Suspense> },
-      { path: "vision-web-builders", Component: () => <Suspense fallback={<RouteLoader />}><VisionWebBuilders /></Suspense> },
-      { path: "kreatives-hub", Component: () => <Suspense fallback={<RouteLoader />}><KreativesHub /></Suspense> },
-      { path: "rules-podcast", Component: () => <Suspense fallback={<RouteLoader />}><RulesPodcast /></Suspense> },
-      { path: "rules-podcast/:id", Component: () => <Suspense fallback={<RouteLoader />}><EpisodeDetail /></Suspense> },
-      { path: "about", Component: () => <Suspense fallback={<RouteLoader />}><About /></Suspense> },
-      { path: "contact", Component: () => <Suspense fallback={<RouteLoader />}><Contact /></Suspense> },
+      { 
+        path: "verified-property", 
+        Component: () => <ErrorBoundary><Suspense fallback={<RouteLoader />}><VerifiedProperty /></Suspense></ErrorBoundary>,
+        errorElement: <RouteErrorPage />
+      },
+      { 
+        path: "verified-property/:id", 
+        Component: () => <ErrorBoundary><Suspense fallback={<RouteLoader />}><PropertyDetail /></Suspense></ErrorBoundary>,
+        errorElement: <RouteErrorPage />
+      },
+      { 
+        path: "vision-web-builders", 
+        Component: () => <ErrorBoundary><Suspense fallback={<RouteLoader />}><VisionWebBuilders /></Suspense></ErrorBoundary>,
+        errorElement: <RouteErrorPage />
+      },
+      { 
+        path: "kreatives-hub", 
+        Component: () => <ErrorBoundary><Suspense fallback={<RouteLoader />}><KreativesHub /></Suspense></ErrorBoundary>,
+        errorElement: <RouteErrorPage />
+      },
+      { 
+        path: "rules-podcast", 
+        Component: () => <ErrorBoundary><Suspense fallback={<RouteLoader />}><RulesPodcast /></Suspense></ErrorBoundary>,
+        errorElement: <RouteErrorPage />
+      },
+      { 
+        path: "rules-podcast/:id", 
+        Component: () => <ErrorBoundary><Suspense fallback={<RouteLoader />}><EpisodeDetail /></Suspense></ErrorBoundary>,
+        errorElement: <RouteErrorPage />
+      },
+      { 
+        path: "about", 
+        Component: () => <ErrorBoundary><Suspense fallback={<RouteLoader />}><About /></Suspense></ErrorBoundary>,
+        errorElement: <RouteErrorPage />
+      },
+      { 
+        path: "contact", 
+        Component: () => <ErrorBoundary><Suspense fallback={<RouteLoader />}><Contact /></Suspense></ErrorBoundary>,
+        errorElement: <RouteErrorPage />
+      },
       { path: "*", Component: NotFound },
     ],
   },
