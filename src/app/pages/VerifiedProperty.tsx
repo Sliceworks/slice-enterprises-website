@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { MapPin, BedDouble, Bath, Maximize2, ArrowRight, Search, SlidersHorizontal } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
-import { properties, IMAGES, type PropertyStatus } from "../data/mock-data";
+import { IMAGES, type Property, type PropertyStatus } from "../data/mock-data";
+import { fetchSheetDbProperties } from "../data/sheetdb";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Reveal } from "../components/Reveal";
 
@@ -16,10 +17,29 @@ const statusColors: Record<PropertyStatus, string> = {
 const propertyTypes = ["All", "Apartment", "Villa", "Commercial", "Penthouse"];
 
 export function VerifiedProperty() {
+  const [propertyItems, setPropertyItems] = useState<Property[]>([]);
   const [activeType, setActiveType] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const filtered = properties.filter((p) => {
+  useEffect(() => {
+    let isMounted = true;
+
+    fetchSheetDbProperties()
+      .then((data) => {
+        if (isMounted) {
+          setPropertyItems(data);
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to load properties.", error);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const filtered = propertyItems.filter((p) => {
     const matchesType = activeType === "All" || p.type === activeType;
     const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.location.toLowerCase().includes(searchQuery.toLowerCase());
@@ -46,7 +66,7 @@ export function VerifiedProperty() {
             },
             "mainEntity": {
               "@type": "ItemList",
-              "itemListElement": properties.map((property, index) => ({
+                "itemListElement": propertyItems.map((property, index) => ({
                 "@type": "ListItem",
                 "position": index + 1,
                 "url": `https://sliceincorporated.site/verified-property/${property.id}`,

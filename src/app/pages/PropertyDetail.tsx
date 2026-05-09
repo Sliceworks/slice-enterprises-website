@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router";
 import {
   MapPin, BedDouble, Bath, Maximize2, ArrowLeft, CheckCircle2,
   Building2, ChevronLeft, ChevronRight, Send,
 } from "lucide-react";
-import { properties, type PropertyStatus } from "../data/mock-data";
+import { type Property, type PropertyStatus } from "../data/mock-data";
+import { fetchSheetDbProperties } from "../data/sheetdb";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { SEO } from "../components/SEO";
 import { toast, Toaster } from "sonner";
@@ -23,11 +24,39 @@ function getAvailabilityUrl(status: PropertyStatus) {
 
 export function PropertyDetail() {
   const { id } = useParams();
-  const property = properties.find((p) => p.id === id);
+  const [property, setProperty] = useState<Property | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [currentImage, setCurrentImage] = useState(0);
   const [formData, setFormData] = useState({
     name: "", email: "", phone: "", message: "", paymentPlan: "",
   });
+
+  useEffect(() => {
+    let isMounted = true;
+    setIsLoading(true);
+
+    fetchSheetDbProperties()
+      .then((data) => {
+        if (!isMounted) return;
+        const match = data.find((item) => item.id === id);
+        setProperty(match ?? null);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        console.error("Failed to load property.", error);
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [id]);
+
+  if (isLoading) {
+    return null;
+  }
 
   if (!property) {
     return (
