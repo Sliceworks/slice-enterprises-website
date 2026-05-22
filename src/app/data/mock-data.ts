@@ -22,16 +22,76 @@ export interface Property {
   title: string;
   location: string;
   price: number;
+  currency?: string;
   type: string;
   bedrooms: number;
   bathrooms: number;
-  area: number;
+  area: number | null;
   status: PropertyStatus;
   image: string;
   images: string[];
   description: string;
   investmentHighlights: string[];
   paymentPlans: { name: string; description: string; downPayment: string; monthlyPayment: string }[];
+
+  // Listing metadata
+  listingType?: string;
+  featuredLevel?: string;
+  verifiedStatus?: string;
+  developmentStage?: string;
+  installmentAvailable?: boolean;
+  readyToMoveIn?: boolean;
+
+  // Detailed specs
+  toilets?: number;
+  parkingSpaces?: number;
+  kitchens?: number;
+  livingRooms?: number;
+  numberOfFloors?: number;
+  yearBuilt?: number | null;
+  furnishing?: string;
+  condition?: string;
+  flooring?: string;
+  parkingType?: string;
+  viewType?: string;
+
+  // Land / legal
+  landSize?: number | null;
+  landUnit?: string;
+  numberOfPlots?: number | null;
+  titleDocument?: string;
+
+  // Location extras
+  state?: string;
+  city?: string;
+  estateName?: string;
+  fullAddress?: string;
+  landmark?: string;
+  googleMapsLink?: string;
+  coordinates?: { lat: number; lng: number } | null;
+
+  // Infrastructure / amenities
+  amenities?: string[];
+  security?: string[];
+  powerSupply?: string[];
+  waterSupply?: string[];
+  internetConnectivity?: string[];
+
+  // Investment metrics
+  roiEstimate?: string;
+  rentalYield?: string;
+  capitalAppreciation?: string;
+  targetBuyer?: string[];
+
+  // Financial extras
+  serviceCharge?: string;
+  legalFee?: string;
+  agencyFee?: string;
+
+  // Media
+  videoTourUrl?: string;
+  youtubeLink?: string;
+  virtualTourLink?: string;
 }
 
 export const properties: Property[] = [

@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
-import { MapPin, BedDouble, Bath, Maximize2, ArrowRight, Search, SlidersHorizontal } from "lucide-react";
+import { MapPin, BedDouble, Bath, Maximize2, ArrowRight, Search, SlidersHorizontal, BadgeCheck, Star } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
 import { IMAGES, type Property, type PropertyStatus } from "../data/mock-data";
@@ -14,11 +14,12 @@ const statusColors: Record<PropertyStatus, string> = {
   Sold: "bg-red-500/10 text-red-400 border-red-500/30",
 };
 
-const propertyTypes = ["All", "Apartment", "Villa", "Commercial", "Penthouse"];
-
 export function VerifiedProperty() {
   const [propertyItems, setPropertyItems] = useState<Property[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [activeType, setActiveType] = useState("All");
+  const [activeListingType, setActiveListingType] = useState("All");
+  const [activeState, setActiveState] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
@@ -28,10 +29,14 @@ export function VerifiedProperty() {
       .then((data) => {
         if (isMounted) {
           setPropertyItems(data);
+          setIsLoading(false);
         }
       })
       .catch((error) => {
         console.error("Failed to load properties.", error);
+        if (isMounted) {
+          setIsLoading(false);
+        }
       });
 
     return () => {
@@ -39,12 +44,71 @@ export function VerifiedProperty() {
     };
   }, []);
 
-  const filtered = propertyItems.filter((p) => {
-    const matchesType = activeType === "All" || p.type === activeType;
-    const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.location.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesType && matchesSearch;
-  });
+  // Dynamically derive unique filter options from live data using JS Sets
+  const propertyTypes = useMemo(
+    () => ["All", ...new Set(propertyItems.map((p) => p.type).filter(Boolean))],
+    [propertyItems]
+  );
+
+  const listingTypes = useMemo(
+    () => ["All", ...new Set(propertyItems.map((p) => p.listingType ?? "").filter(Boolean))],
+    [propertyItems]
+  );
+
+  const states = useMemo(
+    () => ["All", ...new Set(propertyItems.map((p) => p.state ?? "").filter(Boolean))],
+    [propertyItems]
+  );
+
+  const filtered = useMemo(
+    () =>
+      propertyItems.filter((p) => {
+        const matchesType = activeType === "All" || p.type === activeType;
+        const matchesListing = activeListingType === "All" || p.listingType === activeListingType;
+        const matchesState = activeState === "All" || p.state === activeState;
+        const matchesSearch =
+          p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.location.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesType && matchesListing && matchesState && matchesSearch;
+      }),
+    [propertyItems, activeType, activeListingType, activeState, searchQuery]
+  );
+
+  const formatPrice = (value: number, currency?: string) => {
+    const normalizedCurrency = currency?.trim().toUpperCase();
+    const symbolMap: Record<string, string> = {
+      NGN: "₦",
+      USD: "$",
+      GBP: "£",
+      EUR: "€",
+      AED: "AED ",
+    };
+    const symbol = normalizedCurrency ? symbolMap[normalizedCurrency] : "$";
+    const formatted = value.toLocaleString();
+    return symbol ? `${symbol}${formatted}` : formatted;
+  };
+
+  const FilterButton = ({
+    label,
+    active,
+    onClick,
+  }: {
+    label: string;
+    active: boolean;
+    onClick: () => void;
+  }) => (
+    <button
+      onClick={onClick}
+      className={`px-4 py-1.5 border transition-colors whitespace-nowrap ${
+        active
+          ? "border-gold bg-gold/10 text-gold"
+          : "border-gold/10 text-muted-foreground hover:text-foreground hover:border-gold/30"
+      }`}
+      style={{ fontSize: "13px", fontWeight: 500 }}
+    >
+      {label}
+    </button>
+  );
 
   return (
     <div>
@@ -129,26 +193,21 @@ export function VerifiedProperty() {
 
       {/* Filters & Search */}
       <section className="bg-charcoal border-y border-gold/10">
-        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+          {/* Row 1: Property type + search */}
+          <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between mb-4">
             <div className="flex items-center gap-2 flex-wrap">
-              <SlidersHorizontal className="w-4 h-4 text-muted-foreground mr-1" />
+              <SlidersHorizontal className="w-4 h-4 text-muted-foreground mr-1 shrink-0" />
               {propertyTypes.map((type) => (
-                <button
+                <FilterButton
                   key={type}
+                  label={type}
+                  active={activeType === type}
                   onClick={() => setActiveType(type)}
-                  className={`px-4 py-2 border transition-colors ${
-                    activeType === type
-                      ? "border-gold bg-gold/10 text-gold"
-                      : "border-gold/10 text-muted-foreground hover:text-foreground hover:border-gold/30"
-                  }`}
-                  style={{ fontSize: "13px", fontWeight: 500 }}
-                >
-                  {type}
-                </button>
+                />
               ))}
             </div>
-            <div className="relative w-full md:w-64">
+            <div className="relative w-full md:w-64 shrink-0">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <input
                 type="text"
@@ -160,6 +219,38 @@ export function VerifiedProperty() {
               />
             </div>
           </div>
+
+          {/* Row 2: Listing type + State — only rendered when there are real options */}
+          {(listingTypes.length > 1 || states.length > 1) && (
+            <div className="flex flex-wrap gap-3 items-center pt-3 border-t border-gold/10">
+              {listingTypes.length > 1 && (
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.08em" }}>TYPE</span>
+                  {listingTypes.map((lt) => (
+                    <FilterButton
+                      key={lt}
+                      label={lt}
+                      active={activeListingType === lt}
+                      onClick={() => setActiveListingType(lt)}
+                    />
+                  ))}
+                </div>
+              )}
+              {states.length > 1 && (
+                <div className="flex items-center gap-2 flex-wrap ml-auto">
+                  <span className="text-muted-foreground" style={{ fontSize: "12px", letterSpacing: "0.08em" }}>STATE</span>
+                  {states.map((s) => (
+                    <FilterButton
+                      key={s}
+                      label={s}
+                      active={activeState === s}
+                      onClick={() => setActiveState(s)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </Reveal>
       </section>
 
@@ -172,67 +263,128 @@ export function VerifiedProperty() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((property, index) => (
-              <Reveal key={property.id} delay={index * 90}>
-                <Link
-                key={property.id}
-                to={`/verified-property/${property.id}`}
-                className="group division-card bg-charcoal border border-gold/10 hover:border-gold/25 transition-all duration-300 overflow-hidden"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <ImageWithFallback
-                    src={property.image}
-                    alt={property.title}
-                    className="division-card__bg w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute top-3 right-3">
-                    <span
-                      className={`px-3 py-1 border ${statusColors[property.status]}`}
-                      style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.05em" }}
-                    >
-                      {property.status}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-navy/80 to-transparent p-4">
-                    <p className="text-gold" style={{ fontSize: "18px", fontWeight: 700 }}>
-                      ${property.price.toLocaleString()}
-                    </p>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <div className="division-card__line mb-4" />
-                  <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-foreground mb-1" style={{ fontSize: "16px", fontWeight: 600 }}>
-                    {property.title}
-                  </h3>
-                  <ArrowRight className="division-card__arrow w-4 h-4 text-muted-foreground" />
-                  </div>
-                  <div className="flex items-center gap-1 text-muted-foreground mb-4">
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span style={{ fontSize: "13px" }}>{property.location}</span>
-                  </div>
-                  <div className="flex items-center gap-4 text-muted-foreground border-t border-gold/10 pt-4">
-                    {property.bedrooms > 0 && (
-                      <div className="flex items-center gap-1.5">
-                        <BedDouble className="w-4 h-4" />
-                        <span style={{ fontSize: "13px" }}>{property.bedrooms}</span>
+          {isLoading ? (
+            <div className="py-12 text-center text-muted-foreground" style={{ fontSize: "14px" }}>
+              Loading listings...
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="py-20 text-center text-muted-foreground" style={{ fontSize: "14px" }}>
+              No properties match your current filters.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filtered.map((property, index) => (
+                <Reveal key={property.id} delay={index * 90}>
+                  <Link
+                    to={`/verified-property/${property.id}`}
+                    className="group division-card bg-charcoal border border-gold/10 hover:border-gold/25 transition-all duration-300 overflow-hidden flex flex-col"
+                  >
+                    {/* Image */}
+                    <div className="relative aspect-[16/10] overflow-hidden shrink-0">
+                      <ImageWithFallback
+                        src={property.image}
+                        alt={property.title}
+                        className="division-card__bg w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+
+                      {/* Status badge — top right */}
+                      <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5">
+                        <span
+                          className={`px-3 py-1 border ${statusColors[property.status]}`}
+                          style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.05em" }}
+                        >
+                          {property.status}
+                        </span>
                       </div>
-                    )}
-                    <div className="flex items-center gap-1.5">
-                      <Bath className="w-4 h-4" />
-                      <span style={{ fontSize: "13px" }}>{property.bathrooms}</span>
+
+                      {/* Top-left badges: Premium / Verified */}
+                      <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+                        {property.featuredLevel?.toLowerCase() === "premium" && (
+                          <span className="flex items-center gap-1 px-2 py-1 bg-gold/90 text-navy-brand border border-gold/50"
+                            style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.08em" }}>
+                            <Star className="w-3 h-3" />
+                            PREMIUM
+                          </span>
+                        )}
+                        {property.verifiedStatus?.toLowerCase() === "verified" && (
+                          <span className="flex items-center gap-1 px-2 py-1 bg-navy/80 text-emerald-400 border border-emerald-500/30"
+                            style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "0.06em" }}>
+                            <BadgeCheck className="w-3 h-3" />
+                            VERIFIED
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Price overlay */}
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-navy/80 to-transparent p-4">
+                        <p className="text-gold" style={{ fontSize: "18px", fontWeight: 700 }}>
+                          {formatPrice(property.price, property.currency)}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <Maximize2 className="w-4 h-4" />
-                      <span style={{ fontSize: "13px" }}>{property.area.toLocaleString()} sqft</span>
+
+                    {/* Card body */}
+                    <div className="p-5 flex flex-col flex-1">
+                      <div className="division-card__line mb-4" />
+
+                      {/* Listing type + ready to move chips */}
+                      {(property.listingType || property.readyToMoveIn) && (
+                        <div className="flex flex-wrap gap-2 mb-3">
+                          {property.listingType && (
+                            <span
+                              className="px-2 py-0.5 border border-gold/20 text-gold/70"
+                              style={{ fontSize: "11px", fontWeight: 500 }}
+                            >
+                              {property.listingType}
+                            </span>
+                          )}
+                          {property.readyToMoveIn && (
+                            <span
+                              className="px-2 py-0.5 border border-emerald-500/30 text-emerald-400"
+                              style={{ fontSize: "11px", fontWeight: 500 }}
+                            >
+                              Ready to Move In
+                            </span>
+                          )}
+                        </div>
+                      )}
+
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="text-foreground mb-1" style={{ fontSize: "16px", fontWeight: 600 }}>
+                          {property.title}
+                        </h3>
+                        <ArrowRight className="division-card__arrow w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                      </div>
+
+                      <div className="flex items-center gap-1 text-muted-foreground mb-4">
+                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                        <span style={{ fontSize: "13px" }}>{property.location}</span>
+                      </div>
+
+                      <div className="flex items-center gap-4 text-muted-foreground border-t border-gold/10 pt-4 mt-auto">
+                        {property.bedrooms > 0 && (
+                          <div className="flex items-center gap-1.5">
+                            <BedDouble className="w-4 h-4" />
+                            <span style={{ fontSize: "13px" }}>{property.bedrooms}</span>
+                          </div>
+                        )}
+                        <div className="flex items-center gap-1.5">
+                          <Bath className="w-4 h-4" />
+                          <span style={{ fontSize: "13px" }}>{property.bathrooms}</span>
+                        </div>
+                        {property.area && property.area > 0 && (
+                          <div className="flex items-center gap-1.5">
+                            <Maximize2 className="w-4 h-4" />
+                            <span style={{ fontSize: "13px" }}>{property.area.toLocaleString()} sqft</span>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

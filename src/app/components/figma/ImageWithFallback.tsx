@@ -21,10 +21,13 @@ export function ImageWithFallback({ priority = false, ...props }: ImageWithFallb
     ...(priority ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const }),
   }
 
-  // Helper to get optimized image path
+  // Helper to get optimized image path — only applicable for local/relative paths
   const getOptimizedPath = (imageSrc: string | undefined) => {
     if (!imageSrc) return null;
+    // External URLs (http/https) have no local optimized counterpart
+    if (imageSrc.startsWith('http://') || imageSrc.startsWith('https://') || imageSrc.startsWith('//')) return null;
     const lastDot = imageSrc.lastIndexOf('.');
+    if (lastDot === -1) return null;
     const basePath = imageSrc.substring(0, lastDot);
     return basePath;
   };

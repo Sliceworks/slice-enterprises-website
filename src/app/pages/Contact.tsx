@@ -26,8 +26,8 @@ const partnershipTypes = [
 ];
 
 export function Contact() {
-  const [contactState, handleContactSubmit] = useForm("mnjbyael");
-  const [partnerState, handlePartnerSubmit] = useForm("maqdzwrz");
+  const [contactState, handleContactSubmit] = useForm(import.meta.env.VITE_FORMSPREE_CONTACT_ID || "mnjbyael");
+  const [partnerState, handlePartnerSubmit] = useForm(import.meta.env.VITE_FORMSPREE_PARTNER_ID || "maqdzwrz");
 
   return (
     <div>

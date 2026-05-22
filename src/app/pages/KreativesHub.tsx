@@ -1,4 +1,5 @@
 import { memo, useEffect, useState, useRef } from "react";
+import { useForm, ValidationError } from "@formspree/react";
 import {
   Music, Star, Search, Mic, Sliders, Headphones,
   Building2, FileText, Film, Camera, ArrowRight, Send, Sparkles,
@@ -44,9 +45,7 @@ const ServicesSectionHeading = memo(function ServicesSectionHeading() {
 });
 
 export function KreativesHub() {
-  const [requestForm, setRequestForm] = useState({
-    name: "", email: "", service: "", description: "",
-  });
+  const [state, handleSubmit] = useForm(import.meta.env.VITE_FORMSPREE_KREATIVES_ID || "mnjbyael");
 
   // Handle direct links with hashes (e.g., #request-access) on load
   useEffect(() => {
@@ -120,11 +119,6 @@ export function KreativesHub() {
 
   const servicesTrackX = useTransform(servicesScrollProgress, [0, 1], [0, -servicesMaxTranslate]);
 
-  const handleProjectRequest = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast.success("Project request submitted. Our creative team will reach out within 48 hours.");
-    setRequestForm({ name: "", email: "", service: "", description: "" });
-  };
 
   return (
     <div>
@@ -466,67 +460,85 @@ export function KreativesHub() {
             typewriter
           />
 
-          <form onSubmit={handleProjectRequest} className="mt-12 space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Name *</label>
-                <input
-                  type="text"
-                  value={requestForm.name}
-                  onChange={(e) => setRequestForm({ ...requestForm, name: e.target.value })}
-                  required
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
-                  style={{ fontSize: "14px" }}
-                />
+          <form onSubmit={handleSubmit} className="mt-12 space-y-6">
+            {state.succeeded ? (
+              <div className="flex flex-col items-center justify-center py-16 text-center bg-charcoal border border-gold/20">
+                <CheckCircle2 className="w-12 h-12 text-gold mb-4" />
+                <h4 className="text-foreground mb-2" style={{ fontSize: "18px", fontWeight: 600 }}>Request Submitted</h4>
+                <p className="text-muted-foreground" style={{ fontSize: "14px" }}>
+                  Our creative team will reach out within 48 hours.
+                </p>
               </div>
-              <div>
-                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Email *</label>
-                <input
-                  type="email"
-                  value={requestForm.email}
-                  onChange={(e) => setRequestForm({ ...requestForm, email: e.target.value })}
-                  required
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
-                  style={{ fontSize: "14px" }}
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Service Required *</label>
-              <select
-                value={requestForm.service}
-                onChange={(e) => setRequestForm({ ...requestForm, service: e.target.value })}
-                required
-                className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none appearance-none"
-                style={{ fontSize: "14px" }}
-              >
-                <option value="">Select a Service</option>
-                {kreativeServices.map((s) => (
-                  <option key={s.title} value={s.title}>{s.title}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Project Details *</label>
-              <textarea
-                value={requestForm.description}
-                onChange={(e) => setRequestForm({ ...requestForm, description: e.target.value })}
-                required
-                rows={5}
-                placeholder="Describe your project, timeline, and any specific requirements..."
-                className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none resize-none"
-                style={{ fontSize: "14px" }}
-              />
-            </div>
-            <EnergyButton
-              type="submit"
-              theme="gold"
-              className="engineered-button engineered-button--primary flex items-center justify-center gap-2 bg-gold text-navy-brand px-10 py-3 hover:bg-gold-light transition-colors"
-              style={{ fontSize: "14px", fontWeight: 600 }}
-            >
-              <Send className="motion-arrow w-4 h-4" />
-              Submit Request
-            </EnergyButton>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Name *</label>
+                    <input
+                      type="text"
+                      name="name"
+                      required
+                      className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
+                      style={{ fontSize: "14px" }}
+                    />
+                    <ValidationError prefix="Name" field="name" errors={state.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
+                  </div>
+                  <div>
+                    <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Email *</label>
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
+                      style={{ fontSize: "14px" }}
+                    />
+                    <ValidationError prefix="Email" field="email" errors={state.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Service Required *</label>
+                  <select
+                    name="service"
+                    required
+                    className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none appearance-none"
+                    style={{ fontSize: "14px" }}
+                  >
+                    <option value="">Select a Service</option>
+                    {kreativeServices.map((s) => (
+                      <option key={s.title} value={s.title}>{s.title}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Project Details *</label>
+                  <textarea
+                    name="description"
+                    required
+                    rows={5}
+                    placeholder="Describe your project, timeline, and any specific requirements..."
+                    className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none resize-none"
+                    style={{ fontSize: "14px" }}
+                  />
+                  <ValidationError prefix="Description" field="description" errors={state.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
+                </div>
+                <EnergyButton
+                  type="submit"
+                  theme="gold"
+                  disabled={state.submitting}
+                  className="engineered-button engineered-button--primary flex items-center justify-center gap-2 bg-gold text-navy-brand px-10 py-3 hover:bg-gold-light transition-colors disabled:opacity-50"
+                  style={{ fontSize: "14px", fontWeight: 600 }}
+                >
+                  {state.submitting ? (
+                    <>Processing...</>
+                  ) : (
+                    <>
+                      <Send className="motion-arrow w-4 h-4" />
+                      Submit Request
+                    </>
+                  )}
+                </EnergyButton>
+              </>
+            )}
           </form>
         </Reveal>
       </section>

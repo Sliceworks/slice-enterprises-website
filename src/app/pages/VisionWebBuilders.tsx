@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
 import {
   Globe, Puzzle, GraduationCap, Shield, Building, Cpu,
   ArrowRight, CheckCircle2, ChevronRight, Send
@@ -32,9 +33,7 @@ export function VisionWebBuilders() {
   const [showCodeTrail, setShowCodeTrail] = useState(false);
   const [disableHeroMagnetic, setDisableHeroMagnetic] = useState(false);
   const [isCompactViewport, setIsCompactViewport] = useState(false);
-  const [quoteForm, setQuoteForm] = useState({
-    name: "", email: "", company: "", projectType: "", budget: "", timeline: "", description: "",
-  });
+  const [state, handleSubmit] = useForm(import.meta.env.VITE_FORMSPREE_VWB_ID || "mnjbyael");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -69,11 +68,6 @@ export function VisionWebBuilders() {
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast.success("Quote request submitted. Our engineering team will respond within 48 hours.");
-    setQuoteForm({ name: "", email: "", company: "", projectType: "", budget: "", timeline: "", description: "" });
-  };
 
   return (
     <div className="overflow-x-clip">
@@ -331,106 +325,121 @@ export function VisionWebBuilders() {
           />
 
           <form onSubmit={handleSubmit} className="mt-12 space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Full Name *</label>
-                <input
-                  type="text"
-                  value={quoteForm.name}
-                  onChange={(e) => setQuoteForm({ ...quoteForm, name: e.target.value })}
-                  required
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none"
-                  style={{ fontSize: "14px" }}
-                />
+            {state.succeeded ? (
+              <div className="flex flex-col items-center justify-center py-16 text-center bg-charcoal border border-tech-blue/20">
+                <CheckCircle2 className="w-12 h-12 text-tech-blue mb-4" />
+                <h4 className="text-foreground mb-2" style={{ fontSize: "18px", fontWeight: 600 }}>Request Submitted</h4>
+                <p className="text-muted-foreground" style={{ fontSize: "14px" }}>
+                  Our engineering team will respond within 48 hours.
+                </p>
               </div>
-              <div>
-                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Email Address *</label>
-                <input
-                  type="email"
-                  value={quoteForm.email}
-                  onChange={(e) => setQuoteForm({ ...quoteForm, email: e.target.value })}
-                  required
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none"
-                  style={{ fontSize: "14px" }}
-                />
-              </div>
-            </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Full Name *</label>
+                    <input
+                      type="text"
+                      name="name"
+                      required
+                      className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none"
+                      style={{ fontSize: "14px" }}
+                    />
+                    <ValidationError prefix="Name" field="name" errors={state.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
+                  </div>
+                  <div>
+                    <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Email Address *</label>
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none"
+                      style={{ fontSize: "14px" }}
+                    />
+                    <ValidationError prefix="Email" field="email" errors={state.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
+                  </div>
+                </div>
 
-            <div>
-              <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Company / Organization</label>
-              <input
-                type="text"
-                value={quoteForm.company}
-                onChange={(e) => setQuoteForm({ ...quoteForm, company: e.target.value })}
-                className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none"
-                style={{ fontSize: "14px" }}
-              />
-            </div>
+                <div>
+                  <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Company / Organization</label>
+                  <input
+                    type="text"
+                    name="company"
+                    className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none"
+                    style={{ fontSize: "14px" }}
+                  />
+                </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              <div>
-                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Project Type *</label>
-                <select
-                  value={quoteForm.projectType}
-                  onChange={(e) => setQuoteForm({ ...quoteForm, projectType: e.target.value })}
-                  required
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-tech-blue/50 focus:outline-none appearance-none"
-                  style={{ fontSize: "14px" }}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  <div>
+                    <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Project Type *</label>
+                    <select
+                      name="projectType"
+                      required
+                      className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-tech-blue/50 focus:outline-none appearance-none"
+                      style={{ fontSize: "14px" }}
+                    >
+                      <option value="">Select Type</option>
+                      {projectTypes.map((t) => <option key={t} value={t}>{t}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Budget Range *</label>
+                    <select
+                      name="budget"
+                      required
+                      className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-tech-blue/50 focus:outline-none appearance-none"
+                      style={{ fontSize: "14px" }}
+                    >
+                      <option value="">Select Range</option>
+                      {budgetRanges.map((b) => <option key={b} value={b}>{b}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Timeline *</label>
+                    <select
+                      name="timeline"
+                      required
+                      className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-tech-blue/50 focus:outline-none appearance-none"
+                      style={{ fontSize: "14px" }}
+                    >
+                      <option value="">Select Timeline</option>
+                      {timelines.map((t) => <option key={t} value={t}>{t}</option>)}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Project Description *</label>
+                  <textarea
+                    name="description"
+                    required
+                    rows={5}
+                    className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none resize-none"
+                    style={{ fontSize: "14px" }}
+                    placeholder="Describe your project requirements, objectives, and any technical specifications..."
+                  />
+                  <ValidationError prefix="Description" field="description" errors={state.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
+                </div>
+
+                <EnergyButton
+                  type="submit"
+                  theme="blue"
+                  disabled={state.submitting}
+                  className="engineered-button w-full sm:w-auto flex items-center justify-center gap-2 bg-tech-blue text-white px-10 py-3 hover:bg-tech-blue-light transition-colors disabled:opacity-50"
+                  style={{ fontSize: "14px", fontWeight: 600 }}
                 >
-                  <option value="">Select Type</option>
-                  {projectTypes.map((t) => <option key={t} value={t}>{t}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Budget Range *</label>
-                <select
-                  value={quoteForm.budget}
-                  onChange={(e) => setQuoteForm({ ...quoteForm, budget: e.target.value })}
-                  required
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-tech-blue/50 focus:outline-none appearance-none"
-                  style={{ fontSize: "14px" }}
-                >
-                  <option value="">Select Range</option>
-                  {budgetRanges.map((b) => <option key={b} value={b}>{b}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Timeline *</label>
-                <select
-                  value={quoteForm.timeline}
-                  onChange={(e) => setQuoteForm({ ...quoteForm, timeline: e.target.value })}
-                  required
-                  className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-tech-blue/50 focus:outline-none appearance-none"
-                  style={{ fontSize: "14px" }}
-                >
-                  <option value="">Select Timeline</option>
-                  {timelines.map((t) => <option key={t} value={t}>{t}</option>)}
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-muted-foreground mb-2" style={{ fontSize: "13px", fontWeight: 500 }}>Project Description *</label>
-              <textarea
-                value={quoteForm.description}
-                onChange={(e) => setQuoteForm({ ...quoteForm, description: e.target.value })}
-                required
-                rows={5}
-                className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-tech-blue/50 focus:outline-none resize-none"
-                style={{ fontSize: "14px" }}
-                placeholder="Describe your project requirements, objectives, and any technical specifications..."
-              />
-            </div>
-
-            <EnergyButton
-              type="submit"
-              theme="blue"
-              className="engineered-button w-full sm:w-auto flex items-center justify-center gap-2 bg-tech-blue text-white px-10 py-3 hover:bg-tech-blue-light transition-colors"
-              style={{ fontSize: "14px", fontWeight: 600 }}
-            >
-              <Send className="motion-arrow w-4 h-4" />
-              Submit Quote Request
-            </EnergyButton>
+                  {state.submitting ? (
+                    <>Processing...</>
+                  ) : (
+                    <>
+                      <Send className="motion-arrow w-4 h-4" />
+                      Submit Quote Request
+                    </>
+                  )}
+                </EnergyButton>
+              </>
+            )}
           </form>
         </Reveal>
       </section>

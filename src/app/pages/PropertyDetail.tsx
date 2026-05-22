@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
 import { useParams, Link } from "react-router";
 import {
   MapPin, BedDouble, Bath, Maximize2, ArrowLeft, CheckCircle2,
   Building2, ChevronLeft, ChevronRight, Send,
+  CarFront, Layers, UtensilsCrossed, Sofa, TrendingUp, Wifi,
+  Droplets, Zap, ShieldCheck, Sparkles, PlayCircle, Globe,
+  FileText, Calendar, Tag,
 } from "lucide-react";
 import { type Property, type PropertyStatus } from "../data/mock-data";
 import { fetchSheetDbProperties } from "../data/sheetdb";
@@ -27,9 +31,7 @@ export function PropertyDetail() {
   const [property, setProperty] = useState<Property | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [currentImage, setCurrentImage] = useState(0);
-  const [formData, setFormData] = useState({
-    name: "", email: "", phone: "", message: "", paymentPlan: "",
-  });
+  const [state, handleSubmit] = useForm(import.meta.env.VITE_FORMSPREE_PROPERTY_ID || "mnjbyael");
 
   useEffect(() => {
     let isMounted = true;
@@ -55,7 +57,11 @@ export function PropertyDetail() {
   }, [id]);
 
   if (isLoading) {
-    return null;
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <p className="text-muted-foreground" style={{ fontSize: "14px" }}>Loading property...</p>
+      </div>
+    );
   }
 
   if (!property) {
@@ -71,10 +77,19 @@ export function PropertyDetail() {
     );
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast.success("Inquiry submitted successfully. Our team will contact you within 24 hours.");
-    setFormData({ name: "", email: "", phone: "", message: "", paymentPlan: "" });
+
+  const formatPrice = (value: number, currency?: string) => {
+    const normalizedCurrency = currency?.trim().toUpperCase();
+    const symbolMap: Record<string, string> = {
+      NGN: "₦",
+      USD: "$",
+      GBP: "£",
+      EUR: "€",
+      AED: "AED ",
+    };
+    const symbol = normalizedCurrency ? symbolMap[normalizedCurrency] : "$";
+    const formatted = value.toLocaleString();
+    return symbol ? `${symbol}${formatted}` : formatted;
   };
 
   return (
@@ -93,18 +108,18 @@ export function PropertyDetail() {
             "url": `https://sliceincorporated.site/verified-property/${property.id}`,
             "image": property.image,
             "numberOfRooms": property.bedrooms > 0 ? property.bedrooms : undefined,
-            "floorSize": {
+            "floorSize": property.area && property.area > 0 ? {
               "@type": "QuantitativeValue",
               "value": property.area,
               "unitCode": "FTK"
-            },
+            } : undefined,
             "provider": {
               "@id": "https://sliceincorporated.site/#organization"
             },
             "offers": {
               "@type": "Offer",
               "price": property.price,
-              "priceCurrency": "USD",
+              "priceCurrency": property.currency || "USD",
               "availability": getAvailabilityUrl(property.status),
               "url": `https://sliceincorporated.site/verified-property/${property.id}`
             }
@@ -228,10 +243,12 @@ export function PropertyDetail() {
                     <Bath className="w-4 h-4" />
                     <span style={{ fontSize: "14px" }}>{property.bathrooms} Bathrooms</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Maximize2 className="w-4 h-4" />
-                    <span style={{ fontSize: "14px" }}>{property.area.toLocaleString()} sqft</span>
-                  </div>
+                  {property.area && property.area > 0 && (
+                    <div className="flex items-center gap-2">
+                      <Maximize2 className="w-4 h-4" />
+                      <span style={{ fontSize: "14px" }}>{property.area.toLocaleString()} sqft</span>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -283,15 +300,168 @@ export function PropertyDetail() {
                   </div>
                 </div>
               )}
+
+              {/* Property Specs Grid */}
+              {(() => {
+                const specs = [
+                  property.toilets ? { label: "Toilets", value: String(property.toilets) } : null,
+                  property.parkingSpaces ? { label: "Parking", value: String(property.parkingSpaces) + " spaces" } : null,
+                  property.kitchens ? { label: "Kitchens", value: String(property.kitchens) } : null,
+                  property.livingRooms ? { label: "Living Rooms", value: String(property.livingRooms) } : null,
+                  property.numberOfFloors ? { label: "Floors", value: String(property.numberOfFloors) } : null,
+                  property.yearBuilt ? { label: "Year Built", value: String(property.yearBuilt) } : null,
+                  property.furnishing ? { label: "Furnishing", value: property.furnishing } : null,
+                  property.condition ? { label: "Condition", value: property.condition } : null,
+                  property.flooring ? { label: "Flooring", value: property.flooring } : null,
+                  property.parkingType ? { label: "Parking Type", value: property.parkingType } : null,
+                  property.viewType ? { label: "View", value: property.viewType } : null,
+                  property.titleDocument ? { label: "Title", value: property.titleDocument } : null,
+                  property.landSize ? { label: "Land Size", value: `${property.landSize} ${property.landUnit || ""}`.trim() } : null,
+                  property.numberOfPlots ? { label: "Plots", value: String(property.numberOfPlots) } : null,
+                  property.developmentStage ? { label: "Dev. Stage", value: property.developmentStage } : null,
+                ].filter(Boolean) as { label: string; value: string }[];
+                if (specs.length === 0) return null;
+                return (
+                  <div>
+                    <h2 className="text-foreground mb-4" style={{ fontSize: "18px", fontWeight: 600 }}>Property Specifications</h2>
+                    <div className="w-12 h-0.5 bg-gold mb-6" />
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      {specs.map((spec) => (
+                        <div key={spec.label} className="bg-charcoal border border-gold/10 p-4">
+                          <p className="text-muted-foreground mb-1" style={{ fontSize: "11px", letterSpacing: "0.08em" }}>{spec.label.toUpperCase()}</p>
+                          <p className="text-foreground" style={{ fontSize: "14px", fontWeight: 600 }}>{spec.value}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Amenities & Infrastructure */}
+              {(() => {
+                const groups = [
+                  { label: "Amenities", icon: <Sparkles className="w-4 h-4" />, items: property.amenities ?? [] },
+                  { label: "Security", icon: <ShieldCheck className="w-4 h-4" />, items: property.security ?? [] },
+                  { label: "Power Supply", icon: <Zap className="w-4 h-4" />, items: property.powerSupply ?? [] },
+                  { label: "Water Supply", icon: <Droplets className="w-4 h-4" />, items: property.waterSupply ?? [] },
+                  { label: "Internet", icon: <Wifi className="w-4 h-4" />, items: property.internetConnectivity ?? [] },
+                ].filter((g) => g.items.length > 0);
+                if (groups.length === 0) return null;
+                return (
+                  <div>
+                    <h2 className="text-foreground mb-4" style={{ fontSize: "18px", fontWeight: 600 }}>Amenities &amp; Infrastructure</h2>
+                    <div className="w-12 h-0.5 bg-gold mb-6" />
+                    <div className="space-y-5">
+                      {groups.map((g) => (
+                        <div key={g.label}>
+                          <div className="flex items-center gap-2 text-muted-foreground mb-2">
+                            {g.icon}
+                            <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em" }}>{g.label.toUpperCase()}</span>
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                            {g.items.map((item) => (
+                              <span key={item} className="px-3 py-1.5 bg-charcoal border border-gold/10 text-muted-foreground"
+                                style={{ fontSize: "13px" }}>{item}</span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Investment Metrics */}
+              {(property.roiEstimate || property.rentalYield || property.capitalAppreciation) && (
+                <div>
+                  <h2 className="text-foreground mb-4" style={{ fontSize: "18px", fontWeight: 600 }}>Investment Metrics</h2>
+                  <div className="w-12 h-0.5 bg-gold mb-6" />
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    {property.roiEstimate && (
+                      <div className="bg-charcoal border border-gold/10 p-5 text-center">
+                        <TrendingUp className="w-5 h-5 text-gold mx-auto mb-2" />
+                        <p className="text-gold" style={{ fontSize: "20px", fontWeight: 700 }}>{property.roiEstimate}</p>
+                        <p className="text-muted-foreground mt-1" style={{ fontSize: "12px", letterSpacing: "0.06em" }}>ROI ESTIMATE</p>
+                      </div>
+                    )}
+                    {property.rentalYield && (
+                      <div className="bg-charcoal border border-gold/10 p-5 text-center">
+                        <Tag className="w-5 h-5 text-gold mx-auto mb-2" />
+                        <p className="text-gold" style={{ fontSize: "20px", fontWeight: 700 }}>{property.rentalYield}</p>
+                        <p className="text-muted-foreground mt-1" style={{ fontSize: "12px", letterSpacing: "0.06em" }}>RENTAL YIELD</p>
+                      </div>
+                    )}
+                    {property.capitalAppreciation && (
+                      <div className="bg-charcoal border border-gold/10 p-5 text-center">
+                        <Calendar className="w-5 h-5 text-gold mx-auto mb-2" />
+                        <p className="text-gold" style={{ fontSize: "16px", fontWeight: 700 }}>{property.capitalAppreciation}</p>
+                        <p className="text-muted-foreground mt-1" style={{ fontSize: "12px", letterSpacing: "0.06em" }}>CAPITAL APPRECIATION</p>
+                      </div>
+                    )}
+                  </div>
+                  {property.investmentHighlights.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {property.investmentHighlights.map((highlight) => (
+                        <div key={highlight} className="flex items-start gap-3 bg-charcoal border border-gold/10 p-4">
+                          <CheckCircle2 className="w-4 h-4 text-gold shrink-0 mt-0.5" />
+                          <span className="text-muted-foreground" style={{ fontSize: "14px" }}>{highlight}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Media — YouTube + Virtual Tour + Maps */}
+              {(property.youtubeLink || property.virtualTourLink || property.googleMapsLink) && (
+                <div>
+                  <h2 className="text-foreground mb-4" style={{ fontSize: "18px", fontWeight: 600 }}>Media &amp; Location</h2>
+                  <div className="w-12 h-0.5 bg-gold mb-6" />
+                  <div className="space-y-4">
+                    {property.youtubeLink && (() => {
+                      const ytId = property.youtubeLink.match(/(?:v=|youtu\.be\/)([^&?/]+)/)?.[1];
+                      return ytId ? (
+                        <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+                          <iframe
+                            src={`https://www.youtube.com/embed/${ytId}`}
+                            title="Property Video Tour"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            className="absolute inset-0 w-full h-full border border-gold/10"
+                          />
+                        </div>
+                      ) : null;
+                    })()}
+                    <div className="flex flex-wrap gap-3">
+                      {property.virtualTourLink && (
+                        <a href={property.virtualTourLink} target="_blank" rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 border border-gold/20 text-gold hover:bg-gold/10 transition-colors"
+                          style={{ fontSize: "13px", fontWeight: 500 }}>
+                          <PlayCircle className="w-4 h-4" />
+                          360° Virtual Tour
+                        </a>
+                      )}
+                      {property.googleMapsLink && (
+                        <a href={property.googleMapsLink} target="_blank" rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 border border-gold/20 text-muted-foreground hover:text-foreground hover:border-gold/40 transition-colors"
+                          style={{ fontSize: "13px", fontWeight: 500 }}>
+                          <Globe className="w-4 h-4" />
+                          View on Google Maps
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Sidebar */}
             <div className="space-y-6">
               {/* Price Card */}
-              <div className="bg-charcoal border border-gold/10 p-6 sticky top-24">
+              <div className="bg-charcoal border border-gold/10 p-6">
                 <p className="text-muted-foreground mb-2" style={{ fontSize: "12px", letterSpacing: "0.1em" }}>LISTED PRICE</p>
                 <p className="text-gold mb-6" style={{ fontSize: "28px", fontWeight: 700 }}>
-                  ${property.price.toLocaleString()}
+                  {formatPrice(property.price, property.currency)}
                 </p>
 
                 {property.status === "Sold" ? (
@@ -301,64 +471,123 @@ export function PropertyDetail() {
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <h3 className="text-foreground" style={{ fontSize: "16px", fontWeight: 600 }}>Submit Inquiry</h3>
-                    <input
-                      type="text"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Full Name"
-                      required
-                      className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none"
-                      style={{ fontSize: "14px" }}
-                    />
-                    <input
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="Email Address"
-                      required
-                      className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none"
-                      style={{ fontSize: "14px" }}
-                    />
-                    <input
-                      type="tel"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="Phone Number"
-                      className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none"
-                      style={{ fontSize: "14px" }}
-                    />
-                    {property.paymentPlans.length > 0 && (
-                      <select
-                        value={formData.paymentPlan}
-                        onChange={(e) => setFormData({ ...formData, paymentPlan: e.target.value })}
-                        className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none appearance-none"
-                        style={{ fontSize: "14px" }}
-                      >
-                        <option value="">Select Payment Plan</option>
-                        {property.paymentPlans.map((plan) => (
-                          <option key={plan.name} value={plan.name}>{plan.name}</option>
-                        ))}
-                      </select>
+                    {state.succeeded ? (
+                      <div className="bg-gold/10 border border-gold/20 p-6 text-center">
+                        <CheckCircle2 className="w-8 h-8 text-gold mx-auto mb-3" />
+                        <p className="text-foreground" style={{ fontSize: "14px", fontWeight: 600 }}>Inquiry Submitted</p>
+                        <p className="text-muted-foreground mt-1" style={{ fontSize: "12px" }}>Our team will contact you within 24 hours.</p>
+                      </div>
+                    ) : (
+                      <>
+                        <input type="hidden" name="property_id" value={property.id} />
+                        <input type="hidden" name="property_title" value={property.title} />
+                        <input
+                          type="text"
+                          name="name"
+                          placeholder="Full Name"
+                          required
+                          className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none"
+                          style={{ fontSize: "14px" }}
+                        />
+                        <ValidationError prefix="Name" field="name" errors={state.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
+                        <input
+                          type="email"
+                          name="email"
+                          placeholder="Email Address"
+                          required
+                          className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none"
+                          style={{ fontSize: "14px" }}
+                        />
+                        <ValidationError prefix="Email" field="email" errors={state.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
+                        <input
+                          type="tel"
+                          name="phone"
+                          placeholder="Phone Number"
+                          className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none"
+                          style={{ fontSize: "14px" }}
+                        />
+                        {property.paymentPlans.length > 0 && (
+                          <select
+                            name="paymentPlan"
+                            className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none appearance-none"
+                            style={{ fontSize: "14px" }}
+                          >
+                            <option value="">Select Payment Plan</option>
+                            {property.paymentPlans.map((plan) => (
+                              <option key={plan.name} value={plan.name}>{plan.name}</option>
+                            ))}
+                          </select>
+                        )}
+                        <textarea
+                          name="message"
+                          placeholder="Additional Notes"
+                          rows={3}
+                          className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none resize-none"
+                          style={{ fontSize: "14px" }}
+                        />
+                        <button
+                          type="submit"
+                          disabled={state.submitting}
+                          className="w-full flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 hover:bg-gold-light transition-colors disabled:opacity-50"
+                          style={{ fontSize: "14px", fontWeight: 600 }}
+                        >
+                          {state.submitting ? (
+                            <>Processing...</>
+                          ) : (
+                            <>
+                              <Send className="w-4 h-4" />
+                              Submit Inquiry
+                            </>
+                          )}
+                        </button>
+                      </>
                     )}
-                    <textarea
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Additional Notes"
-                      rows={3}
-                      className="w-full bg-navy border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none resize-none"
-                      style={{ fontSize: "14px" }}
-                    />
-                    <button
-                      type="submit"
-                      className="w-full flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 hover:bg-gold-light transition-colors"
-                      style={{ fontSize: "14px", fontWeight: 600 }}
-                    >
-                      <Send className="w-4 h-4" />
-                      Submit Inquiry
-                    </button>
                   </form>
                 )}
               </div>
+
+              {/* Financial Details */}
+              {(property.serviceCharge || property.legalFee || property.agencyFee) && (
+                <div className="bg-charcoal border border-gold/10 p-6">
+                  <p className="text-muted-foreground mb-4" style={{ fontSize: "12px", letterSpacing: "0.1em" }}>FINANCIAL DETAILS</p>
+                  <div className="space-y-3">
+                    {property.serviceCharge && (
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground" style={{ fontSize: "13px" }}>Service Charge</span>
+                        <span className="text-foreground" style={{ fontSize: "13px", fontWeight: 600 }}>{property.serviceCharge}/yr</span>
+                      </div>
+                    )}
+                    {property.legalFee && (
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground" style={{ fontSize: "13px" }}>Legal Fee</span>
+                        <span className="text-foreground" style={{ fontSize: "13px", fontWeight: 600 }}>{property.legalFee}</span>
+                      </div>
+                    )}
+                    {property.agencyFee && (
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground" style={{ fontSize: "13px" }}>Agency Fee</span>
+                        <span className="text-foreground" style={{ fontSize: "13px", fontWeight: 600 }}>{property.agencyFee}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Target Buyer Tags */}
+              {property.targetBuyer && property.targetBuyer.length > 0 && (
+                <div className="bg-charcoal border border-gold/10 p-6">
+                  <p className="text-muted-foreground mb-4" style={{ fontSize: "12px", letterSpacing: "0.1em" }}>IDEAL FOR</p>
+                  <div className="flex flex-wrap gap-2">
+                    {property.targetBuyer.map((buyer) => (
+                      <span key={buyer}
+                        className="px-3 py-1.5 border border-gold/20 text-gold/80"
+                        style={{ fontSize: "12px", fontWeight: 500 }}>
+                        {buyer}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
