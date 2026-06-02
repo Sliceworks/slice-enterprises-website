@@ -3,6 +3,10 @@ import type { SheetDbPropertyRow } from "./sheetdb-types";
 
 const SHEET_API_URL = import.meta.env.VITE_SHEET_API_URL as string | undefined;
 const STATUS_VALUES: PropertyStatus[] = ["Available", "Reserved", "Sold"];
+const CACHE_TTL_MS = 2 * 60 * 1000;
+let cachedProperties: Property[] | null = null;
+let cachedAt = 0;
+let inFlightFetch: Promise<Property[]> | null = null;
 
 function toText(value: unknown): string {
   if (value == null) return "";
@@ -12,6 +16,15 @@ function toText(value: unknown): string {
 
 function trimText(value: unknown): string {
   return toText(value).trim();
+}
+
+function getField(row: SheetDbPropertyRow, keys: string[]): string {
+  const record = row as Record<string, unknown>;
+  for (const key of keys) {
+    const text = trimText(record[key]);
+    if (text) return text;
+  }
+  return "";
 }
 
 function parseNumber(value: unknown): number | null {
@@ -132,31 +145,36 @@ function formatCurrencySymbol(currency: unknown): string {
 }
 
 export function mapSheetDbRowToProperty(row: SheetDbPropertyRow): Property {
-  const statusValue = trimText(row["Status *"]);
+  const statusValue = getField(row, ["Status *", "Status"]);
   const status = STATUS_VALUES.includes(statusValue as PropertyStatus)
     ? (statusValue as PropertyStatus)
     : "Available";
 
-  const rawImage = row["Main / Thumbnail Image URL *"];
-  const image = normalizeDriveUrl(rawImage, 600);
-  const gallery = splitMulti(row["Gallery Image URLs"]).map((url) => normalizeDriveUrl(url, 1200));
+  const imageUrl = getField(row, ["Main / Thumbnail Image URL *", "Main / Thumbnail Image URL"]);
+  const image = normalizeDriveUrl(imageUrl, 600);
+  const gallery = splitMulti(getField(row, ["Gallery Image URLs", "Gallery Images"]))
+    .map((url) => normalizeDriveUrl(url, 1200));
   const images = gallery.length > 0 ? gallery : image ? [image] : [];
 
   const areaValue = parseNumber(row["Built-Up Area"]);
   const areaSqft = toSqft(areaValue, row["Built-Up Area Unit"]);
 
-  const investmentHighlights = trimText(row["Investment Highlights"])
-    ? trimText(row["Investment Highlights"]).split("\n").map((entry) => entry.trim()).filter(Boolean)
+  const investmentHighlightsRaw = getField(row, ["Investment Highlights"]);
+  const investmentHighlights = investmentHighlightsRaw
+    ? investmentHighlightsRaw.split("\n").map((entry) => entry.trim()).filter(Boolean)
     : [];
 
-  const title = trimText(row["Property Title *"]);
-  const slug = trimText(row["Slug"]) || slugify(title);
+  const titleRaw = getField(row, ["Property Title *", "Property Title"]);
+  const title = titleRaw || "Untitled Property";
+  const rawSlug = getField(row, ["Slug"]);
+  const timestampSlug = slugify(getField(row, ["Timestamp"]));
+  const slug = rawSlug || slugify(titleRaw) || (timestampSlug ? `property-${timestampSlug}` : "property-unknown");
 
   // Build a real payment plan object when the sheet says one is available
-  const paymentPlanAvailable = parseBoolYesNo(row["Payment Plan Available?"]);
-  const currencySymbol = formatCurrencySymbol(row["Currency *"]);
-  const monthlyRaw = parseNumber(row["Monthly Payment Amount"]);
-  const paymentDuration = trimText(row["Payment Plan Duration"]);
+  const paymentPlanAvailable = parseBoolYesNo(getField(row, ["Payment Plan Available?"]));
+  const currencySymbol = formatCurrencySymbol(getField(row, ["Currency *", "Currency"]));
+  const monthlyRaw = parseNumber(getField(row, ["Monthly Payment Amount"]));
+  const paymentDuration = getField(row, ["Payment Plan Duration"]);
   const paymentPlans = paymentPlanAvailable
     ? [
         {
@@ -166,8 +184,8 @@ export function mapSheetDbRowToProperty(row: SheetDbPropertyRow): Property {
           description: paymentDuration
             ? `Structured installment plan over ${paymentDuration}`
             : "Structured installment plan",
-          downPayment: row["Initial Deposit / Down Payment"]
-            ? trimText(row["Initial Deposit / Down Payment"])
+          downPayment: getField(row, ["Initial Deposit / Down Payment"])
+            ? getField(row, ["Initial Deposit / Down Payment"])
             : "—",
           monthlyPayment: monthlyRaw
             ? `${currencySymbol}${monthlyRaw.toLocaleString()}/mo`
@@ -180,37 +198,37 @@ export function mapSheetDbRowToProperty(row: SheetDbPropertyRow): Property {
     id: slug,
     title,
     location: toLocation(row),
-    price: parseNumber(row["Price *"]) ?? 0,
-    currency: trimText(row["Currency *"]) || "USD",
-    type: trimText(row["Property Type *"]),
+    price: parseNumber(getField(row, ["Price *", "Price"])) ?? 0,
+    currency: getField(row, ["Currency *", "Currency"]) || "USD",
+    type: getField(row, ["Property Type *", "Property Type"]),
     bedrooms: parseIntSafe(row["Bedrooms"]),
     bathrooms: parseIntSafe(row["Bathrooms"]),
     area: areaSqft,
     status,
     image,
     images,
-    description: trimText(row["Property Description *"]),
+    description: getField(row, ["Property Description *", "Property Description"]),
     investmentHighlights,
     paymentPlans,
 
     // Listing metadata
-    listingType: trimText(row["Listing Type *"]),
-    featuredLevel: trimText(row["Featured Level"]),
-    verifiedStatus: trimText(row["Verified Status"]),
-    developmentStage: trimText(row["Development Stage"]),
-    installmentAvailable: parseBoolYesNo(row["Installment Available?"]),
-    readyToMoveIn: parseBoolYesNo(row["Ready to Move In?"]),
+    listingType: getField(row, ["Listing Type *", "Listing Type"]),
+    featuredLevel: getField(row, ["Featured Level"]),
+    verifiedStatus: getField(row, ["Verified Status"]),
+    developmentStage: getField(row, ["Development Stage"]),
+    installmentAvailable: parseBoolYesNo(getField(row, ["Installment Available?"])),
+    readyToMoveIn: parseBoolYesNo(getField(row, ["Ready to Move In?"])),
 
     // Raw location for filtering
-    state: trimText(row["State *"]),
-    city: trimText(row["City / LGA *"]),
+    state: getField(row, ["State *", "State"]),
+    city: getField(row, ["City / LGA *", "City / LGA"]),
 
     // Location extras
-    estateName: trimText(row["Estate Name"]),
-    fullAddress: trimText(row["Full Address"]),
-    landmark: trimText(row["Landmark"]),
-    googleMapsLink: trimText(row["Google Maps Link"]),
-    coordinates: parseCoordinates(row["Coordinates (Latitude, Longitude)"]),
+    estateName: getField(row, ["Estate Name"]),
+    fullAddress: getField(row, ["Full Address"]),
+    landmark: getField(row, ["Landmark"]),
+    googleMapsLink: getField(row, ["Google Maps Link"]),
+    coordinates: parseCoordinates(getField(row, ["Coordinates (Latitude, Longitude)"])),
 
     // Detailed specs
     toilets: parseIntSafe(row["Toilets"]),
@@ -219,55 +237,78 @@ export function mapSheetDbRowToProperty(row: SheetDbPropertyRow): Property {
     livingRooms: parseIntSafe(row["Living Rooms"]),
     numberOfFloors: parseIntSafe(row["Number of Floors"]),
     yearBuilt: parseIntSafe(row["Year Built"]) || null,
-    furnishing: trimText(row["Furnishing"]),
-    condition: trimText(row["Condition"]),
-    flooring: trimText(row["Flooring"]),
-    parkingType: trimText(row["Parking Type"]),
-    viewType: trimText(row["View Type"]),
+    furnishing: getField(row, ["Furnishing"]),
+    condition: getField(row, ["Condition"]),
+    flooring: getField(row, ["Flooring"]),
+    parkingType: getField(row, ["Parking Type"]),
+    viewType: getField(row, ["View Type"]),
 
     // Land / legal
-    landSize: parseNumber(row["Land Size"]),
-    landUnit: trimText(row["Land Unit"]),
-    numberOfPlots: parseNumber(row["Number of Plots"]),
-    titleDocument: trimText(row["Title Document"]),
+    landSize: parseNumber(getField(row, ["Land Size"])),
+    landUnit: getField(row, ["Land Unit"]),
+    numberOfPlots: parseNumber(getField(row, ["Number of Plots", "Number of units"])),
+    titleDocument: getField(row, ["Title Document"]),
 
     // Infrastructure / amenities
-    amenities: splitMulti(row["Amenities"]),
-    security: splitMulti(row["Security"]),
-    powerSupply: splitMulti(row["Power Supply"]),
-    waterSupply: splitMulti(row["Water Supply"]),
-    internetConnectivity: splitMulti(row["Internet / Connectivity"]),
+    amenities: splitMulti(getField(row, ["Amenities"])),
+    security: splitMulti(getField(row, ["Security"])),
+    powerSupply: splitMulti(getField(row, ["Power Supply"])),
+    waterSupply: splitMulti(getField(row, ["Water Supply"])),
+    internetConnectivity: splitMulti(getField(row, ["Internet / Connectivity"])),
 
     // Investment metrics
-    roiEstimate: trimText(row["ROI Estimate"]),
-    rentalYield: trimText(row["Rental Yield"]),
-    capitalAppreciation: trimText(row["Capital Appreciation Estimate"]),
-    targetBuyer: splitMulti(row["Target Buyer"]),
+    roiEstimate: getField(row, ["ROI Estimate"]),
+    rentalYield: getField(row, ["Rental Yield"]),
+    capitalAppreciation: getField(row, ["Capital Appreciation Estimate"]),
+    targetBuyer: splitMulti(getField(row, ["Target Buyer"])),
 
     // Financial extras
-    serviceCharge: trimText(row["Service Charge (Annual)"]),
-    legalFee: trimText(row["Legal Fee"]),
-    agencyFee: trimText(row["Agency Fee"]),
+    serviceCharge: getField(row, ["Service Charge (Annual)"]),
+    legalFee: getField(row, ["Legal Fee"]),
+    agencyFee: getField(row, ["Agency Fee"]),
 
     // Media
-    videoTourUrl: trimText(row["Video Tour URL"]),
-    youtubeLink: trimText(row["YouTube Link"]),
-    virtualTourLink: trimText(row["360° Virtual Tour Link"]),
+    videoTourUrl: getField(row, ["Video Tour URL"]),
+    youtubeLink: getField(row, ["YouTube Link"]),
+    virtualTourLink: getField(row, ["360° Virtual Tour Link"]),
   };
 }
 
 export async function fetchSheetDbProperties(): Promise<Property[]> {
   if (!SHEET_API_URL) {
     console.error("VITE_SHEET_API_URL is not set.");
-    return [];
+    return cachedProperties ?? [];
   }
 
-  const response = await fetch(SHEET_API_URL);
-  if (!response.ok) {
-    console.error(`SheetDB fetch failed with status ${response.status}.`);
-    return [];
+  const now = Date.now();
+  if (cachedProperties && now - cachedAt < CACHE_TTL_MS) {
+    return cachedProperties;
   }
 
-  const rows = (await response.json()) as SheetDbPropertyRow[];
-  return rows.map(mapSheetDbRowToProperty);
+  if (inFlightFetch) {
+    return inFlightFetch;
+  }
+
+  inFlightFetch = (async () => {
+    try {
+      const response = await fetch(SHEET_API_URL);
+      if (!response.ok) {
+        console.error(`SheetDB fetch failed with status ${response.status}.`);
+        return cachedProperties ?? [];
+      }
+
+      const rows = (await response.json()) as SheetDbPropertyRow[];
+      const mapped = rows.map(mapSheetDbRowToProperty);
+      cachedProperties = mapped;
+      cachedAt = Date.now();
+      return mapped;
+    } catch (error) {
+      console.error("SheetDB fetch failed.", error);
+      return cachedProperties ?? [];
+    } finally {
+      inFlightFetch = null;
+    }
+  })();
+
+  return inFlightFetch;
 }

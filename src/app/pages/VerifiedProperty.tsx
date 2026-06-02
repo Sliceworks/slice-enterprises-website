@@ -272,12 +272,12 @@ export function VerifiedProperty() {
               No properties match your current filters.
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
               {filtered.map((property, index) => (
-                <Reveal key={property.id} delay={index * 90}>
+                <Reveal key={property.id} delay={index * 90} className="h-full">
                   <Link
                     to={`/verified-property/${property.id}`}
-                    className="group division-card bg-charcoal border border-gold/10 hover:border-gold/25 transition-all duration-300 overflow-hidden flex flex-col"
+                    className="group division-card bg-charcoal border border-gold/10 hover:border-gold/25 transition-all duration-300 overflow-hidden flex flex-col h-full"
                   >
                     {/* Image */}
                     <div className="relative aspect-[16/10] overflow-hidden shrink-0">
