@@ -4,35 +4,49 @@ import type { SheetDbPropertyRow } from "./sheetdb-types";
 const SHEET_API_URL = import.meta.env.VITE_SHEET_API_URL as string | undefined;
 const STATUS_VALUES: PropertyStatus[] = ["Available", "Reserved", "Sold"];
 
-function parseNumber(value: string): number | null {
-  if (!value) return null;
-  const normalized = value.replace(/,/g, "").trim();
+function toText(value: unknown): string {
+  if (value == null) return "";
+  if (typeof value === "string") return value;
+  return String(value);
+}
+
+function trimText(value: unknown): string {
+  return toText(value).trim();
+}
+
+function parseNumber(value: unknown): number | null {
+  const raw = toText(value);
+  if (!raw) return null;
+  const normalized = raw.replace(/,/g, "").trim();
   const parsed = Number.parseFloat(normalized);
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-function parseIntSafe(value: string): number {
-  if (!value) return 0;
-  const normalized = value.replace(/,/g, "").trim();
+function parseIntSafe(value: unknown): number {
+  const raw = toText(value);
+  if (!raw) return 0;
+  const normalized = raw.replace(/,/g, "").trim();
   const parsed = Number.parseInt(normalized, 10);
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-function parseBoolYesNo(value: string): boolean {
-  return value.trim().toLowerCase() === "yes";
+function parseBoolYesNo(value: unknown): boolean {
+  return trimText(value).toLowerCase() === "yes";
 }
 
-function splitMulti(value: string): string[] {
-  if (!value) return [];
-  return value
+function splitMulti(value: unknown): string[] {
+  const raw = toText(value);
+  if (!raw) return [];
+  return raw
     .split(/[\n,]+/)
     .map((entry) => entry.trim())
     .filter(Boolean);
 }
 
-function parseCoordinates(value: string): { lat: number; lng: number } | null {
-  if (!value) return null;
-  const parts = value.split(",").map((entry) => Number.parseFloat(entry.trim()));
+function parseCoordinates(value: unknown): { lat: number; lng: number } | null {
+  const raw = toText(value);
+  if (!raw) return null;
+  const parts = raw.split(",").map((entry) => Number.parseFloat(entry.trim()));
   if (parts.length !== 2 || parts.some((part) => !Number.isFinite(part))) {
     return null;
   }
@@ -47,25 +61,26 @@ function slugify(value: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
-function normalizeDriveUrl(value: string, size: number = 1600): string {
-  if (!value) return "";
+function normalizeDriveUrl(value: unknown, size: number = 1600): string {
+  const raw = toText(value);
+  if (!raw) return "";
 
   // If it's already a drive thumbnail link, update the size and return
-  if (value.includes("drive.google.com/thumbnail")) {
-    return value.replace(/sz=w\d+/, `sz=w${size}`);
+  if (raw.includes("drive.google.com/thumbnail")) {
+    return raw.replace(/sz=w\d+/, `sz=w${size}`);
   }
 
   // Extract the file ID from any Google Drive sharing URL format:
   let fileId: string | null = null;
 
-  const idParam = value.match(/[?&]id=([^&]+)/);
+  const idParam = raw.match(/[?&]id=([^&]+)/);
   if (idParam) {
     fileId = idParam[1];
   }
 
   if (!fileId) {
     // Match /file/d/ID or /d/ID (common in sharing and lh3 links)
-    const filePath = value.match(/\/(?:file\/)?d\/([^/&?]+)/);
+    const filePath = raw.match(/\/(?:file\/)?d\/([^/&?]+)/);
     if (filePath) fileId = filePath[1];
   }
 
@@ -75,7 +90,7 @@ function normalizeDriveUrl(value: string, size: number = 1600): string {
     return `https://lh3.googleusercontent.com/u/0/d/${fileId}=w${size}`;
   }
 
-  return value;
+  return raw;
 }
 
 function toLocation(row: SheetDbPropertyRow): string {
@@ -83,14 +98,14 @@ function toLocation(row: SheetDbPropertyRow): string {
     row["Local Area / Neighbourhood"],
     row["City / LGA *"],
     row["State *"],
-  ].filter(Boolean);
+  ].map(trimText).filter(Boolean);
 
   return parts.join(", ");
 }
 
-function toSqft(value: number | null, unit: string): number | null {
+function toSqft(value: number | null, unit: unknown): number | null {
   if (!value) return null;
-  const normalized = unit.trim().toLowerCase();
+  const normalized = trimText(unit).toLowerCase();
 
   if (normalized === "sqft" || normalized === "square feet") {
     return value;
@@ -111,13 +126,13 @@ function toSqft(value: number | null, unit: string): number | null {
   return value;
 }
 
-function formatCurrencySymbol(currency: string): string {
+function formatCurrencySymbol(currency: unknown): string {
   const map: Record<string, string> = { NGN: "₦", USD: "$", GBP: "£", EUR: "€", AED: "AED " };
-  return map[currency.trim().toUpperCase()] ?? "";
+  return map[trimText(currency).toUpperCase()] ?? "";
 }
 
 export function mapSheetDbRowToProperty(row: SheetDbPropertyRow): Property {
-  const statusValue = row["Status *"].trim();
+  const statusValue = trimText(row["Status *"]);
   const status = STATUS_VALUES.includes(statusValue as PropertyStatus)
     ? (statusValue as PropertyStatus)
     : "Available";
@@ -130,26 +145,29 @@ export function mapSheetDbRowToProperty(row: SheetDbPropertyRow): Property {
   const areaValue = parseNumber(row["Built-Up Area"]);
   const areaSqft = toSqft(areaValue, row["Built-Up Area Unit"]);
 
-  const investmentHighlights = row["Investment Highlights"]
-    ? row["Investment Highlights"].split("\n").map((entry) => entry.trim()).filter(Boolean)
+  const investmentHighlights = trimText(row["Investment Highlights"])
+    ? trimText(row["Investment Highlights"]).split("\n").map((entry) => entry.trim()).filter(Boolean)
     : [];
 
-  const title = row["Property Title *"].trim();
-  const slug = row["Slug"].trim() || slugify(title);
+  const title = trimText(row["Property Title *"]);
+  const slug = trimText(row["Slug"]) || slugify(title);
 
   // Build a real payment plan object when the sheet says one is available
   const paymentPlanAvailable = parseBoolYesNo(row["Payment Plan Available?"]);
   const currencySymbol = formatCurrencySymbol(row["Currency *"]);
   const monthlyRaw = parseNumber(row["Monthly Payment Amount"]);
+  const paymentDuration = trimText(row["Payment Plan Duration"]);
   const paymentPlans = paymentPlanAvailable
     ? [
         {
-          name: row["Payment Plan Duration"]
-            ? `${row["Payment Plan Duration"]} Plan`
+          name: paymentDuration
+            ? `${paymentDuration} Plan`
             : "Flexible Plan",
-          description: `Structured installment plan${row["Payment Plan Duration"] ? ` over ${row["Payment Plan Duration"]}` : ""}`,
+          description: paymentDuration
+            ? `Structured installment plan over ${paymentDuration}`
+            : "Structured installment plan",
           downPayment: row["Initial Deposit / Down Payment"]
-            ? row["Initial Deposit / Down Payment"]
+            ? trimText(row["Initial Deposit / Down Payment"])
             : "—",
           monthlyPayment: monthlyRaw
             ? `${currencySymbol}${monthlyRaw.toLocaleString()}/mo`
@@ -163,35 +181,35 @@ export function mapSheetDbRowToProperty(row: SheetDbPropertyRow): Property {
     title,
     location: toLocation(row),
     price: parseNumber(row["Price *"]) ?? 0,
-    currency: row["Currency *"].trim() || "USD",
-    type: row["Property Type *"].trim(),
+    currency: trimText(row["Currency *"]) || "USD",
+    type: trimText(row["Property Type *"]),
     bedrooms: parseIntSafe(row["Bedrooms"]),
     bathrooms: parseIntSafe(row["Bathrooms"]),
     area: areaSqft,
     status,
     image,
     images,
-    description: row["Property Description *"].trim(),
+    description: trimText(row["Property Description *"]),
     investmentHighlights,
     paymentPlans,
 
     // Listing metadata
-    listingType: row["Listing Type *"].trim(),
-    featuredLevel: row["Featured Level"].trim(),
-    verifiedStatus: row["Verified Status"].trim(),
-    developmentStage: row["Development Stage"].trim(),
+    listingType: trimText(row["Listing Type *"]),
+    featuredLevel: trimText(row["Featured Level"]),
+    verifiedStatus: trimText(row["Verified Status"]),
+    developmentStage: trimText(row["Development Stage"]),
     installmentAvailable: parseBoolYesNo(row["Installment Available?"]),
     readyToMoveIn: parseBoolYesNo(row["Ready to Move In?"]),
 
     // Raw location for filtering
-    state: row["State *"].trim(),
-    city: row["City / LGA *"].trim(),
+    state: trimText(row["State *"]),
+    city: trimText(row["City / LGA *"]),
 
     // Location extras
-    estateName: row["Estate Name"].trim(),
-    fullAddress: row["Full Address"].trim(),
-    landmark: row["Landmark"].trim(),
-    googleMapsLink: row["Google Maps Link"].trim(),
+    estateName: trimText(row["Estate Name"]),
+    fullAddress: trimText(row["Full Address"]),
+    landmark: trimText(row["Landmark"]),
+    googleMapsLink: trimText(row["Google Maps Link"]),
     coordinates: parseCoordinates(row["Coordinates (Latitude, Longitude)"]),
 
     // Detailed specs
@@ -201,17 +219,17 @@ export function mapSheetDbRowToProperty(row: SheetDbPropertyRow): Property {
     livingRooms: parseIntSafe(row["Living Rooms"]),
     numberOfFloors: parseIntSafe(row["Number of Floors"]),
     yearBuilt: parseIntSafe(row["Year Built"]) || null,
-    furnishing: row["Furnishing"].trim(),
-    condition: row["Condition"].trim(),
-    flooring: row["Flooring"].trim(),
-    parkingType: row["Parking Type"].trim(),
-    viewType: row["View Type"].trim(),
+    furnishing: trimText(row["Furnishing"]),
+    condition: trimText(row["Condition"]),
+    flooring: trimText(row["Flooring"]),
+    parkingType: trimText(row["Parking Type"]),
+    viewType: trimText(row["View Type"]),
 
     // Land / legal
     landSize: parseNumber(row["Land Size"]),
-    landUnit: row["Land Unit"].trim(),
+    landUnit: trimText(row["Land Unit"]),
     numberOfPlots: parseNumber(row["Number of Plots"]),
-    titleDocument: row["Title Document"].trim(),
+    titleDocument: trimText(row["Title Document"]),
 
     // Infrastructure / amenities
     amenities: splitMulti(row["Amenities"]),
@@ -221,20 +239,20 @@ export function mapSheetDbRowToProperty(row: SheetDbPropertyRow): Property {
     internetConnectivity: splitMulti(row["Internet / Connectivity"]),
 
     // Investment metrics
-    roiEstimate: row["ROI Estimate"].trim(),
-    rentalYield: row["Rental Yield"].trim(),
-    capitalAppreciation: row["Capital Appreciation Estimate"].trim(),
+    roiEstimate: trimText(row["ROI Estimate"]),
+    rentalYield: trimText(row["Rental Yield"]),
+    capitalAppreciation: trimText(row["Capital Appreciation Estimate"]),
     targetBuyer: splitMulti(row["Target Buyer"]),
 
     // Financial extras
-    serviceCharge: row["Service Charge (Annual)"].trim(),
-    legalFee: row["Legal Fee"].trim(),
-    agencyFee: row["Agency Fee"].trim(),
+    serviceCharge: trimText(row["Service Charge (Annual)"]),
+    legalFee: trimText(row["Legal Fee"]),
+    agencyFee: trimText(row["Agency Fee"]),
 
     // Media
-    videoTourUrl: row["Video Tour URL"].trim(),
-    youtubeLink: row["YouTube Link"].trim(),
-    virtualTourLink: row["360° Virtual Tour Link"].trim(),
+    videoTourUrl: trimText(row["Video Tour URL"]),
+    youtubeLink: trimText(row["YouTube Link"]),
+    virtualTourLink: trimText(row["360° Virtual Tour Link"]),
   };
 }
 
