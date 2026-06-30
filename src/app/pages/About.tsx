@@ -37,79 +37,75 @@ export function About() {
   return (
     <div>
       <SEO
-        title="Onovo Michael — Founder & CEO of Slice Enterprises | About"
-        description="Onovo Michael is the Founder and CEO of Slice Enterprises, a Nigerian enterprise holding company operating across verified land investment, professional web development, music and media production, and business publishing. Learn about Onovo Michael and the enterprise he built."
+        title="Onovo Michael — Founder & CEO of Slice Enterprises"
+        description="Onovo Michael is the founder and CEO of Slice Enterprises, a Nigerian enterprise holding company operating across land investment, web development, media production, and business publishing."
         canonical="/about"
         schema={[
           {
             "@context": "https://schema.org",
             "@type": "Person",
-            "@id": "https://sliceincorporated.site/#founder",
+            "@id": "https://sliceincorporated.site/#onovo-michael",
             "name": "Onovo Michael",
-            "givenName": "Michael",
-            "familyName": "Onovo",
+            "alternateName": ["Onovo Michael", "Michael Onovo"],
             "jobTitle": "Founder & Chief Executive Officer",
-            "url": "https://sliceincorporated.site/about",
+            "description": "Onovo Michael is the founder and CEO of Slice Enterprises, a Nigerian enterprise holding company. He operates divisions across structured land investment (Verified Property), enterprise web development (Vision Web Builders), professional media production (The Kreative's Hub), and strategic business publishing (The Rules Podcast).",
             "image": "https://sliceincorporated.site/founder.png",
-            "description": "Onovo Michael is the Founder and Chief Executive Officer of Slice Enterprises, a Nigerian multi-division enterprise holding company. He leads operations across structured land investment (Verified Property), enterprise web development (Vision Web Builders), professional music and media production (The Kreative's Hub), and strategic business publishing (The Rules Podcast).",
-            "nationality": "Nigerian",
-            "worksFor": {
-              "@id": "https://sliceincorporated.site/#organization"
-            },
-            "founder": {
-              "@id": "https://sliceincorporated.site/#organization"
-            },
-            "knowsAbout": [
-              "Enterprise holding company management",
-              "Land investment Nigeria",
-              "Real estate acquisition Nigeria",
-              "Enterprise web development",
-              "Business automation systems",
-              "Music production Nigeria",
-              "Media production Nigeria",
-              "Strategic business publishing",
-              "Multi-division enterprise governance"
-            ],
+            "url": "https://sliceincorporated.site/about",
             "sameAs": [
               "https://www.linkedin.com/in/slice-enterprisesprofile/",
               "https://www.facebook.com/share/19EBTiFys4/",
               "https://www.instagram.com/thekreative._/",
               "https://x.com/Preacher__Mike",
               "https://sliceincorporated.site/about"
+            ],
+            "worksFor": {
+              "@type": "Organization",
+              "@id": "https://sliceincorporated.site/#organization",
+              "name": "Slice Enterprises",
+              "url": "https://sliceincorporated.site"
+            },
+            "hasOccupation": {
+              "@type": "Occupation",
+              "name": "Entrepreneur & Enterprise Architect",
+              "occupationLocation": {
+                "@type": "Country",
+                "name": "Nigeria"
+              }
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Enugu",
+              "addressRegion": "Enugu",
+              "addressCountry": "NG"
+            },
+            "nationality": "Nigerian",
+            "knowsAbout": [
+              "Enterprise holding company management",
+              "Land investment in Nigeria",
+              "Web development for businesses",
+              "Music and media production",
+              "Business strategy and governance",
+              "Real estate investment",
+              "Digital infrastructure",
+              "Entrepreneurship in Nigeria"
             ]
           },
           {
             "@context": "https://schema.org",
             "@type": "AboutPage",
+            "@id": "https://sliceincorporated.site/about#webpage",
             "name": "Onovo Michael — Founder & CEO of Slice Enterprises",
             "url": "https://sliceincorporated.site/about",
-            "isPartOf": {
-              "@id": "https://sliceincorporated.site/#website"
-            },
-            "about": {
-              "@id": "https://sliceincorporated.site/#founder"
-            },
-            "description": "The official About page for Onovo Michael, Founder and CEO of Slice Enterprises.",
-            "mainEntity": {
-              "@id": "https://sliceincorporated.site/#founder"
-            }
+            "isPartOf": { "@id": "https://sliceincorporated.site/#website" },
+            "about": { "@id": "https://sliceincorporated.site/#onovo-michael" },
+            "mainEntity": { "@id": "https://sliceincorporated.site/#onovo-michael" }
           },
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://sliceincorporated.site/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "About Onovo Michael",
-                "item": "https://sliceincorporated.site/about"
-              }
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sliceincorporated.site/" },
+              { "@type": "ListItem", "position": 2, "name": "Onovo Michael", "item": "https://sliceincorporated.site/about" }
             ]
           }
         ]}
@@ -130,17 +126,17 @@ export function About() {
             className="text-gold tracking-widest mb-4"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em" }}
           >
-            FOUNDER & CEO — SLICE ENTERPRISES
+            ABOUT THE ENTERPRISE
           </p>
           <h1
             className="text-foreground max-w-3xl"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
           >
-            Onovo Michael
-            <span className="text-gold"> — Building a Unified Enterprise.</span>
+            A Unified
+            <span className="text-gold"> Multi-Industry Ecosystem.</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            Onovo Michael is the Founder and CEO of Slice Enterprises — a Nigerian enterprise holding company operating across verified land investment, professional web development, music and media production, and strategic business publishing.
+            Slice Enterprises is an infrastructure-focused enterprise holding company operating across structured land investment, enterprise web development, professional music production, and strategic business publishing — structured under centralized governance and long-term institutional design.
           </p>
         </Reveal>
       </section>
@@ -165,24 +161,24 @@ export function About() {
                 className="text-gold tracking-widest mb-4"
                 style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}
               >
-                FOUNDER & CEO
+                LEADERSHIP
               </p>
               <h2
                 className="text-foreground mb-4"
                 style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 600, lineHeight: 1.2 }}
               >
-                Onovo Michael
+                Founder & Chief Executive
               </h2>
               <div className="w-12 h-0.5 bg-gold mb-6" />
               <div className="space-y-4 text-muted-foreground" style={{ fontSize: "15px", lineHeight: "1.8" }}>
                 <p>
-                  Onovo Michael is a Nigerian entrepreneur and the Founder and CEO of Slice Enterprises. He built Slice Enterprises as a unified holding company where land acquisition, web development, media production, and strategic publishing operate under centralized governance, shared infrastructure, and compounding institutional value.
+                  Slice Enterprises was established by Onovo Michael to build a unified enterprise holding company where land acquisition, web development, media production, and strategic publishing operate under centralized governance, shared infrastructure, and compounding institutional value.
                 </p>
                 <p>
-                  Onovo Michael's approach prioritizes structural design over short-term execution — building each division as a load-bearing component within a larger operational architecture. Under his leadership, Slice Enterprises has grown into a multi-division enterprise group serving clients across Nigeria and internationally.
+                  The founder’s approach prioritizes structural design over short-term execution — developing divisions as load-bearing components within a larger operational architecture. Each unit functions not as an isolated venture, but as an integrated node within an expanding enterprise system.
                 </p>
                 <p>
-                  His long-term vision includes international expansion, AI-integrated digital infrastructure, institutional investment partnerships, and multi-generational real estate asset development across Nigeria.
+                  The long-term vision extends into international expansion, AI-integrated digital infrastructure, institutional investment partnerships, and multi-generational real estate asset development.
                 </p>
               </div>
             </Reveal>

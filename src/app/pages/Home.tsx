@@ -62,6 +62,7 @@ export function Home() {
             "logo": "https://sliceincorporated.site/logo.png",
             "founder": {
               "@type": "Person",
+              "@id": "https://sliceincorporated.site/#onovo-michael",
               "name": "Onovo Michael"
             },
             "description": "A Nigerian enterprise holding company operating across verified land investment, enterprise web development, professional music and media production, and strategic business publishing.",

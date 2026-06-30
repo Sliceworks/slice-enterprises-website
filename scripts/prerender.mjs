@@ -54,7 +54,7 @@ const routes = [
         name: "Slice Enterprises",
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
-        founder: { "@type": "Person", name: "Onovo Michael" },
+        founder: { "@type": "Person", "@id": `${SITE_URL}/#onovo-michael`, name: "Onovo Michael" },
         description:
           "A Nigerian enterprise holding company operating across verified land investment, enterprise web development, professional music and media production, and strategic business publishing.",
         hasPart: [
@@ -160,60 +160,75 @@ const routes = [
   {
     path: "/about",
     outDir: "about",
-    title: "Onovo Michael — Founder & CEO of Slice Enterprises | About",
+    title: "Onovo Michael — Founder & CEO of Slice Enterprises",
     description:
-      "Onovo Michael is the Founder and CEO of Slice Enterprises, a Nigerian enterprise holding company operating across verified land investment, professional web development, music and media production, and business publishing. Learn about Onovo Michael and the enterprise he built.",
+      "Onovo Michael is the founder and CEO of Slice Enterprises, a Nigerian enterprise holding company operating across land investment, web development, media production, and business publishing.",
     schemas: [
       {
         "@context": "https://schema.org",
         "@type": "Person",
-        "@id": `${SITE_URL}/#founder`,
+        "@id": "https://sliceincorporated.site/#onovo-michael",
         name: "Onovo Michael",
-        givenName: "Michael",
-        familyName: "Onovo",
+        alternateName: ["Onovo Michael", "Michael Onovo"],
         jobTitle: "Founder & Chief Executive Officer",
-        url: `${SITE_URL}/about`,
-        image: `${SITE_URL}/founder.png`,
-        description:
-          "Onovo Michael is the Founder and Chief Executive Officer of Slice Enterprises, a Nigerian multi-division enterprise holding company. He leads operations across structured land investment (Verified Property), enterprise web development (Vision Web Builders), professional music and media production (The Kreative's Hub), and strategic business publishing (The Rules Podcast).",
-        nationality: "Nigerian",
-        worksFor: { "@id": `${SITE_URL}/#organization` },
-        founder: { "@id": `${SITE_URL}/#organization` },
-        knowsAbout: [
-          "Enterprise holding company management",
-          "Land investment Nigeria",
-          "Real estate acquisition Nigeria",
-          "Enterprise web development",
-          "Business automation systems",
-          "Music production Nigeria",
-          "Media production Nigeria",
-          "Strategic business publishing",
-          "Multi-division enterprise governance",
-        ],
+        description: "Onovo Michael is the founder and CEO of Slice Enterprises, a Nigerian enterprise holding company. He operates divisions across structured land investment (Verified Property), enterprise web development (Vision Web Builders), professional media production (The Kreative's Hub), and strategic business publishing (The Rules Podcast).",
+        image: "https://sliceincorporated.site/founder.png",
+        url: "https://sliceincorporated.site/about",
         sameAs: [
           "https://www.linkedin.com/in/slice-enterprisesprofile/",
           "https://www.facebook.com/share/19EBTiFys4/",
           "https://www.instagram.com/thekreative._/",
           "https://x.com/Preacher__Mike",
-          `${SITE_URL}/about`,
+          "https://sliceincorporated.site/about"
         ],
+        worksFor: {
+          "@type": "Organization",
+          "@id": "https://sliceincorporated.site/#organization",
+          name: "Slice Enterprises",
+          url: "https://sliceincorporated.site"
+        },
+        hasOccupation: {
+          "@type": "Occupation",
+          name: "Entrepreneur & Enterprise Architect",
+          occupationLocation: {
+            "@type": "Country",
+            name: "Nigeria"
+          }
+        },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Enugu",
+          addressRegion: "Enugu",
+          addressCountry: "NG"
+        },
+        nationality: "Nigerian",
+        knowsAbout: [
+          "Enterprise holding company management",
+          "Land investment in Nigeria",
+          "Web development for businesses",
+          "Music and media production",
+          "Business strategy and governance",
+          "Real estate investment",
+          "Digital infrastructure",
+          "Entrepreneurship in Nigeria"
+        ]
       },
       {
         "@context": "https://schema.org",
         "@type": "AboutPage",
+        "@id": "https://sliceincorporated.site/about#webpage",
         name: "Onovo Michael — Founder & CEO of Slice Enterprises",
         url: `${SITE_URL}/about`,
         isPartOf: { "@id": `${SITE_URL}/#website` },
-        about: { "@id": `${SITE_URL}/#founder` },
-        description: "The official About page for Onovo Michael, Founder and CEO of Slice Enterprises.",
-        mainEntity: { "@id": `${SITE_URL}/#founder` },
+        about: { "@id": "https://sliceincorporated.site/#onovo-michael" },
+        mainEntity: { "@id": "https://sliceincorporated.site/#onovo-michael" }
       },
       {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "About Onovo Michael", item: `${SITE_URL}/about` },
+          { "@type": "ListItem", position: 2, name: "Onovo Michael", item: `${SITE_URL}/about` },
         ],
       },
     ],
