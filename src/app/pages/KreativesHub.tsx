@@ -150,20 +150,67 @@ export function KreativesHub() {
       `}</style>
       <Toaster position="top-right" theme="dark" />
       <SEO
-        title="Professional Music & Media Production Studio | The Kreative's Hub – Slice Enterprises"
-        description="The Kreative's Hub is a professional music production studio and commercial media production company delivering audio engineering services, brand content production, and artist development for funded artists and commercial brands."
+        title="Professional Music Production Studio & Media Services Nigeria | The Kreative's Hub – Slice Enterprises"
+        description="The Kreative's Hub is a professional music production studio and media production company in Nigeria. We offer audio engineering, mixing, mastering, podcast production, brand video, and photography for artists and businesses."
         canonical="/kreatives-hub"
         schema={[
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            "name": "Professional Music & Media Production",
+            "name": "Professional Music & Media Production Nigeria",
             "provider": {
               "@id": "https://sliceincorporated.site/#organization"
             },
             "serviceType": "Media Production",
+            "areaServed": "Nigeria",
             "url": "https://sliceincorporated.site/kreatives-hub",
-            "description": "Professional music production studio and commercial media production services including audio engineering, podcast production, and brand content execution."
+            "description": "Professional music production studio and commercial media production services in Nigeria including audio engineering, mixing, mastering, podcast production, brand video production, and photography."
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What music production services are available at The Kreative's Hub?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The Kreative's Hub offers music recording, mixing, mastering, audio engineering, beat production, vocal production, and artist development services. We work with funded artists, indie musicians, and commercial brands in Nigeria."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does The Kreative's Hub do podcast production in Nigeria?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We offer full podcast production services including recording, editing, mixing, branding, and distribution strategy. Whether you're launching a new podcast or improving an existing one, our team handles all technical and creative aspects."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does The Kreative's Hub offer brand video production or photography?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We produce brand videos, promotional content, event coverage, product photography, and social media visual assets for businesses and brands. Our studio is equipped with 4K and 8K video production equipment and professional lighting rigs."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the Young Dreamers program?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Young Dreamers is a free mentorship and development program from The Kreative's Hub for emerging young creatives in Nigeria. It provides structured mentorship from industry professionals, studio access, skill development workshops, and portfolio guidance. Applications are accepted through the online form."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I submit a project request to The Kreative's Hub?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Fill out the project request form on this page with your name, email, required service, and project details. Our creative team will review your submission and respond with a proposal within 48 hours."
+                }
+              }
+            ]
           },
           {
             "@context": "https://schema.org",
@@ -223,8 +270,7 @@ export function KreativesHub() {
               <span className="text-gold"> Media Production</span>
             </h1>
             <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-              A brand-focused music production studio and commercial audio production company delivering
-              audio engineering services, podcast production, and creative brand development for artists and commercial clients.
+              Nigeria's professional music production studio and media production company. We handle music recording, mixing, mastering, podcast production, brand video, photography, and creative strategy for artists and commercial brands.
             </p>
           </Reveal>
         </motion.section>
@@ -448,6 +494,47 @@ export function KreativesHub() {
             </ZoomReveal>
           </div>
         </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 md:py-28 bg-navy/50">
+        <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="FAQ"
+            title="Common Questions About Music & Media Production"
+            description="Answers to what artists and brands ask most often before starting a project with The Kreative's Hub."
+            typewriter
+          />
+          <div className="mt-12 space-y-8">
+            {[
+              {
+                q: "What music production services do you offer?",
+                a: "We offer music recording, mixing, mastering, audio engineering, beat production, vocal production, and artist development. We work with funded artists, indie musicians, and commercial brands in Nigeria."
+              },
+              {
+                q: "Do you produce podcasts in Nigeria?",
+                a: "Yes. We offer full podcast production services: recording, editing, mixing, branding, and distribution strategy. Whether launching a new podcast or improving an existing one, our team handles all technical and creative aspects."
+              },
+              {
+                q: "Do you do brand video production or photography?",
+                a: "Yes. We produce brand videos, promotional content, event coverage, product photography, and social media visuals for businesses and brands. Our studio is equipped with 4K and 8K production equipment and professional lighting."
+              },
+              {
+                q: "What is the Young Dreamers program and how do I apply?",
+                a: "Young Dreamers is a free mentorship program for emerging young creatives in Nigeria. It provides studio access, professional mentorship, skill workshops, and portfolio guidance. Apply through the online application form linked on this page."
+              },
+              {
+                q: "How do I submit a project to The Kreative's Hub?",
+                a: "Fill out the project request form below with your name, email, required service, and project details. Our creative team will review and respond within 48 hours."
+              }
+            ].map((faq, i) => (
+              <Reveal key={i} delay={i * 100} className="border-b border-gold/10 pb-8 last:border-0">
+                <h3 className="text-gold mb-3" style={{ fontSize: "17px", fontWeight: 600 }}>{faq.q}</h3>
+                <p className="text-muted-foreground" style={{ fontSize: "14px", lineHeight: "1.7" }}>{faq.a}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* Project Request */}

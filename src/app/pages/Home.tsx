@@ -49,8 +49,8 @@ export function Home() {
   return (
     <div>
       <SEO
-        title="Slice Enterprises: Access, Legacy and Freedom"
-        description="Slice Enterprises is an infrastructure-focused enterprise holding company founded by Onovo Michael, operating across structured land investment, web development, music production, and business publishing."
+        title="Enterprise Holding Company Nigeria | Land Investment, Web Development & Media – Slice Enterprises"
+        description="Slice Enterprises is a Nigerian enterprise holding company offering verified land investment in Nigeria, professional web development for businesses, media production, and podcast publishing. Founded by Onovo Michael."
         canonical="/"
         schema={[
           {
@@ -64,12 +64,12 @@ export function Home() {
               "@type": "Person",
               "name": "Onovo Michael"
             },
-            "description": "An infrastructure-focused enterprise holding company building scalable digital systems, structuring real estate assets, and operating professional media platforms.",
+            "description": "A Nigerian enterprise holding company operating across verified land investment, enterprise web development, professional music and media production, and strategic business publishing.",
             "hasPart": [
-              { "@type": "Organization", "name": "Verified Property", "url": "https://sliceincorporated.site/verified-property" },
-              { "@type": "Organization", "name": "Vision Web Builders", "url": "https://sliceincorporated.site/vision-web-builders" },
-              { "@type": "Organization", "name": "The Kreative's Hub", "url": "https://sliceincorporated.site/kreatives-hub" },
-              { "@type": "Organization", "name": "The Rules Podcast", "url": "https://sliceincorporated.site/rules-podcast" }
+              { "@type": "Organization", "name": "Verified Property", "description": "Verified land investment company in Nigeria offering structured land acquisition and real estate investment.", "url": "https://sliceincorporated.site/verified-property" },
+              { "@type": "Organization", "name": "Vision Web Builders", "description": "Enterprise web development company in Nigeria building professional websites and digital systems for businesses.", "url": "https://sliceincorporated.site/vision-web-builders" },
+              { "@type": "Organization", "name": "The Kreative's Hub", "description": "Professional music production studio and media production company in Nigeria.", "url": "https://sliceincorporated.site/kreatives-hub" },
+              { "@type": "Organization", "name": "The Rules Podcast", "description": "Business and enterprise leadership podcast by Slice Enterprises.", "url": "https://sliceincorporated.site/rules-podcast" }
             ]
           },
           {
@@ -81,15 +81,63 @@ export function Home() {
                 "name": "What is Slice Enterprises?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Slice Enterprises is an infrastructure-focused holding company that builds scalable digital systems, structures real estate assets, and operates professional media platforms under centralized governance."
+                  "text": "Slice Enterprises is a Nigerian enterprise holding company founded by Onovo Michael. It operates four divisions: Verified Property (land investment in Nigeria), Vision Web Builders (web development for businesses in Nigeria), The Kreative's Hub (music and media production), and The Rules Podcast (business leadership content)."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What divisions operate under Slice Enterprises?",
+                "name": "How do I buy verified land in Nigeria?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "We operate four core divisions: Verified Property, Vision Web Builders, The Kreative's Hub, and The Rules Podcast."
+                  "text": "Through Verified Property — the land investment division of Slice Enterprises — you can browse verified land listings, review property documentation, and submit an investment inquiry. All properties are vetted for title integrity and legal compliance before listing. Visit https://sliceincorporated.site/verified-property to see available plots."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Slice Enterprises build websites for small businesses in Nigeria?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Vision Web Builders, the web development division of Slice Enterprises, builds professional websites, web applications, school management systems, and custom business software for companies across Nigeria and internationally. Projects start from $5,000. Visit https://sliceincorporated.site/vision-web-builders to request a quote."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is land investment in Nigeria safe?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Through Verified Property (Slice Enterprises), land investments are protected through institutional-grade vetting. Each property undergoes title verification and legal compliance review before it is listed. This reduces the risk of fraud or disputes common in the Nigerian real estate market."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What web development services are available for startups in Nigeria?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Vision Web Builders provides websites, web apps, e-commerce platforms, school systems, automation software, and custom enterprise solutions for startups in Nigeria. They offer project-based pricing and work with businesses ranging from early-stage startups to established corporations."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What music and media production services are available in Nigeria?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The Kreative's Hub offers professional music recording, mixing, mastering, audio engineering, podcast production, brand video production, photography, and creative strategy for artists and commercial brands in Nigeria. They also run the Young Dreamers program — a free mentorship initiative for emerging young creatives."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who founded Slice Enterprises?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Slice Enterprises was founded by Onovo Michael, an entrepreneur and enterprise architect based in Enugu, Nigeria. The company operates across real estate, technology, media, and publishing under centralized governance."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I contact Slice Enterprises?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can contact Slice Enterprises via the website contact page at https://sliceincorporated.site/contact, by email at Sliceenterprises24@gmail.com, or by phone at +234-706-145-5170. The office is located at Polystar Mall, Enugu, Nigeria."
                 }
               }
             ]
@@ -147,25 +195,25 @@ export function Home() {
             style={{ fontSize: "17px", lineHeight: "1.8" }}
           >
             <MagneticText
-              text="An infrastructure-focused enterprise holding company building scalable digital systems, structuring real estate assets, and operating professional media platforms under centralized governance."
+              text="Nigeria's enterprise holding company for verified land investment, professional web development, and media production. Four divisions. One governance structure. Real results."
               disableMagnetic={true}
             />
           </div>
           <div className="hero-system__actions flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              to="/about"
+              to="/verified-property"
               className="engineered-button engineered-button--primary inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
               style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
             >
-              You're Welcome
+              Browse Verified Land
               <ArrowRight className="motion-arrow w-4 h-4" />
             </Link>
             <Link
-              to="/contact"
+              to="/vision-web-builders"
               className="engineered-button engineered-button--secondary inline-flex items-center gap-2 border border-gold/30 text-foreground px-8 py-3 hover:border-gold/60 transition-colors"
               style={{ fontSize: "14px", fontWeight: 500, letterSpacing: "0.05em" }}
             >
-              Strategic Partnerships
+              Get a Website Quote
             </Link>
           </div>
         </div>
@@ -301,24 +349,36 @@ export function Home() {
       <section className="py-20 md:py-28 bg-navy/50">
         <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            label="INTEL"
-            title="Enterprise FAQ"
-            description="Concise synthesis of our operational framework, governance, and multi-division capabilities."
+            label="FREQUENTLY ASKED"
+            title="Common Questions"
+            description="Direct answers about our services, divisions, and how we work — so you can make informed decisions fast."
             align="center"
           />
           <div className="mt-12 space-y-8">
             {[
               {
                 q: "What is Slice Enterprises?",
-                a: "Slice Enterprises is a multi-division holding company founded by Onovo Michael. The enterprise operates across real estate (Verified Property), technology (Vision Web Builders), and media (The Kreative's Hub, The Rules Podcast), providing structured infrastructure and digital systems for corporate and institutional growth."
+                a: "Slice Enterprises is a Nigerian enterprise holding company founded by Onovo Michael. It operates four divisions: Verified Property (verified land investment in Nigeria), Vision Web Builders (web development for businesses), The Kreative's Hub (music and media production), and The Rules Podcast (business leadership content)."
               },
               {
-                q: "What services does Vision Web Builders provide?",
-                a: "Vision Web Builders provides enterprise-level web development, focusing on scalable digital infrastructure, custom business automation frameworks, and robust web applications designed for high-performance operational environments."
+                q: "How do I buy verified land in Nigeria?",
+                a: "Visit the Verified Property page to browse available land and real estate listings. Every property listed has been vetted for title integrity and legal compliance. You can submit an investment inquiry directly from any listing page."
               },
               {
-                q: "How does Slice Enterprises approach land investment?",
-                a: "Through its Verified Property division, Slice Enterprises structures land investment opportunities with a focus on institutional-grade vetting, security, and long-term asset scalability."
+                q: "How much does it cost to build a business website in Nigeria?",
+                a: "Vision Web Builders builds professional websites and web applications for businesses. Project pricing ranges from $5,000 for standard business websites to $150,000+ for complex enterprise systems. Request a free quote on the Vision Web Builders page."
+              },
+              {
+                q: "How long does it take to build a website?",
+                a: "Timelines vary by project scope. Standard business websites typically take 1–3 months. Custom web applications, school systems, or enterprise platforms may take 3–12 months. All timelines are confirmed after an initial consultation."
+              },
+              {
+                q: "Is it safe to invest in land in Nigeria through Slice Enterprises?",
+                a: "Verified Property (a Slice Enterprises division) uses institutional-grade vetting for every listing. This includes title verification, legal compliance review, and documentation audit. This significantly reduces the fraud risk common in unstructured Nigerian real estate transactions."
+              },
+              {
+                q: "What media production services does The Kreative's Hub offer?",
+                a: "The Kreative's Hub offers music recording, mixing, mastering, audio engineering, podcast production, brand video production, photography, and creative strategy for artists and commercial brands in Nigeria. There is also a free Young Dreamers mentorship program for emerging creatives."
               }
             ].map((faq, i) => (
               <Reveal key={i} delay={i * 100} className="border-b border-gold/10 pb-8 last:border-0">
@@ -337,28 +397,37 @@ export function Home() {
             className="text-gold tracking-widest mb-4"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}
           >
-            PARTNERSHIPS
+            READY TO START?
           </p>
           <h2
             className="text-foreground mb-6 max-w-2xl mx-auto"
             style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 600, lineHeight: 1.3 }}
           >
-            Strategic Collaborations. Institutional Alliances. Development Partnerships.
+            Buy Land. Build Your Website. Produce Your Brand. Start Today.
           </h2>
           <p
             className="text-muted-foreground max-w-xl mx-auto mb-10"
             style={{ fontSize: "15px", lineHeight: "1.8" }}
           >
-            Slice Enterprises partners with organizations, developers, and institutional investors aligned with our standards for operational governance, integrity, and scalable infrastructure growth.
+            Whether you're investing in land in Nigeria, building a professional website for your business, or producing brand content — Slice Enterprises has the division for you. Contact us to get started.
           </p>
-          <Link
-            to="/contact"
-            className="engineered-button engineered-button--primary inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
-            style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
-          >
-            Submit a Proposal
-            <ArrowRight className="motion-arrow w-4 h-4" />
-          </Link>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              to="/contact"
+              className="engineered-button engineered-button--primary inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
+              style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
+            >
+              Contact Us Now
+              <ArrowRight className="motion-arrow w-4 h-4" />
+            </Link>
+            <Link
+              to="/about"
+              className="engineered-button engineered-button--secondary inline-flex items-center gap-2 border border-gold/30 text-foreground px-8 py-3 hover:border-gold/60 transition-colors"
+              style={{ fontSize: "14px", fontWeight: 500, letterSpacing: "0.05em" }}
+            >
+              Learn About the Enterprise
+            </Link>
+          </div>
         </Reveal>
       </section>
     </div>

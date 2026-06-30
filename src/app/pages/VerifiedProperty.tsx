@@ -113,8 +113,8 @@ export function VerifiedProperty() {
   return (
     <div>
       <SEO
-        title="Structured Land Investment Firm | Verified Property – Slice Enterprises"
-        description="Verified Property is a structured land investment firm specializing in land acquisition, property investment partnerships, real estate asset structuring, and long-term portfolio development under institutional governance."
+        title="Buy Verified Land in Nigeria | Structured Land Investment – Verified Property by Slice Enterprises"
+        description="Verified Property is Slice Enterprises' land investment division. Buy verified land and real estate in Nigeria with title verification, payment flexibility, and legal documentation. Browse available plots and submit an inquiry today."
         canonical="/verified-property"
         schema={[
           {
@@ -137,6 +137,52 @@ export function VerifiedProperty() {
                 "name": property.title
               }))
             }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I verify land in Nigeria before buying?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Verified Property (a division of Slice Enterprises) verifies every land listing before it goes live. Verification includes title document review, legal compliance checks, and property documentation audits. When you purchase through Verified Property, you receive structured documentation for your investment. This eliminates the most common risks in Nigerian land transactions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is land in Nigeria safe to buy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, when purchased through a verified platform. Verified Property lists only lands that have passed a due diligence review. Each property is vetted for legal title and compliance before listing. Buyers receive full documentation and can submit inquiries directly to begin the acquisition process."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I buy land in Nigeria on installment payment?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Verified Property offers structured payment frameworks that include installment and phased payment options for qualifying properties. Contact us through the inquiry form to discuss payment structure options for any listing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What types of properties are available on Verified Property?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Verified Property lists land plots, residential properties, and commercial real estate across multiple Nigerian states. Listings are filtered by type (land, apartment, commercial), location/state, and availability status (Available, Reserved, Sold)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I start a land investment with Verified Property?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Browse the property listings, select a property that matches your investment goals, and click 'Submit Inquiry' or visit the contact page at https://sliceincorporated.site/contact. Our team will respond with full documentation, pricing breakdown, and next steps within 48 hours."
+                }
+              }
+            ]
           },
           {
             "@context": "https://schema.org",
@@ -184,9 +230,8 @@ export function VerifiedProperty() {
             <span className="text-gold"> Investment</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-            A land acquisition investment company offering off-market land acquisition, strategic land
-            development investment, and structured payment frameworks — engineered for strategic investors,
-            developers, and institutional partners.
+            Browse verified land and real estate listings in Nigeria. Every property on this page has been
+            vetted for title integrity and legal compliance. Submit an inquiry to start your acquisition today.
           </p>
         </Reveal>
       </section>
@@ -388,22 +433,65 @@ export function VerifiedProperty() {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section className="py-16 md:py-20 bg-navy/50">
+        <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="FAQ"
+            title="Common Questions About Buying Land in Nigeria"
+            description="Answers to the most important questions buyers ask before investing in Nigerian land and real estate."
+            align="center"
+          />
+          <div className="mt-12 space-y-8">
+            {[
+              {
+                q: "How do I verify land in Nigeria before buying?",
+                a: "Verified Property vets every listing before it goes live. Verification includes title document review, legal compliance checks, and property documentation audits. When you purchase through us, you receive structured documentation for your investment — eliminating the most common risks in Nigerian land transactions."
+              },
+              {
+                q: "Is it safe to buy land in Nigeria?",
+                a: "Yes, when purchased through a verified platform. Every property listed on Verified Property has passed a due diligence review covering legal title and compliance. Buyers receive full documentation and are guided through the acquisition process step by step."
+              },
+              {
+                q: "Can I buy land in Nigeria on installment payment?",
+                a: "Yes. We offer structured payment frameworks including installment and phased payment options for qualifying properties. Submit an inquiry for any listing to discuss payment options with our team."
+              },
+              {
+                q: "How do I start buying land through Verified Property?",
+                a: "Browse the listings below, click on any property to view details, and submit an investment inquiry. Our team will respond within 48 hours with documentation, pricing breakdown, and next steps."
+              },
+              {
+                q: "What states in Nigeria do you have land listings?",
+                a: "Verified Property has listings across multiple Nigerian states. Use the state filter above the listings to narrow by location. New listings are added regularly — contact us to be notified when properties in your preferred location become available."
+              }
+            ].map((faq, i) => (
+              <Reveal key={i} delay={i * 100} className="border-b border-gold/10 pb-8 last:border-0">
+                <h3 className="text-gold mb-3" style={{ fontSize: "17px", fontWeight: 600 }}>{faq.q}</h3>
+                <p className="text-muted-foreground" style={{ fontSize: "14px", lineHeight: "1.7" }}>{faq.a}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
       {/* CTA */}
       <section className="py-16 md:py-20 bg-charcoal">
         <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <SectionHeading
-            label="INVESTMENT INQUIRY"
-            title="Begin Strategic Acquisition"
-            description="Submit an investment inquiry to start the structured land acquisition process. Our team will guide you through property investment partnership options, asset allocation, and secure documentation."
+            label="READY TO INVEST?"
+            title="Start Your Land Acquisition Today"
+            description="Submit an inquiry for any listing and our team will walk you through verified documentation, payment options, and the complete acquisition process within 48 hours."
           />
-          <Link
-            to="/contact"
-            className="engineered-button engineered-button--primary inline-flex items-center gap-2 mt-10 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
-            style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
-          >
-            Submit Inquiry
-            <ArrowRight className="motion-arrow w-4 h-4" />
-          </Link>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+            <Link
+              to="/contact"
+              className="engineered-button engineered-button--primary inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
+              style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
+            >
+              Submit Inquiry
+              <ArrowRight className="motion-arrow w-4 h-4" />
+            </Link>
+          </div>
         </Reveal>
       </section>
     </div>

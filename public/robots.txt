@@ -1,5 +1,53 @@
+# Slice Enterprises — robots.txt
+# https://sliceincorporated.site
+
+# ─── General crawlers ──────────────────────────────────────────────────────
 User-agent: *
 Allow: /
 Disallow: /api/
 
+# ─── AI & LLM crawlers (explicitly allowed) ────────────────────────────────
+# OpenAI / ChatGPT
+User-agent: GPTBot
+Allow: /
+
+# OpenAI image generation
+User-agent: OAI-SearchBot
+Allow: /
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+
+# Anthropic / Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# Google Gemini / Bard
+User-agent: Google-Extended
+Allow: /
+
+# Meta AI
+User-agent: FacebookBot
+Allow: /
+
+# Cohere AI
+User-agent: cohere-ai
+Allow: /
+
+# You.com AI
+User-agent: YouBot
+Allow: /
+
+# Common AI research crawlers
+User-agent: CCBot
+Allow: /
+
+User-agent: omgili
+Allow: /
+
+# ─── Sitemap ───────────────────────────────────────────────────────────────
 Sitemap: https://sliceincorporated.site/sitemap.xml

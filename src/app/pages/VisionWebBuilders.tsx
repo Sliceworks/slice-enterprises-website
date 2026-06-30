@@ -74,14 +74,14 @@ export function VisionWebBuilders() {
       {showCodeTrail && <CodeTrail />}
       <Toaster position="top-right" theme="dark" />
       <SEO
-        title="Enterprise Web Development Company | Vision Web Builders – Slice Enterprises"
-        description="Vision Web Builders is an enterprise web development company delivering scalable website infrastructure, custom web systems for companies, business automation frameworks, and backend solutions for operational growth."
+        title="Professional Website Development for Businesses in Nigeria | Vision Web Builders – Slice Enterprises"
+        description="Vision Web Builders builds professional websites, web apps, school systems, and custom business software for companies in Nigeria. Enterprise-grade digital infrastructure starting from $5,000. Request a free quote."
         canonical="/vision-web-builders"
         schema={[
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            "name": "Enterprise Web Development",
+            "name": "Enterprise Web Development Nigeria",
             "provider": {
               "@type": "Organization",
               "name": "Vision Web Builders",
@@ -89,35 +89,92 @@ export function VisionWebBuilders() {
                 "@id": "https://sliceincorporated.site/#organization"
               }
             },
-            "description": "Custom web systems for companies, scalable website infrastructure, and business automation frameworks engineered for enterprise-level operations.",
-            "areaServed": "Worldwide",
+            "description": "Professional website development for businesses in Nigeria. Custom web systems, web applications, school management systems, business automation software, and enterprise digital infrastructure.",
+            "areaServed": ["Nigeria", "Worldwide"],
             "hasOfferCatalog": {
               "@type": "OfferCatalog",
-              "name": "Web Infrastructure Services",
+              "name": "Web Development Services",
               "itemListElement": [
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Custom Web Systems"
+                    "name": "Business Website Development",
+                    "description": "Professional websites for small businesses and startups in Nigeria"
                   }
                 },
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Business Automation Frameworks"
+                    "name": "Custom Web Applications",
+                    "description": "Enterprise-grade web applications and portals for companies"
                   }
                 },
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Scalable Digital Infrastructure"
+                    "name": "School Management Systems",
+                    "description": "Digital school management and e-learning platforms for institutions"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Business Automation Software",
+                    "description": "Custom automation systems and backend infrastructure for operational businesses"
                   }
                 }
               ]
             }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How much does it cost to build a business website in Nigeria?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Vision Web Builders prices projects based on scope and complexity. Standard business websites start from $5,000. Custom web applications and enterprise systems range from $15,000 to $150,000+. We provide a detailed proposal after an initial consultation. Fill out the quote form to get started."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long does it take to build a website for my business?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Standard business websites typically take 1–3 months. Web applications and custom platforms take 3–6 months. Complex enterprise systems such as school portals, ERP software, or surveillance integrations may take 6–12 months. All timelines are confirmed in the project proposal."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What types of websites and digital systems does Vision Web Builders build?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Vision Web Builders builds: business websites, e-commerce stores, web applications, school management systems, hospital and clinic portals, government and institutional platforms, CCTV and surveillance dashboards, business automation systems, and custom enterprise software. We serve startups, SMEs, schools, hospitals, and government agencies in Nigeria and globally."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can Vision Web Builders build a website for a small business or startup?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Vision Web Builders works with businesses of all sizes — from early-stage startups to established corporations. We tailor the scope and pricing to match your budget and goals. Contact us or fill out the quote form to discuss your project."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get a website quote from Vision Web Builders?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Fill out the quote request form on this page with your project type, budget range, timeline, and project description. Our engineering team will review your submission and respond with a proposal within 48 hours."
+                }
+              }
+            ]
           },
           {
             "@context": "https://schema.org",
@@ -181,7 +238,7 @@ export function VisionWebBuilders() {
           </h1>
           <div className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
             <MagneticText 
-              text="A digital infrastructure firm designing custom web systems for companies, scalable website infrastructure, and business automation systems built for enterprise-level operations."
+              text="Nigeria's enterprise web development company. We build professional websites, web applications, school systems, automation software, and custom digital infrastructure for businesses of all sizes."
               disableMagnetic={disableHeroMagnetic}
             />
           </div>
@@ -312,6 +369,47 @@ export function VisionWebBuilders() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 md:py-28 bg-navy/50">
+        <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="FAQ"
+            title="Common Questions About Our Web Development Services"
+            description="Answers to what businesses most often ask before starting a web project with Vision Web Builders."
+            accentColor="blue"
+          />
+          <div className="mt-12 space-y-8">
+            {[
+              {
+                q: "How much does it cost to build a business website in Nigeria?",
+                a: "Standard business websites start from $5,000. Custom web applications and enterprise systems range from $15,000 to $150,000+. Pricing is determined by scope, complexity, and timeline. Fill out the quote form below to receive a detailed proposal."
+              },
+              {
+                q: "How long does it take to build a website?",
+                a: "Standard business websites typically take 1–3 months. Web applications take 3–6 months. Complex enterprise systems (school portals, automation platforms, surveillance dashboards) may take 6–12 months. All timelines are confirmed in the project proposal after an initial consultation."
+              },
+              {
+                q: "Do you build websites for small businesses and startups?",
+                a: "Yes. We work with businesses of all sizes — from early-stage startups to established corporations. We scope and price each project based on your specific needs and budget."
+              },
+              {
+                q: "What kinds of digital systems can Vision Web Builders build?",
+                a: "We build: business websites, e-commerce stores, web applications, school management systems, hospital portals, government platforms, CCTV dashboards, business automation software, and custom enterprise solutions. If your business has a digital operations problem, we build the system to solve it."
+              },
+              {
+                q: "How do I get a quote for my project?",
+                a: "Fill out the quote request form on this page with your project type, budget range, and description. Our engineering team will review and respond with a proposal within 48 hours."
+              }
+            ].map((faq, i) => (
+              <Reveal key={i} delay={i * 100} className="border-b border-tech-blue/10 pb-8 last:border-0">
+                <h3 className="text-tech-blue mb-3" style={{ fontSize: "17px", fontWeight: 600 }}>{faq.q}</h3>
+                <p className="text-muted-foreground" style={{ fontSize: "14px", lineHeight: "1.7" }}>{faq.a}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* Quote Form */}
