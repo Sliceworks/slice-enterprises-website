@@ -171,7 +171,10 @@ export function PropertyDetail() {
           <div className="relative aspect-[16/7] overflow-hidden">
             <ImageWithFallback
               src={property.images[currentImage]}
-              alt={property.title}
+              srcSet={property.imagesSrcSet?.[currentImage]}
+              sizes="(max-width: 1200px) 100vw, 1200px"
+              alt={`${property.title} - Image ${currentImage + 1}`}
+              priority={true}
               className="w-full h-full object-cover"
             />
             <div className="absolute top-4 right-4">

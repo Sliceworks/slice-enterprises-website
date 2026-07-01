@@ -29,7 +29,9 @@ export interface Property {
   area: number | null;
   status: PropertyStatus;
   image: string;
+  imageSrcSet?: string;
   images: string[];
+  imagesSrcSet?: string[];
   description: string;
   investmentHighlights: string[];
   paymentPlans: { name: string; description: string; downPayment: string; monthlyPayment: string }[];

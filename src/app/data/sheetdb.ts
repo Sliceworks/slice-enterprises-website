@@ -3,7 +3,9 @@ import type { SheetDbPropertyRow } from "./sheetdb-types";
 
 const SHEET_API_URL = import.meta.env.VITE_SHEET_API_URL as string | undefined;
 const STATUS_VALUES: PropertyStatus[] = ["Available", "Reserved", "Sold"];
-const CACHE_TTL_MS = 2 * 60 * 1000;
+const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
+const LOCAL_STORAGE_KEY = "sew_properties_cache";
+const CACHE_VERSION = "v2"; // bump when URL format changes to auto-invalidate old cache
 let cachedProperties: Property[] | null = null;
 let cachedAt = 0;
 let inFlightFetch: Promise<Property[]> | null = null;
@@ -74,36 +76,66 @@ function slugify(value: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
+function driveThumbUrl(fileId: string, size: number): string {
+  // Drive thumbnail as source — wsrv.nl will cache & convert it to WebP
+  const driveThumb = `drive.google.com/thumbnail?id=${fileId}&sz=w${size}`;
+  return `https://wsrv.nl/?url=${encodeURIComponent(driveThumb)}&output=webp&w=${size}&q=82`;
+}
+
 function normalizeDriveUrl(value: unknown, size: number = 1600): string {
   const raw = toText(value);
   if (!raw) return "";
 
-  // If it's already a drive thumbnail link, update the size and return
+  // Already processed through wsrv — just return as-is
+  if (raw.includes("wsrv.nl")) return raw;
+
+  // Already a drive thumbnail link — extract fileId and re-route through wsrv
   if (raw.includes("drive.google.com/thumbnail")) {
-    return raw.replace(/sz=w\d+/, `sz=w${size}`);
+    const idMatch = raw.match(/[?&]id=([^&]+)/);
+    if (idMatch) return driveThumbUrl(idMatch[1], size);
   }
 
   // Extract the file ID from any Google Drive sharing URL format:
   let fileId: string | null = null;
 
   const idParam = raw.match(/[?&]id=([^&]+)/);
-  if (idParam) {
-    fileId = idParam[1];
-  }
+  if (idParam) fileId = idParam[1];
 
   if (!fileId) {
-    // Match /file/d/ID or /d/ID (common in sharing and lh3 links)
     const filePath = raw.match(/\/(?:file\/)?d\/([^/&?]+)/);
     if (filePath) fileId = filePath[1];
   }
 
   if (fileId) {
-    // This is the most robust direct CDN format for Google Drive images.
-    // It skips redirects and is designed for high-performance gallery serving.
-    return `https://lh3.googleusercontent.com/u/0/d/${fileId}=w${size}`;
+    return driveThumbUrl(fileId, size);
   }
 
   return raw;
+}
+
+function generateDriveSrcSet(value: unknown): string | undefined {
+  const raw = toText(value);
+  if (!raw) return undefined;
+
+  let fileId: string | null = null;
+  const idParam = raw.match(/[?&]id=([^&]+)/);
+  if (idParam) fileId = idParam[1];
+
+  if (!fileId) {
+    const filePath = raw.match(/\/(?:file\/)?d\/([^/&?]+)/);
+    if (filePath) fileId = filePath[1];
+  }
+
+  if (fileId) {
+    return [
+      `${driveThumbUrl(fileId, 400)} 400w`,
+      `${driveThumbUrl(fileId, 600)} 600w`,
+      `${driveThumbUrl(fileId, 900)} 900w`,
+      `${driveThumbUrl(fileId, 1200)} 1200w`,
+    ].join(", ");
+  }
+
+  return undefined;
 }
 
 function toLocation(row: SheetDbPropertyRow): string {
@@ -152,9 +184,14 @@ export function mapSheetDbRowToProperty(row: SheetDbPropertyRow): Property {
 
   const imageUrl = getField(row, ["Main / Thumbnail Image URL *", "Main / Thumbnail Image URL"]);
   const image = normalizeDriveUrl(imageUrl, 600);
-  const gallery = splitMulti(getField(row, ["Gallery Image URLs", "Gallery Images"]))
-    .map((url) => normalizeDriveUrl(url, 1200));
+  const imageSrcSet = generateDriveSrcSet(imageUrl);
+  
+  const galleryUrls = splitMulti(getField(row, ["Gallery Image URLs", "Gallery Images"]));
+  const gallery = galleryUrls.map((url) => normalizeDriveUrl(url, 1200));
+  const gallerySrcSets = galleryUrls.map(generateDriveSrcSet).filter((s): s is string => !!s);
+  
   const images = gallery.length > 0 ? gallery : image ? [image] : [];
+  const imagesSrcSet = gallerySrcSets.length > 0 ? gallerySrcSets : imageSrcSet ? [imageSrcSet] : undefined;
 
   const areaValue = parseNumber(row["Built-Up Area"]);
   const areaSqft = toSqft(areaValue, row["Built-Up Area Unit"]);
@@ -206,7 +243,9 @@ export function mapSheetDbRowToProperty(row: SheetDbPropertyRow): Property {
     area: areaSqft,
     status,
     image,
+    imageSrcSet,
     images,
+    imagesSrcSet,
     description: getField(row, ["Property Description *", "Property Description"]),
     investmentHighlights,
     paymentPlans,
@@ -281,34 +320,78 @@ export async function fetchSheetDbProperties(): Promise<Property[]> {
   }
 
   const now = Date.now();
+  
+  // 1. Try memory cache
   if (cachedProperties && now - cachedAt < CACHE_TTL_MS) {
     return cachedProperties;
+  }
+
+  // 2. Try localStorage cache (stale-while-revalidate)
+  if (!cachedProperties && typeof window !== 'undefined') {
+    try {
+      const localCacheRaw = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (localCacheRaw) {
+        const localCache = JSON.parse(localCacheRaw);
+        if (
+          localCache.version === CACHE_VERSION &&
+          localCache.timestamp &&
+          now - localCache.timestamp < CACHE_TTL_MS
+        ) {
+          cachedProperties = localCache.data;
+          cachedAt = localCache.timestamp;
+          
+          // Trigger a background refresh (revalidate) silently
+          fetchPropertiesFromApi(SHEET_API_URL).catch(e => console.error("Background fetch failed", e));
+          
+          return cachedProperties || [];
+        }
+      }
+    } catch (e) {
+      console.warn("Failed to read from localStorage cache", e);
+    }
   }
 
   if (inFlightFetch) {
     return inFlightFetch;
   }
 
-  inFlightFetch = (async () => {
-    try {
-      const response = await fetch(SHEET_API_URL);
-      if (!response.ok) {
-        console.error(`SheetDB fetch failed with status ${response.status}.`);
-        return cachedProperties ?? [];
-      }
-
-      const rows = (await response.json()) as SheetDbPropertyRow[];
-      const mapped = rows.map(mapSheetDbRowToProperty);
-      cachedProperties = mapped;
-      cachedAt = Date.now();
-      return mapped;
-    } catch (error) {
-      console.error("SheetDB fetch failed.", error);
-      return cachedProperties ?? [];
-    } finally {
-      inFlightFetch = null;
-    }
-  })();
-
+  inFlightFetch = fetchPropertiesFromApi(SHEET_API_URL);
   return inFlightFetch;
+}
+
+async function fetchPropertiesFromApi(url: string): Promise<Property[]> {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      console.error(`SheetDB fetch failed with status ${response.status}.`);
+      return cachedProperties ?? [];
+    }
+
+    const rows = (await response.json()) as SheetDbPropertyRow[];
+    const mapped = rows.map(mapSheetDbRowToProperty);
+    
+    // Update memory cache
+    cachedProperties = mapped;
+    cachedAt = Date.now();
+    
+    // Update localStorage
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
+          version: CACHE_VERSION,
+          data: mapped,
+          timestamp: cachedAt
+        }));
+      } catch (e) {
+        console.warn("Failed to write to localStorage cache", e);
+      }
+    }
+    
+    return mapped;
+  } catch (error) {
+    console.error("SheetDB fetch failed.", error);
+    return cachedProperties ?? [];
+  } finally {
+    inFlightFetch = null;
+  }
 }

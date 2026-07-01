@@ -14,7 +14,7 @@ export function ImageWithFallback({ priority = false, ...props }: ImageWithFallb
     setDidError(true)
   }
 
-  const { src, alt, style, className, ...rest } = props
+  const { src, alt, style, className, srcSet, sizes, ...rest } = props
 
   // Performance attributes
   const performanceAttrs = {
@@ -58,6 +58,8 @@ export function ImageWithFallback({ priority = false, ...props }: ImageWithFallb
         alt={alt} 
         className={className} 
         style={style}
+        srcSet={srcSet}
+        sizes={sizes}
         {...rest}
         {...performanceAttrs}
         onError={handleError}
@@ -70,6 +72,8 @@ export function ImageWithFallback({ priority = false, ...props }: ImageWithFallb
       alt={alt} 
       className={className} 
       style={style} 
+      srcSet={srcSet}
+      sizes={sizes}
       {...rest}
       {...performanceAttrs}
       onError={handleError}

@@ -309,8 +309,21 @@ export function VerifiedProperty() {
           </div>
 
           {isLoading ? (
-            <div className="py-12 text-center text-muted-foreground" style={{ fontSize: "14px" }}>
-              Loading listings...
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+              {[...Array(6)].map((_, i) => (
+                <div key={i} className="division-card bg-charcoal border border-gold/10 overflow-hidden flex flex-col h-full animate-pulse">
+                  <div className="relative aspect-[16/10] bg-navy/50 shrink-0"></div>
+                  <div className="p-5 flex flex-col flex-1">
+                    <div className="division-card__line mb-4 bg-gold/5" />
+                    <div className="h-4 bg-navy/50 rounded w-3/4 mb-4"></div>
+                    <div className="h-3 bg-navy/50 rounded w-1/2 mb-6"></div>
+                    <div className="mt-auto border-t border-gold/10 pt-4 flex gap-4">
+                      <div className="h-3 bg-navy/50 rounded w-8"></div>
+                      <div className="h-3 bg-navy/50 rounded w-8"></div>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           ) : filtered.length === 0 ? (
             <div className="py-20 text-center text-muted-foreground" style={{ fontSize: "14px" }}>
@@ -325,10 +338,13 @@ export function VerifiedProperty() {
                     className="group division-card bg-charcoal border border-gold/10 hover:border-gold/25 transition-all duration-300 overflow-hidden flex flex-col h-full"
                   >
                     {/* Image */}
-                    <div className="relative aspect-[16/10] overflow-hidden shrink-0">
+                    <div className="relative aspect-[16/10] overflow-hidden shrink-0 bg-navy/30">
                       <ImageWithFallback
                         src={property.image}
+                        srcSet={property.imageSrcSet}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         alt={property.title}
+                        priority={index < 4}
                         className="division-card__bg w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
 
