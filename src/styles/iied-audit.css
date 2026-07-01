@@ -1,0 +1,464 @@
+/* ============================================================
+   CONSULTATIVE SALES DOCUMENT DESIGN SYSTEM
+   Vision Web Builders, a division of Slice Enterprises
+   Scoped to .iied-audit-container
+   ============================================================ */
+
+.iied-audit-container {
+  /* IIED Environmental Accents */
+  --primary-blue: #0C2D48;
+  --secondary-blue: #145374;
+  --accent-green: #27A04F;
+  --light-green: #E9F5EC;
+  --light-blue: #EBF3F8;
+  
+  /* Annotation Red */
+  --annotation-red: #E63946;
+  --annotation-bg: rgba(230, 57, 70, 0.05);
+
+  /* Neutrals */
+  --bg-color: #FFFFFF;
+  --surface: #F8F9FA;
+  --border: #E2E8F0;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  
+  --font-main: 'Inter', sans-serif;
+  
+  --spacing-1: 0.5rem;
+  --spacing-2: 1rem;
+  --spacing-3: 1.5rem;
+  --spacing-4: 2rem;
+  --spacing-6: 3rem;
+  --spacing-8: 4rem;
+
+  font-family: var(--font-main);
+  color: var(--text-main);
+  background: var(--bg-color);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  width: 100%;
+}
+
+.iied-audit-container * {
+  box-sizing: border-box;
+}
+
+/* Layout */
+.iied-audit-container .container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-8) var(--spacing-4);
+}
+
+/* Typography */
+.iied-audit-container h1,
+.iied-audit-container h2,
+.iied-audit-container h3,
+.iied-audit-container h4 {
+  color: var(--primary-blue);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.iied-audit-container h1 {
+  font-size: 2.8rem;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--spacing-2);
+}
+
+.iied-audit-container h2 {
+  font-size: 1.8rem;
+  margin-bottom: var(--spacing-3);
+  border-bottom: 2px solid var(--accent-green);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.iied-audit-container h3 {
+  font-size: 1.3rem;
+  margin-top: var(--spacing-4);
+  margin-bottom: var(--spacing-2);
+}
+
+.iied-audit-container h4 {
+  font-size: 1rem;
+  margin-bottom: var(--spacing-1);
+  color: var(--secondary-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.iied-audit-container p {
+  margin-bottom: var(--spacing-3);
+  color: var(--text-muted);
+}
+
+.iied-audit-container strong {
+  color: var(--text-main);
+}
+
+/* Cover Page */
+.iied-audit-container .cover {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.iied-audit-container .cover-subtitle {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  max-width: 600px;
+  margin-bottom: var(--spacing-8);
+  line-height: 1.4;
+}
+
+.iied-audit-container .cover-meta {
+  margin-top: var(--spacing-8);
+  border-left: 4px solid var(--accent-green);
+  padding-left: var(--spacing-3);
+  background: var(--surface);
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: 0 8px 8px 0;
+}
+
+.iied-audit-container .cover-meta p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+/* Tables */
+.iied-audit-container .comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--spacing-4) 0;
+  font-size: 0.9rem;
+}
+
+.iied-audit-container .comparison-table th {
+  background: var(--primary-blue);
+  color: white;
+  text-align: left;
+  padding: var(--spacing-2);
+  font-weight: 600;
+}
+
+.iied-audit-container .comparison-table td {
+  padding: var(--spacing-2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text-muted);
+}
+
+.iied-audit-container .comparison-table td:nth-child(2) {
+  color: var(--annotation-red);
+  font-weight: 500;
+}
+
+.iied-audit-container .comparison-table td:nth-child(4) {
+  color: var(--accent-green);
+  font-weight: 600;
+}
+
+/* Callouts */
+.iied-audit-container .impact-callout {
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--light-blue);
+  border-left: 4px solid var(--secondary-blue);
+  margin: var(--spacing-4) 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.iied-audit-container .impact-callout-title {
+  font-weight: 700;
+  color: var(--secondary-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.iied-audit-container .impact-callout p {
+  color: var(--text-main);
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.iied-audit-container .mission-callout {
+  padding: var(--spacing-3);
+  background: var(--light-green);
+  border: 1px solid var(--accent-green);
+  border-radius: 8px;
+  text-align: center;
+  margin: var(--spacing-4) 0;
+}
+
+.iied-audit-container .mission-callout p {
+  color: var(--primary-blue);
+  font-weight: 600;
+  margin-bottom: 0;
+  font-size: 1.05rem;
+}
+
+/* Findings Section */
+.iied-audit-container .theme-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: var(--spacing-6);
+  margin-bottom: var(--spacing-3);
+}
+
+.iied-audit-container .theme-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--primary-blue);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.iied-audit-container .theme-title {
+  font-size: 1.4rem;
+  color: var(--primary-blue);
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+/* Structural Data inside Themes */
+.iied-audit-container .finding-meta {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--spacing-1) var(--spacing-3);
+  margin: var(--spacing-3) 0;
+  font-size: 0.95rem;
+}
+
+.iied-audit-container .finding-meta strong {
+  color: var(--secondary-blue);
+}
+
+/* Mock Screenshots */
+.iied-audit-container .screenshot-mock {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  margin: var(--spacing-4) 0;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.iied-audit-container .screenshot-header {
+  background: #E2E8F0;
+  padding: 0.5rem 1rem;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.iied-audit-container .screenshot-header::before {
+  content: '•••';
+  letter-spacing: 2px;
+  color: #94A3B8;
+  font-size: 1rem;
+}
+
+.iied-audit-container .screenshot-body {
+  padding: var(--spacing-3);
+  background: white;
+  min-height: 150px;
+  position: relative;
+  overflow-x: auto;
+}
+
+.iied-audit-container .red-annotation {
+  border: 2px dashed var(--annotation-red);
+  background: var(--annotation-bg);
+  padding: var(--spacing-2);
+  border-radius: 4px;
+  position: relative;
+  margin: var(--spacing-2) 0;
+}
+
+.iied-audit-container .red-annotation::after {
+  content: '⚠️ Issue Detected';
+  position: absolute;
+  top: -12px;
+  right: 10px;
+  background: var(--annotation-red);
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.iied-audit-container .mock-content {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.iied-audit-container .mock-content.visual {
+  font-family: var(--font-main);
+  white-space: normal;
+}
+
+.iied-audit-container .mock-skeleton-title {
+  height: 24px;
+  width: 60%;
+  background: var(--border);
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.iied-audit-container .mock-skeleton-text {
+  height: 12px;
+  width: 100%;
+  background: var(--surface);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.iied-audit-container .mock-skeleton-text.short {
+  width: 80%;
+}
+
+/* Roadmap Timeline */
+.iied-audit-container .timeline {
+  border-left: 3px solid var(--accent-green);
+  padding-left: var(--spacing-4);
+  margin: var(--spacing-4) 0;
+}
+
+.iied-audit-container .timeline-phase {
+  position: relative;
+  margin-bottom: var(--spacing-4);
+}
+
+.iied-audit-container .timeline-phase::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--spacing-4) - 9px);
+  top: 5px;
+  width: 15px;
+  height: 15px;
+  background: var(--primary-blue);
+  border-radius: 50%;
+  border: 3px solid white;
+}
+
+.iied-audit-container .timeline-title {
+  font-size: 1.2rem;
+  color: var(--primary-blue);
+  margin-bottom: 0.25rem;
+}
+
+.iied-audit-container .timeline-duration {
+  font-size: 0.85rem;
+  color: var(--accent-green);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-2);
+}
+
+.iied-audit-container .timeline-list {
+  list-style: none;
+  margin-bottom: var(--spacing-2);
+}
+
+.iied-audit-container .timeline-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+
+.iied-audit-container .timeline-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--secondary-blue);
+  font-weight: bold;
+}
+
+.iied-audit-container .timeline-outcome {
+  display: inline-block;
+  background: var(--light-green);
+  color: var(--accent-green);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+/* Footer / Contact */
+.iied-audit-container .contact-block {
+  background: var(--primary-blue);
+  color: white;
+  padding: var(--spacing-4);
+  border-radius: 8px;
+  text-align: center;
+  margin-top: var(--spacing-6);
+}
+
+.iied-audit-container .contact-block p {
+  color: #CBD5E1;
+  margin-bottom: 0.5rem;
+}
+
+.iied-audit-container .contact-block strong {
+  color: white;
+}
+
+.iied-audit-container .contact-block a {
+  color: var(--accent-green);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Responsive Overrides */
+@media (max-width: 640px) {
+  .iied-audit-container h1 {
+    font-size: 2rem;
+  }
+  .iied-audit-container h2 {
+    font-size: 1.4rem;
+  }
+  .iied-audit-container .finding-meta {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .iied-audit-container .comparison-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
