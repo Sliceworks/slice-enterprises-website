@@ -14,40 +14,40 @@ export function IIEDAssessment() {
       />
 
       {/* Header */}
-      <header className="h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 bg-navy/90 backdrop-blur-md border-b border-white/10 z-10 shrink-0">
+      <header className="h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 bg-navy/90 backdrop-blur-md border-b border-border z-10 shrink-0 relative">
         {/* Left: Back to Site */}
-        <Link
-          to="/vision-web-builders"
-          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group"
-        >
-          <ChevronLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-          <span className="text-xs sm:text-sm font-medium tracking-wide">Back to Vision Web Builders</span>
-        </Link>
-
-        {/* Center: Title */}
-        <div className="hidden md:flex items-center gap-2">
-          <FileText className="w-4 h-4 text-tech-blue-light" />
-          <h1 className="text-sm font-semibold tracking-wider text-foreground">
-            Prepared for IIED <span className="text-muted-foreground/45">|</span> Vision Web Builders
-          </h1>
+        <div className="flex items-center z-20">
+          <Link
+            to="/vision-web-builders"
+            className="flex items-center gap-1.5 text-foreground/70 hover:text-foreground transition-colors group"
+          >
+            <ChevronLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform text-tech-blue-light" />
+            <span className="hidden sm:inline text-xs sm:text-sm font-medium tracking-wide">Back to Vision Web Builders</span>
+            <span className="inline sm:hidden text-xs font-medium tracking-wide">Back</span>
+          </Link>
         </div>
 
-        {/* Mobile Title (just text, smaller) */}
-        <div className="flex md:hidden text-center">
-          <span className="text-[11px] sm:text-xs font-semibold tracking-wider text-foreground">
-            Prepared for IIED
-          </span>
+        {/* Center: Title (Absolutely centered to ensure no overlap and perfect alignment) */}
+        <div className="absolute inset-x-0 top-0 bottom-0 flex items-center justify-center pointer-events-none px-16 sm:px-24">
+          <div className="flex items-center gap-2 text-center max-w-full">
+            <FileText className="hidden sm:inline w-4 h-4 text-tech-blue-light shrink-0" />
+            <h1 className="text-xs sm:text-sm font-semibold tracking-wider text-foreground truncate max-w-[150px] xs:max-w-[200px] sm:max-w-md">
+              <span className="hidden md:inline">Prepared for IIED | Vision Web Builders</span>
+              <span className="inline md:hidden">Prepared for IIED</span>
+            </h1>
+          </div>
         </div>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 z-20">
           <a
             href={pdfUrl}
             download="iied-research-visibility-assessment.pdf"
-            className="flex items-center gap-2 bg-tech-blue text-white px-3.5 py-1.5 hover:bg-tech-blue-light transition-all rounded shadow-md hover:shadow-tech-blue/20"
+            className="flex items-center justify-center gap-2 bg-tech-blue text-white p-2 sm:px-3.5 sm:py-1.5 hover:bg-tech-blue-light transition-all rounded shadow-md hover:shadow-tech-blue/20"
+            title="Download PDF"
           >
-            <Download className="w-3.5 h-3.5" />
-            <span className="text-xs font-semibold tracking-wide">Download</span>
+            <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+            <span className="hidden sm:inline text-xs font-semibold tracking-wide">Download</span>
           </a>
         </div>
       </header>
