@@ -15,6 +15,7 @@ const RulesPodcast = lazy(() => import("./pages/RulesPodcast").then(m => ({ defa
 const EpisodeDetail = lazy(() => import("./pages/EpisodeDetail").then(m => ({ default: m.EpisodeDetail })));
 const About = lazy(() => import("./pages/About").then(m => ({ default: m.About })));
 const Contact = lazy(() => import("./pages/Contact").then(m => ({ default: m.Contact })));
+const IIEDAssessment = lazy(() => import("./pages/IIEDAssessment").then(m => ({ default: m.IIEDAssessment })));
 
 // Fallback loading component
 function RouteLoader() {
@@ -76,4 +77,9 @@ export const router = createBrowserRouter([
       { path: "*", Component: NotFound },
     ],
   },
+  {
+    path: "/assessments/iied-research-visibility-assessment.pdf",
+    Component: () => <ErrorBoundary><Suspense fallback={<RouteLoader />}><IIEDAssessment /></Suspense></ErrorBoundary>,
+    errorElement: <RouteErrorPage />
+  }
 ]);

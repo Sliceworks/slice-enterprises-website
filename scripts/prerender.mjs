@@ -510,6 +510,15 @@ const routes = [
       },
     ],
   },
+  {
+    path: "/assessments/iied-research-visibility-assessment.pdf",
+    outDir: "assessments",
+    outFile: "iied-research-visibility-assessment.html",
+    title: "Prepared for IIED | Vision Web Builders",
+    description:
+      "Research Visibility Assessment prepared for IIED by Vision Web Builders (Slice Enterprises).",
+    schemas: [],
+  },
 ];
 
 // ─── HTML Injection Helpers ───────────────────────────────────────────────────
@@ -615,10 +624,11 @@ async function prerender() {
     const html = injectMetadata(shell, route);
 
     if (route.outDir) {
-      // e.g. dist/verified-property/index.html
+      // e.g. dist/verified-property/index.html or dist/assessments/iied-research-visibility-assessment.html
       const dir = join(DIST_DIR, route.outDir);
       await mkdir(dir, { recursive: true });
-      await writeFile(join(dir, "index.html"), html, "utf8");
+      const filename = route.outFile || "index.html";
+      await writeFile(join(dir, filename), html, "utf8");
     } else {
       // Root route — overwrite dist/index.html
       await writeFile(shellPath, html, "utf8");

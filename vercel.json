@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/assessments/iied-research-visibility-assessment.pdf", "destination": "/assessments/iied-research-visibility-assessment.html" },
     { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
   ]
 }
