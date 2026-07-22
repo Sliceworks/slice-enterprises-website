@@ -107,6 +107,68 @@ export function About() {
               { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sliceincorporated.site/" },
               { "@type": "ListItem", "position": 2, "name": "Onovo Michael", "item": "https://sliceincorporated.site/about" }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": "https://sliceincorporated.site/#organization",
+            "name": "Slice Enterprises",
+            "alternateName": "Slice Enterprises Limited",
+            "url": "https://sliceincorporated.site",
+            "logo": "https://sliceincorporated.site/logo.png",
+            "description": "Slice Enterprises is a Nigerian enterprise holding company operating across verified land investment (Verified Property), enterprise web development (Vision Web Builders), professional music and media production (The Kreative's Hub), and strategic business publishing (The Rules Podcast). Founded by Onovo Michael.",
+            "founder": { "@id": "https://sliceincorporated.site/#onovo-michael" },
+            "email": "Sliceenterprises24@gmail.com",
+            "telephone": "+234-706-145-5170",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+234-706-145-5170",
+              "contactType": "customer service",
+              "email": "Sliceenterprises24@gmail.com"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "2nd Floor Polystar Mall, Opposite All Saints Anglican Church Bus-stop, After Shoprite Beside ECCIMA Building",
+              "addressLocality": "Enugu",
+              "addressRegion": "Enugu",
+              "addressCountry": "NG"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/in/slice-enterprisesprofile/",
+              "https://www.facebook.com/share/19EBTiFys4/",
+              "https://www.instagram.com/thekreative._/",
+              "https://x.com/Preacher__Mike"
+            ],
+            "subOrganization": [
+              {
+                "@type": "Organization",
+                "name": "Verified Property",
+                "url": "https://sliceincorporated.site/verified-property",
+                "description": "Verified land investment company in Nigeria offering structured land acquisition, property investment, and real estate advisory services.",
+                "parentOrganization": { "@type": "Organization", "name": "Slice Enterprises" }
+              },
+              {
+                "@type": "Organization",
+                "name": "Vision Web Builders",
+                "url": "https://sliceincorporated.site/vision-web-builders",
+                "description": "Enterprise web development company in Nigeria building professional websites, web applications, custom business software, and digital infrastructure.",
+                "parentOrganization": { "@type": "Organization", "name": "Slice Enterprises" }
+              },
+              {
+                "@type": "Organization",
+                "name": "The Kreative's Hub",
+                "url": "https://sliceincorporated.site/kreatives-hub",
+                "description": "Professional music production studio and media production company in Nigeria offering audio engineering, video production, photography, and creative services.",
+                "parentOrganization": { "@type": "Organization", "name": "Slice Enterprises" }
+              },
+              {
+                "@type": "Organization",
+                "name": "The Rules Podcast",
+                "url": "https://sliceincorporated.site/rules-podcast",
+                "description": "Philosophy and self-development podcast by Slice Enterprises exploring discipline, personal responsibility, and strategic thinking for young Nigerians.",
+                "parentOrganization": { "@type": "Organization", "name": "Slice Enterprises" }
+              }
+            ]
           }
         ]}
       />

@@ -8,6 +8,7 @@ import { RouteErrorPage } from "./pages/RouteErrorPage";
 
 // Lazy-loaded page components to reduce initial bundle size
 const VerifiedProperty = lazy(() => import("./pages/VerifiedProperty").then(m => ({ default: m.VerifiedProperty })));
+const LandBankingHub = lazy(() => import("./pages/LandBankingHub").then(m => ({ default: m.LandBankingHub })));
 const PropertyDetail = lazy(() => import("./pages/PropertyDetail").then(m => ({ default: m.PropertyDetail })));
 const VisionWebBuilders = lazy(() => import("./pages/VisionWebBuilders").then(m => ({ default: m.VisionWebBuilders })));
 const KreativesHub = lazy(() => import("./pages/KreativesHub").then(m => ({ default: m.KreativesHub })));
@@ -37,6 +38,11 @@ export const router = createBrowserRouter([
       { 
         path: "verified-property", 
         Component: () => <ErrorBoundary><Suspense fallback={<RouteLoader />}><VerifiedProperty /></Suspense></ErrorBoundary>,
+        errorElement: <RouteErrorPage />
+      },
+      { 
+        path: "verified-property/land-banking", 
+        Component: () => <ErrorBoundary><Suspense fallback={<RouteLoader />}><LandBankingHub /></Suspense></ErrorBoundary>,
         errorElement: <RouteErrorPage />
       },
       { 

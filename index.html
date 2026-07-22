@@ -51,18 +51,18 @@
         (function(){var t=localStorage.getItem("se-theme");if(t==="light")document.documentElement.classList.add("light")})();
       </script>
 
-      <!-- Organization Schema (Corporation) -->
+      <!-- Organization Schema (Parent — Slice Enterprises) -->
       <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Corporation",
+        "@type": "Organization",
         "@id": "https://sliceincorporated.site/#organization",
         "name": "Slice Enterprises",
         "alternateName": "Slice Enterprises Limited",
         "url": "https://sliceincorporated.site",
         "logo": "https://sliceincorporated.site/logo.png",
         "image": "https://sliceincorporated.site/logo.png",
-        "description": "Slice Enterprises is a structured enterprise holding company and multi-division enterprise group operating across structured land investment, enterprise web development, professional music production, and strategic business publishing under centralized institutional governance.",
+        "description": "Slice Enterprises is a Nigerian enterprise holding company operating across verified land investment (Verified Property), enterprise web development (Vision Web Builders), professional music and media production (The Kreative's Hub), and strategic business publishing (The Rules Podcast). Founded by Onovo Michael.",
         "founder": {
           "@type": "Person",
           "@id": "https://sliceincorporated.site/#onovo-michael",
@@ -71,6 +71,13 @@
         },
         "email": "Sliceenterprises24@gmail.com",
         "telephone": "+234-706-145-5170",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+234-706-145-5170",
+          "contactType": "customer service",
+          "email": "Sliceenterprises24@gmail.com",
+          "availableLanguage": "English"
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "2nd Floor Polystar Mall, Opposite All Saints Anglican Church Bus-stop, After Shoprite Beside ECCIMA Building",
@@ -78,47 +85,58 @@
           "addressRegion": "Enugu",
           "addressCountry": "NG"
         },
-        "department": [
+        "sameAs": [
+          "https://www.linkedin.com/in/slice-enterprisesprofile/",
+          "https://www.facebook.com/share/19EBTiFys4/",
+          "https://www.instagram.com/thekreative._/",
+          "https://x.com/Preacher__Mike"
+        ],
+        "subOrganization": [
           {
             "@type": "Organization",
             "name": "Verified Property",
-            "description": "Structured land investment firm specializing in land acquisition, property investment partnerships, and real estate portfolio development under institutional governance.",
-            "url": "https://sliceincorporated.site/verified-property"
+            "description": "Verified land investment company in Nigeria offering structured land acquisition, property investment, and real estate advisory services.",
+            "url": "https://sliceincorporated.site/verified-property",
+            "parentOrganization": { "@type": "Organization", "name": "Slice Enterprises" }
           },
           {
             "@type": "Organization",
             "name": "Vision Web Builders",
-            "description": "Enterprise web development company building scalable website infrastructure, custom web systems for companies, and business automation frameworks.",
-            "url": "https://sliceincorporated.site/vision-web-builders"
+            "description": "Enterprise web development company in Nigeria building professional websites, web applications, custom business software, and digital infrastructure.",
+            "url": "https://sliceincorporated.site/vision-web-builders",
+            "parentOrganization": { "@type": "Organization", "name": "Slice Enterprises" }
           },
           {
             "@type": "Organization",
             "name": "The Kreative's Hub",
-            "description": "Professional music production studio, commercial audio production company, and brand-focused creative development infrastructure.",
-            "url": "https://sliceincorporated.site/kreatives-hub"
+            "description": "Professional music production studio and media production company in Nigeria offering audio engineering, video production, photography, and creative services.",
+            "url": "https://sliceincorporated.site/kreatives-hub",
+            "parentOrganization": { "@type": "Organization", "name": "Slice Enterprises" }
           },
           {
             "@type": "Organization",
             "name": "The Rules Podcast",
-            "description": "Strategic business podcast and enterprise leadership platform featuring long-form discourse on governance, institutional thinking, and scalable business systems.",
-            "url": "https://sliceincorporated.site/rules-podcast"
+            "description": "Philosophy and self-development podcast by Slice Enterprises exploring discipline, personal responsibility, and strategic thinking for young Nigerians.",
+            "url": "https://sliceincorporated.site/rules-podcast",
+            "parentOrganization": { "@type": "Organization", "name": "Slice Enterprises" }
           }
         ],
         "knowsAbout": [
-          "Enterprise holding company",
-          "Multi-division enterprise group",
-          "Structured enterprise ecosystem",
-          "Structured land investment firm",
-          "Land acquisition investment company",
-          "Real estate asset structuring",
-          "Enterprise web development company",
-          "Scalable website infrastructure",
-          "Business automation systems company",
-          "Professional music production studio",
-          "Commercial audio production company",
-          "Brand-focused media production",
-          "Strategic business podcast",
-          "Enterprise leadership podcast"
+          "Land investment in Nigeria",
+          "Verified land banking",
+          "Real estate investment Nigeria",
+          "Property verification Nigeria",
+          "Web development Nigeria",
+          "Custom web applications",
+          "Business software development",
+          "AI chatbot development Nigeria",
+          "Music production Nigeria",
+          "Audio engineering",
+          "Podcast production",
+          "Brand video production",
+          "Photography services Nigeria",
+          "Self-development podcast",
+          "Enterprise leadership"
         ]
       }
       </script>

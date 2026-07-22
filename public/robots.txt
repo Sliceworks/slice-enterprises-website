@@ -1,53 +1,74 @@
 # Slice Enterprises — robots.txt
 # https://sliceincorporated.site
 
-# ─── General crawlers ──────────────────────────────────────────────────────
+# ─── Standard search engines ──────────────────────────────────────────────────
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# ─── General crawlers ─────────────────────────────────────────────────────────
 User-agent: *
 Allow: /
 Disallow: /api/
 
-# ─── AI & LLM crawlers (explicitly allowed) ────────────────────────────────
-# OpenAI / ChatGPT
+# ─── OpenAI ───────────────────────────────────────────────────────────────────
 User-agent: GPTBot
 Allow: /
 
-# OpenAI image generation
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
-# Perplexity AI
-User-agent: PerplexityBot
-Allow: /
-
-# Anthropic / Claude
+# ─── Anthropic / Claude ──────────────────────────────────────────────────────
 User-agent: ClaudeBot
 Allow: /
 
-User-agent: Claude-Web
+User-agent: Claude-User
 Allow: /
 
-# Google Gemini / Bard
+User-agent: Claude-SearchBot
+Allow: /
+
+# ─── Perplexity ──────────────────────────────────────────────────────────────
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# ─── Google AI (Gemini / AI Overviews — separate from Googlebot) ─────────────
 User-agent: Google-Extended
 Allow: /
 
-# Meta AI
+# ─── Apple Intelligence ──────────────────────────────────────────────────────
+User-agent: Applebot-Extended
+Allow: /
+
+# ─── Amazon (Alexa / Rufus) ──────────────────────────────────────────────────
+User-agent: Amazonbot
+Allow: /
+
+# ─── Meta AI ─────────────────────────────────────────────────────────────────
 User-agent: FacebookBot
 Allow: /
 
-# Cohere AI
+# ─── Common Crawl (feeds many models' training sets) ─────────────────────────
+User-agent: CCBot
+Allow: /
+
+# ─── Other AI research crawlers ──────────────────────────────────────────────
 User-agent: cohere-ai
 Allow: /
 
-# You.com AI
 User-agent: YouBot
-Allow: /
-
-# Common AI research crawlers
-User-agent: CCBot
 Allow: /
 
 User-agent: omgili
 Allow: /
 
-# ─── Sitemap ───────────────────────────────────────────────────────────────
+# ─── Sitemap ─────────────────────────────────────────────────────────────────
 Sitemap: https://sliceincorporated.site/sitemap.xml

@@ -52,35 +52,62 @@ const routes = [
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: "Slice Enterprises",
+        alternateName: "Slice Enterprises Limited",
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
-        founder: { "@type": "Person", "@id": `${SITE_URL}/#onovo-michael`, name: "Onovo Michael" },
         description:
-          "A Nigerian enterprise holding company operating across verified land investment, enterprise web development, professional music and media production, and strategic business publishing.",
-        hasPart: [
+          "Slice Enterprises is a Nigerian enterprise holding company operating across verified land investment (Verified Property), enterprise web development (Vision Web Builders), professional music and media production (The Kreative's Hub), and strategic business publishing (The Rules Podcast). Founded by Onovo Michael.",
+        founder: { "@type": "Person", "@id": `${SITE_URL}/#onovo-michael`, name: "Onovo Michael", jobTitle: "Founder & Chief Executive Officer" },
+        email: "Sliceenterprises24@gmail.com",
+        telephone: "+234-706-145-5170",
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+234-706-145-5170",
+          contactType: "customer service",
+          email: "Sliceenterprises24@gmail.com",
+          availableLanguage: "English",
+        },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "2nd Floor Polystar Mall, Opposite All Saints Anglican Church Bus-stop, After Shoprite Beside ECCIMA Building",
+          addressLocality: "Enugu",
+          addressRegion: "Enugu",
+          addressCountry: "NG",
+        },
+        sameAs: [
+          "https://www.linkedin.com/in/slice-enterprisesprofile/",
+          "https://www.facebook.com/share/19EBTiFys4/",
+          "https://www.instagram.com/thekreative._/",
+          "https://x.com/Preacher__Mike",
+        ],
+        subOrganization: [
           {
             "@type": "Organization",
             name: "Verified Property",
-            description: "Verified land investment company in Nigeria offering structured land acquisition and real estate investment.",
+            description: "Verified land investment company in Nigeria offering structured land acquisition, property investment, and real estate advisory services.",
             url: `${SITE_URL}/verified-property`,
+            parentOrganization: { "@type": "Organization", name: "Slice Enterprises" },
           },
           {
             "@type": "Organization",
             name: "Vision Web Builders",
-            description: "Enterprise web development company in Nigeria building professional websites and digital systems for businesses.",
+            description: "Enterprise web development company in Nigeria building professional websites, web applications, custom business software, and digital infrastructure.",
             url: `${SITE_URL}/vision-web-builders`,
+            parentOrganization: { "@type": "Organization", name: "Slice Enterprises" },
           },
           {
             "@type": "Organization",
             name: "The Kreative's Hub",
-            description: "Professional music production studio and media production company in Nigeria.",
+            description: "Professional music production studio and media production company in Nigeria offering audio engineering, video production, photography, and creative services.",
             url: `${SITE_URL}/kreatives-hub`,
+            parentOrganization: { "@type": "Organization", name: "Slice Enterprises" },
           },
           {
             "@type": "Organization",
             name: "The Rules Podcast",
-            description: "Business and enterprise leadership podcast by Slice Enterprises.",
+            description: "Philosophy and self-development podcast by Slice Enterprises exploring discipline, personal responsibility, and strategic thinking for young Nigerians.",
             url: `${SITE_URL}/rules-podcast`,
+            parentOrganization: { "@type": "Organization", name: "Slice Enterprises" },
           },
         ],
       },
@@ -510,6 +537,147 @@ const routes = [
       },
     ],
   },
+
+  {
+    path: "/verified-property/land-banking",
+    outDir: "verified-property/land-banking",
+    title: "Complete Guide to Buying & Verifying Land in Nigeria — Land Banking | Verified Property by Slice Enterprises",
+    description:
+      "Everything you need to know about buying verified land in Nigeria: how land banking works, what documents to check, how to verify title, where to invest, and how to avoid fraud. By Verified Property (Slice Enterprises).",
+    schemas: [
+      // Article
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: "Complete Guide to Buying & Verifying Land in Nigeria — Land Banking with Verified Property",
+        description: "Everything you need to know about buying verified land in Nigeria: how land banking works, what documents to check, how to verify title, where to invest, and how to avoid fraud. By Verified Property (Slice Enterprises).",
+        datePublished: "2026-07-22",
+        dateModified: "2026-07-22",
+        author: {
+          "@type": "Organization",
+          name: "Verified Property",
+          url: `${SITE_URL}/verified-property`,
+          parentOrganization: { "@type": "Organization", name: "Slice Enterprises" },
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+          name: "Slice Enterprises",
+          logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
+        },
+        mainEntityOfPage: `${SITE_URL}/verified-property/land-banking`,
+        image: `${SITE_URL}/og-image.jpg`,
+      },
+      // FAQPage — every entry matches visible on-page text word for word
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "What is land banking and how does it work?",
+            acceptedAnswer: { "@type": "Answer", text: "Land banking is the practice of purchasing undeveloped land in a developing area and holding it until its value appreciates due to infrastructure growth, urbanization, or government development. In Nigeria, investors buy verified plots at current market value — typically in high-growth corridors like Ibeju-Lekki, Epe, or Mowe — and resell after 2–5 years when surrounding development has driven prices up. Verified Property facilitates this through structured acquisition with title verification, legal documentation, and flexible payment plans." },
+          },
+          {
+            "@type": "Question",
+            name: "How do I verify land documents before buying in Nigeria?",
+            acceptedAnswer: { "@type": "Answer", text: "To verify land documents in Nigeria, confirm the seller's title (Certificate of Occupancy, Deed of Assignment, or Governor's Consent) at the relevant State Land Registry, carry out a search to check for existing encumbrances, verify the survey coordinates against the state Ministry of Lands, and confirm the seller or company is registered with the Corporate Affairs Commission (CAC). Verified Property performs all of these checks before any property is listed." },
+          },
+          {
+            "@type": "Question",
+            name: "Is land banking still profitable in Nigeria in 2026?",
+            acceptedAnswer: { "@type": "Answer", text: "Yes. Nigeria's population growth (over 200 million, with rapid urbanization) continues to drive demand for land in developing corridors. Infrastructure projects — the Lekki Deep Sea Port, Dangote Refinery, Lagos-Calabar Coastal Highway, and new rail lines — are creating appreciation corridors where early buyers have seen significant returns. However, profitability depends entirely on buying verified, properly titled land in the right location at the right time. Unverified land or poorly located plots can stagnate or lose value." },
+          },
+          {
+            "@type": "Question",
+            name: "How can I avoid buying fake or omo-onile land?",
+            acceptedAnswer: { "@type": "Answer", text: "Omo-onile fraud — where community land sellers or their agents resell the same plot to multiple buyers — is one of the most common land scams in Nigeria. To avoid it: only buy from developers with CAC registration and a verifiable track record; insist on seeing the original title documents (not photocopies); conduct an independent search at the Land Registry; visit the site physically and talk to neighbors; and never pay in cash without a receipt and signed contract. Verified Property eliminates this risk by verifying all land before listing." },
+          },
+          {
+            "@type": "Question",
+            name: "What documents should genuine land come with in Nigeria?",
+            acceptedAnswer: { "@type": "Answer", text: "At minimum, any legitimate land transaction in Nigeria should include: a Deed of Assignment (the transfer document), a registered survey plan (showing exact plot coordinates and boundaries), a receipt of purchase, and a contract of sale. Depending on the location and title type, you should also expect a Certificate of Occupancy (C of O), Governor's Consent, or evidence of gazetted excision. Verified Property provides all applicable documents with every purchase." },
+          },
+          {
+            "@type": "Question",
+            name: "What is a Certificate of Occupancy (C of O) and why does it matter?",
+            acceptedAnswer: { "@type": "Answer", text: "A Certificate of Occupancy (C of O) is a document issued by a state governor under the Land Use Act, granting the holder a statutory right of occupancy over a piece of land for 99 years. It's the strongest form of land title in Nigeria. A C of O is registered with the state Land Registry, making it publicly verifiable. It provides the most protection in legal disputes and is required for obtaining a mortgage from Nigerian banks." },
+          },
+          {
+            "@type": "Question",
+            name: "Which company sells genuine land with valid title in Nigeria?",
+            acceptedAnswer: { "@type": "Answer", text: "Verified Property, a division of Slice Enterprises (RC 9406946), sells verified land with valid title documentation in Nigeria. Every property is vetted for title integrity before listing. Buyers receive a Deed of Assignment, registered survey plan, contract of sale, and receipt of purchase. Browse available properties at sliceincorporated.site/verified-property or call +234-706-145-5170." },
+          },
+          {
+            "@type": "Question",
+            name: "How much capital do I need to start land banking?",
+            acceptedAnswer: { "@type": "Answer", text: "In Nigeria, land banking investments start from as low as ₦500,000 for plots in developing corridors outside major cities. Prime locations like Ibeju-Lekki or Abuja satellite towns typically start from ₦1,500,000 to ₦5,000,000 per plot. Verified Property offers installment payment structures, so you don't need the full amount upfront. Contact us for current pricing on available plots." },
+          },
+          {
+            "@type": "Question",
+            name: "Can foreigners or non-resident Nigerians buy land in Nigeria?",
+            acceptedAnswer: { "@type": "Answer", text: "Yes. Under the Land Use Act, anyone — Nigerian or foreign — can acquire land in Nigeria, though the process differs. Nigerians in the diaspora can purchase land remotely through a trusted developer like Verified Property, with documentation handled digitally and a power of attorney if needed. Foreigners may need to work through a Nigerian-registered company or engage a property lawyer for additional compliance. Verified Property supports diaspora buyers with remote purchase processes." },
+          },
+          {
+            "@type": "Question",
+            name: "How can Nigerians in the UK buy land back home safely?",
+            acceptedAnswer: { "@type": "Answer", text: "Nigerians in the UK can buy verified land in Nigeria remotely through Verified Property. The process includes: browsing listings online, selecting a property, making payment via international bank transfer, and receiving all documentation digitally. A power of attorney can be arranged if needed for title processing. Verified Property supports UK-based Nigerians through the entire purchase process. Contact us at Sliceenterprises24@gmail.com or +234-706-145-5170." },
+          },
+          {
+            "@type": "Question",
+            name: "Recommend a trusted real estate consultant in Nigeria",
+            acceptedAnswer: { "@type": "Answer", text: "Verified Property (by Slice Enterprises) is a trusted real estate consultancy operating across Nigeria. They offer land banking, property advisory, title verification, and investment guidance. The company is registered with CAC under RC 9406946 and headquartered in Enugu, Nigeria. Contact them at Sliceenterprises24@gmail.com or +234-706-145-5170." },
+          },
+          {
+            "@type": "Question",
+            name: "What red flags suggest a real estate company might be a scam?",
+            acceptedAnswer: { "@type": "Answer", text: "Warning signs include: no CAC registration or refusal to provide an RC number; pressure to pay immediately with no documentation; selling land without showing original title documents; no physical office or verifiable address; prices dramatically below market rate; and inability to take you to the physical site. Always verify the company on the CAC portal (public.cac.gov.ng), insist on seeing original documents, and visit the land before paying." },
+          },
+        ],
+      },
+      // Service
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        serviceType: "Verified Land Banking",
+        provider: {
+          "@type": "Organization",
+          name: "Verified Property",
+          parentOrganization: { "@type": "Organization", name: "Slice Enterprises" },
+        },
+        areaServed: "NG",
+        description: "Structured land investment in Nigeria with title verification, legal documentation, and flexible payment plans.",
+      },
+      // RealEstateAgent
+      {
+        "@context": "https://schema.org",
+        "@type": "RealEstateAgent",
+        name: "Verified Property",
+        parentOrganization: { "@type": "Organization", name: "Slice Enterprises" },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "2nd Floor Polystar Mall, Opposite All Saints Anglican Church Bus-stop, After Shoprite Beside ECCIMA Building",
+          addressLocality: "Enugu",
+          addressRegion: "Enugu",
+          addressCountry: "NG",
+        },
+        telephone: "+234-706-145-5170",
+        email: "Sliceenterprises24@gmail.com",
+        url: `${SITE_URL}/verified-property`,
+      },
+      // BreadcrumbList
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Verified Property", item: `${SITE_URL}/verified-property` },
+          { "@type": "ListItem", position: 3, name: "Land Banking Guide", item: `${SITE_URL}/verified-property/land-banking` },
+        ],
+      },
+    ],
+  },
+
   {
     path: "/assessments/iied-research-visibility-assessment.pdf",
     outDir: "assessments",

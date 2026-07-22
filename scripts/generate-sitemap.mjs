@@ -10,6 +10,7 @@ const staticUrls = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/about", changefreq: "monthly", priority: "0.8" },
   { path: "/verified-property", changefreq: "weekly", priority: "0.9" },
+  { path: "/verified-property/land-banking", changefreq: "weekly", priority: "0.9" },
   { path: "/vision-web-builders", changefreq: "monthly", priority: "0.9" },
   { path: "/kreatives-hub", changefreq: "monthly", priority: "0.9" },
   { path: "/rules-podcast", changefreq: "weekly", priority: "0.9" },

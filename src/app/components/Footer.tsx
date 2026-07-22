@@ -76,9 +76,28 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <div className="mt-6">
+              <h4 className="text-gold tracking-widest mb-4" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.15em" }}>
+                RESOURCES
+              </h4>
+              <ul className="space-y-3">
+                <li>
+                  <Link
+                    to="/verified-property/land-banking"
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    style={{ fontSize: "14px" }}
+                  >
+                    Land Banking Guide
+                  </Link>
+                </li>
+              </ul>
+            </div>
             <div className="mt-8">
               <p className="text-muted-foreground" style={{ fontSize: "13px" }}>
                 Sliceenterprises24@gmail.com
+              </p>
+              <p className="text-muted-foreground mt-1" style={{ fontSize: "13px" }}>
+                +234-706-145-5170
               </p>
             </div>
           </div>
