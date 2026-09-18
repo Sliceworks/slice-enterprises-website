@@ -159,9 +159,15 @@ export function Home() {
           </div>
           <div className={`hero-system__grid${heroReady ? " is-ready" : ""}`} />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/60 to-navy" />
+          {/* Glassmorphism ambient orbs — LARGE and vibrant */}
+          <div className="glass-glow bg-gold animate-pulse" style={{ top: '10%', left: '10%', width: '500px', height: '500px', opacity: 0.18, filter: 'blur(100px)' }} />
+          <div className="glass-glow bg-tech-blue" style={{ top: '50%', right: '5%', width: '450px', height: '450px', opacity: 0.14, filter: 'blur(120px)', animation: 'kinetic-float 8s ease-in-out infinite' }} />
+          <div className="glass-glow bg-gold-light" style={{ bottom: '5%', left: '35%', width: '350px', height: '350px', opacity: 0.10, filter: 'blur(90px)', animation: 'kinetic-float 10s ease-in-out infinite reverse' }} />
+          <div className="glass-glow" style={{ top: '30%', left: '50%', width: '200px', height: '200px', opacity: 0.08, filter: 'blur(60px)', background: 'linear-gradient(135deg, var(--color-gold), var(--color-tech-blue))', animation: 'kinetic-scale-breathe 6s ease-in-out infinite' }} />
         </div>
 
         <div className={`hero-system__content relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center${heroReady ? " is-ready" : ""}`}>
+          <div className="glass-panel rounded-3xl px-8 py-16 md:px-16 md:py-20 mx-auto max-w-4xl" style={{ boxShadow: '0 24px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1), 0 0 60px rgba(198,167,94,0.06)' }}>
           <div
             className="hero-system__eyebrow brand-wordmark mb-6 flex items-center justify-center min-h-[22px]"
             style={{ fontSize: "14.5px", letterSpacing: "0.3em" }}
@@ -217,24 +223,29 @@ export function Home() {
               Get a Website Quote
             </Link>
           </div>
+          </div>
         </div>
 
         {/* Bottom gradient line */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold/40 to-transparent" style={{ filter: 'blur(0.5px)' }} />
       </section>
 
       {/* Stats Bar */}
-      <section className="bg-charcoal border-y border-gold/10">
+      <section className="relative py-8 bg-transparent">
+        {/* Background orbs for stats section */}
+        <div className="glass-glow bg-gold" style={{ top: '-50%', left: '20%', width: '300px', height: '300px', opacity: 0.06, filter: 'blur(80px)' }} />
         <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-gold/10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {stats.map((stat, index) => (
-              <Reveal key={stat.label} delay={index * 80} className="py-8 md:py-10 text-center">
-                <p className="text-gold mb-1" style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 700 }}>
-                  {stat.value}
-                </p>
-                <p className="text-muted-foreground tracking-wider" style={{ fontSize: "12px", fontWeight: 500, letterSpacing: "0.1em" }}>
-                  {stat.label.toUpperCase()}
-                </p>
+              <Reveal key={stat.label} delay={index * 80} className="text-center">
+                <div className="glass-panel rounded-2xl px-4 py-8 md:py-10" style={{ boxShadow: '0 12px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.1)' }}>
+                  <p className="text-gold mb-2" style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", fontWeight: 800, letterSpacing: "-0.02em" }}>
+                    {stat.value}
+                  </p>
+                  <p className="text-muted-foreground tracking-wider" style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.15em" }}>
+                    {stat.label.toUpperCase()}
+                  </p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -256,7 +267,8 @@ export function Home() {
               <Reveal key={division.id} delay={index * 120}>
                 <Link
                 to={division.path}
-                className="group division-card relative overflow-hidden bg-charcoal border border-gold/10 hover:border-gold/30 transition-all duration-300"
+                className="group division-card glass-panel relative overflow-hidden rounded-2xl"
+                style={{ boxShadow: '0 16px 48px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08)' }}
               >
                 <div className="absolute inset-0">
                   <ImageWithFallback
@@ -299,17 +311,19 @@ export function Home() {
       </section>
 
       {/* Enterprise Overview */}
-      <section className="py-20 md:py-28 bg-charcoal">
+      <section className="py-20 md:py-28 relative overflow-hidden">
         <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <Reveal>
+              <div className="glass-glow bg-tech-blue" style={{ top: '-10%', right: '-5%', width: '500px', height: '500px', opacity: 0.08, filter: 'blur(120px)', animation: 'kinetic-float 12s ease-in-out infinite' }} />
+              <div className="glass-glow bg-gold" style={{ bottom: '-20%', left: '-10%', width: '400px', height: '400px', opacity: 0.06, filter: 'blur(100px)' }} />
               <SectionHeading
                 label="THE ENTERPRISE"
                 title="Modular Operational Architecture"
                 description="A multi-division enterprise ecosystem operating across real estate investment, media production, creative services, and digital infrastructure — engineered under one centralized governance framework."
                 align="left"
               />
-              <div className="mt-10 space-y-4">
+              <div className="glass-panel rounded-2xl p-8 mt-10 space-y-4" style={{ boxShadow: '0 16px 48px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.1)' }}>
                 {[
                   "Structured enterprise ecosystem",
                   "Centralized operational governance",
@@ -332,12 +346,14 @@ export function Home() {
               </Link>
             </Reveal>
             <Reveal className="relative" delay={120}>
-              <div className="aspect-[4/3] overflow-hidden">
-                <ImageWithFallback
-                  src="/enterprise-overview.png"
-                  alt="Slice Enterprises integrated operational architecture and cross-division governance framework"
-                  className="w-full h-full object-cover opacity-85"
-                />
+              <div className="glass-panel rounded-2xl p-2 md:p-3" style={{ boxShadow: '0 24px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1)' }}>
+                <div className="aspect-[4/3] overflow-hidden rounded-xl">
+                  <ImageWithFallback
+                    src="/enterprise-overview.png"
+                    alt="Slice Enterprises integrated operational architecture and cross-division governance framework"
+                    className="w-full h-full object-cover opacity-85"
+                  />
+                </div>
               </div>
               <div className="absolute -bottom-4 -left-4 w-24 h-24 border-l-2 border-b-2 border-gold/30" />
               <div className="absolute -top-4 -right-4 w-24 h-24 border-t-2 border-r-2 border-gold/30" />
@@ -347,7 +363,8 @@ export function Home() {
       </section>
 
       {/* Enterprise FAQ (AI SEO Optimized) */}
-      <section className="py-20 md:py-28 bg-navy/50">
+      <section className="py-20 md:py-28 bg-navy/50 relative overflow-hidden">
+        <div className="glass-glow bg-gold" style={{ top: '10%', right: '5%', width: '350px', height: '350px', opacity: 0.06, filter: 'blur(100px)' }} />
         <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="FREQUENTLY ASKED"
@@ -355,7 +372,7 @@ export function Home() {
             description="Direct answers about our services, divisions, and how we work — so you can make informed decisions fast."
             align="center"
           />
-          <div className="mt-12 space-y-8">
+          <div className="mt-12 space-y-4">
             {[
               {
                 q: "What is Slice Enterprises?",
@@ -382,7 +399,7 @@ export function Home() {
                 a: "The Kreative's Hub offers music recording, mixing, mastering, audio engineering, podcast production, brand video production, photography, and creative strategy for artists and commercial brands in Nigeria. There is also a free Young Dreamers mentorship program for emerging creatives."
               }
             ].map((faq, i) => (
-              <Reveal key={i} delay={i * 100} className="border-b border-gold/10 pb-8 last:border-0">
+              <Reveal key={i} delay={i * 100} className="glass-panel rounded-2xl p-8" style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)' }}>
                 <h3 className="text-gold mb-3" style={{ fontSize: "17px", fontWeight: 600 }}>{faq.q}</h3>
                 <p className="text-muted-foreground" style={{ fontSize: "14px", lineHeight: "1.7" }}>{faq.a}</p>
               </Reveal>
@@ -394,8 +411,11 @@ export function Home() {
       {/* CTA */}
       <section className="py-20 md:py-28">
         <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p
-            className="text-gold tracking-widest mb-4"
+          <div className="glass-panel rounded-3xl px-8 py-14 md:px-16 md:py-20 relative overflow-hidden" style={{ boxShadow: '0 32px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12), 0 0 80px rgba(198,167,94,0.05)' }}>
+            <div className="glass-glow bg-gold" style={{ top: '-30%', right: '-10%', width: '300px', height: '300px', opacity: 0.10, filter: 'blur(80px)' }} />
+            <div className="glass-glow bg-tech-blue" style={{ bottom: '-30%', left: '-10%', width: '250px', height: '250px', opacity: 0.08, filter: 'blur(80px)' }} />
+            <p
+              className="text-gold tracking-widest mb-4"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}
           >
             READY TO START?
@@ -416,7 +436,7 @@ export function Home() {
             <Link
               to="/contact"
               className="engineered-button engineered-button--primary inline-flex items-center gap-2 bg-gold text-navy-brand px-8 py-3 hover:bg-gold-light transition-colors"
-              style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em" }}
+              style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.05em", boxShadow: '0 0 30px rgba(198,167,94,0.3)' }}
             >
               Contact Us Now
               <ArrowRight className="motion-arrow w-4 h-4" />
@@ -428,6 +448,7 @@ export function Home() {
             >
               Learn About the Enterprise
             </Link>
+          </div>
           </div>
         </Reveal>
       </section>

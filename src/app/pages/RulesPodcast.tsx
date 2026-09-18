@@ -122,7 +122,7 @@ export function RulesPodcast() {
       />
 
       {/* Hero */}
-      <section className="relative py-20 md:py-28 overflow-hidden">
+      <section className="relative py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
             src={IMAGES.podcast}
@@ -132,6 +132,7 @@ export function RulesPodcast() {
           <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
         </div>
         <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
+          <div className="clay-card p-8 md:p-12 max-w-3xl">
           <div
             className="text-gold tracking-widest mb-4 flex items-center min-h-[24px]"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em", textTransform: "uppercase" }}
@@ -164,6 +165,7 @@ export function RulesPodcast() {
             Long-form discourse on entrepreneurship strategy, institutional thinking, governance and scale,
             and the structural mechanics of building and operating enterprises for long-term growth.
           </p>
+          </div>
         </Reveal>
       </section>
 
@@ -182,9 +184,9 @@ export function RulesPodcast() {
           <Reveal delay={80}>
             <Link
             to={`/rules-podcast/${latestEpisode.id}`}
-            className="group division-card grid grid-cols-1 lg:grid-cols-2 gap-0 bg-charcoal border border-gold/10 hover:border-gold/25 transition-all duration-300 overflow-hidden"
+            className="group division-card clay-card grid grid-cols-1 lg:grid-cols-2 gap-0 overflow-hidden"
           >
-            <div className="aspect-[16/10] lg:aspect-auto overflow-hidden">
+            <div className="aspect-[16/10] lg:aspect-auto overflow-hidden rounded-tl-[var(--clay-radius)] rounded-bl-none lg:rounded-bl-[var(--clay-radius)] rounded-tr-[var(--clay-radius)] lg:rounded-tr-none">
               <ImageWithFallback
                 src={latestEpisode.image}
                 alt={latestEpisode.title}
@@ -213,7 +215,7 @@ export function RulesPodcast() {
                 {latestEpisode.description}
               </p>
               {latestEpisode.quotes[0] && (
-                <div className="border-l-2 border-gold/30 pl-4 mb-6">
+                <div className="clay-pill px-5 py-3 mb-6">
                   <p className="text-foreground/80 italic" style={{ fontSize: "14px", lineHeight: "1.6" }}>
                     "{latestEpisode.quotes[0]}"
                   </p>
@@ -230,7 +232,7 @@ export function RulesPodcast() {
       </section>
 
       {/* Archive */}
-      <section className="py-16 md:py-20 bg-charcoal">
+      <section className="py-16 md:py-24 relative" style={{ background: 'linear-gradient(180deg, var(--surface-charcoal) 0%, var(--surface-navy) 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -241,11 +243,6 @@ export function RulesPodcast() {
           </Reveal>
 
           <div className="mt-12 relative w-full">
-            <style>{`
-              .hide-scroll::-webkit-scrollbar {
-                display: none;
-              }
-            `}</style>
             <div 
               ref={carouselRef}
               onScroll={handleScroll}
@@ -257,9 +254,9 @@ export function RulesPodcast() {
                   <Reveal delay={index * 100} className="w-full flex">
                     <Link
                       to={`/rules-podcast/${episode.id}`}
-                      className="group division-card flex flex-col md:flex-row gap-6 bg-navy border border-gold/10 hover:border-gold/25 p-6 transition-all duration-300 w-full"
+                      className="group division-card clay-card flex flex-col md:flex-row gap-6 p-6 w-full"
                     >
-                      <div className="shrink-0 w-full md:w-48 aspect-[16/10] md:aspect-square overflow-hidden">
+                      <div className="shrink-0 w-full md:w-48 aspect-[16/10] md:aspect-square overflow-hidden rounded-xl">
                         <ImageWithFallback
                           src={episode.image}
                           alt={episode.title}
@@ -288,7 +285,7 @@ export function RulesPodcast() {
                           {episode.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="flex items-center gap-1 bg-gold/5 border border-gold/10 text-muted-foreground px-2.5 py-1"
+                              className="flex items-center gap-1 clay-pill text-muted-foreground px-3 py-1.5"
                               style={{ fontSize: "11px", fontWeight: 500 }}
                             >
                               <Tag className="w-3 h-3" />
@@ -307,13 +304,13 @@ export function RulesPodcast() {
             <div className="flex items-center justify-center gap-4 mt-8 pb-4">
               <button 
                 onClick={() => scrollCarousel("left")}
-                className="p-2.5 rounded-full bg-navy border border-gold/10 hover:border-gold/30 text-muted-foreground hover:text-gold transition-colors"
+                className="clay-pill p-3 text-muted-foreground hover:text-gold transition-colors"
                 aria-label="Previous slide"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-navy border border-gold/10">
+              <div className="flex items-center gap-2 px-4 py-2.5 clay-pill">
                 {archiveEpisodes.map((_, i) => (
                   <button
                     key={i}
@@ -328,7 +325,7 @@ export function RulesPodcast() {
 
               <button 
                 onClick={() => scrollCarousel("right")}
-                className="p-2.5 rounded-full bg-navy border border-gold/10 hover:border-gold/30 text-muted-foreground hover:text-gold transition-colors"
+                className="clay-pill p-3 text-muted-foreground hover:text-gold transition-colors"
                 aria-label="Next slide"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -352,7 +349,7 @@ export function RulesPodcast() {
             {episodes.slice(0, 3).map((ep) => (
               ep.quotes[0] && (
                 <Reveal key={ep.id} delay={(ep.number - 1) * 100}>
-                <div className="division-card bg-charcoal border border-gold/10 p-8">
+                <div className="division-card clay-card p-8">
                   <div className="division-card__line mb-4" />
                   <Quote className="w-6 h-6 text-gold/30 mb-4" />
                   <p className="text-foreground/90 italic mb-6" style={{ fontSize: "15px", lineHeight: "1.7" }}>

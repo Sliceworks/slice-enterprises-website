@@ -45,6 +45,27 @@
   --sidebar-accent-foreground: #F9FAFB;
   --sidebar-border: rgba(198, 167, 94, 0.15);
   --sidebar-ring: #C6A75E;
+
+  /* ── Design Effect System Tokens ── */
+  --glass-blur: 16px;
+  --glass-saturation: 1.8;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-bg-hover: rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-hover: rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  --glass-inset-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --clay-radius: 20px;
+  --clay-bg: #1E2433;
+  --clay-bg-hover: #242A3A;
+  --clay-shadow: 8px 8px 16px rgba(0, 0, 0, 0.4), -4px -4px 12px rgba(255, 255, 255, 0.04);
+  --clay-shadow-hover: 12px 12px 24px rgba(0, 0, 0, 0.5), -6px -6px 16px rgba(255, 255, 255, 0.06);
+  --clay-inset: inset 2px 2px 4px rgba(255, 255, 255, 0.04), inset -2px -2px 4px rgba(0, 0, 0, 0.2);
+
+  --swiss-red: #FF3B30;
+  --swiss-grid-unit: 8px;
+  --swiss-column-gap: 24px;
 }
 
 /* ──── Light mode overrides ──── */
@@ -86,6 +107,19 @@
   --sidebar-accent-foreground: #111827;
   --sidebar-border: rgba(198, 167, 94, 0.22);
   --sidebar-ring: #C6A75E;
+
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-bg-hover: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(198, 167, 94, 0.18);
+  --glass-border-hover: rgba(198, 167, 94, 0.32);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --glass-inset-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+  --clay-bg: #F0EDE6;
+  --clay-bg-hover: #E8E4DB;
+  --clay-shadow: 6px 6px 12px rgba(0, 0, 0, 0.08), -4px -4px 10px rgba(255, 255, 255, 0.9);
+  --clay-shadow-hover: 10px 10px 20px rgba(0, 0, 0, 0.12), -6px -6px 14px rgba(255, 255, 255, 1);
+  --clay-inset: inset 2px 2px 4px rgba(255, 255, 255, 0.7), inset -2px -2px 4px rgba(0, 0, 0, 0.06);
 }
 
 @theme inline {
@@ -417,6 +451,196 @@
     transform: translateY(0);
   }
 
+  /* ── Glassmorphism System ── */
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), var(--glass-inset-shadow);
+    transition: background 300ms ease, border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+  }
+
+  .glass-panel:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.42), var(--glass-inset-shadow);
+  }
+
+  .glass-panel--subtle {
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px) saturate(1.4);
+    -webkit-backdrop-filter: blur(8px) saturate(1.4);
+    border: 1px solid var(--glass-border);
+  }
+
+  .glass-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Claymorphism System ── */
+  .clay-card {
+    background: var(--clay-bg);
+    border-radius: var(--clay-radius);
+    box-shadow: var(--clay-shadow);
+    transition: box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1), background 300ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .clay-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--clay-inset);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .clay-card:hover {
+    background: var(--clay-bg-hover);
+    box-shadow: var(--clay-shadow-hover);
+    transform: translateY(-3px);
+  }
+
+  .clay-pill {
+    background: var(--clay-bg);
+    border-radius: 999px;
+    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3), -2px -2px 6px rgba(255, 255, 255, 0.03);
+    position: relative;
+  }
+
+  .clay-pill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 1px 1px 3px rgba(255, 255, 255, 0.04), inset -1px -1px 3px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+  }
+
+  /* ── Swiss Design System ── */
+  .swiss-grid {
+    display: grid;
+    gap: var(--swiss-column-gap);
+  }
+
+  .swiss-rule {
+    height: 3px;
+    background: var(--swiss-red);
+    border: none;
+    margin: 0;
+  }
+
+  .swiss-rule--thin {
+    height: 1px;
+    background: var(--foreground);
+    opacity: 0.15;
+  }
+
+  .swiss-overline {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--swiss-red);
+  }
+
+  .swiss-display {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .swiss-mono-index {
+    font-family: 'Inter', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--swiss-red);
+  }
+
+  /* ── Kinetic Typography System ── */
+  @keyframes kinetic-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-6px) rotate(-0.5deg); }
+    75% { transform: translateY(4px) rotate(0.3deg); }
+  }
+
+  @keyframes kinetic-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @keyframes kinetic-letter-wave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes kinetic-scale-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+
+  .kinetic-float {
+    animation: kinetic-float 6s ease-in-out infinite;
+  }
+
+  .kinetic-pulse {
+    animation: kinetic-pulse 3s ease-in-out infinite;
+  }
+
+  .kinetic-breathe {
+    animation: kinetic-scale-breathe 4s ease-in-out infinite;
+  }
+
+  /* ── Extracted from RulesPodcast ── */
+  .hide-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hide-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ── Extracted from KreativesHub ── */
+  .shimmer-text {
+    background-image: linear-gradient(to right,
+      var(--color-foreground) 0%,
+      var(--color-foreground) 45%,
+      var(--color-gold) 50%,
+      #ffffff 55%,
+      var(--color-gold) 60%,
+      var(--color-foreground) 100%
+    );
+    background-size: 200% auto;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    background-position: 0% center;
+  }
+
+  .group:hover .shimmer-text {
+    animation: shimmer-shine 3s linear infinite;
+  }
+
+  @keyframes shimmer-shine {
+    to {
+      background-position: -200% center;
+    }
+  }
+
   /* ── Scroll-up reveal (Hero → next section) ── */
   /* ── Scroll-up reveal (Hero → next section) ── */
   .scroll-reveal-wrap {
@@ -544,6 +768,18 @@
   .engineered-button:hover .motion-arrow,
   .engineered-text-link:hover .motion-arrow,
   .division-card:hover .division-card__arrow {
+    transform: none !important;
+  }
+
+  .glass-panel,
+  .glass-panel:hover,
+  .clay-card,
+  .clay-card:hover,
+  .kinetic-float,
+  .kinetic-pulse,
+  .kinetic-breathe {
+    transition: none !important;
+    animation: none !important;
     transform: none !important;
   }
 }

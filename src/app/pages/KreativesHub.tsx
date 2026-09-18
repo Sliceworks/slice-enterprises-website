@@ -2,11 +2,13 @@ import { memo, useEffect, useState, useRef } from "react";
 import { useForm, ValidationError } from "@formspree/react";
 import {
   Music, Star, Search, Mic, Sliders, Headphones,
-  Building2, FileText, Film, Camera, ArrowRight, Send, Sparkles,
+  Building2, FileText, Film, Camera, ArrowRight, Send, Sparkles, CheckCircle2,
 } from "lucide-react";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
+import { Helmet } from "react-helmet-async";
+import { KineticText } from "../components/KineticText";
 import { kreativeServices, portfolioItems, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Reveal } from "../components/Reveal";
@@ -34,12 +36,27 @@ const serviceIcons: Record<string, React.ReactNode> = {
 const ServicesSectionHeading = memo(function ServicesSectionHeading() {
   return (
     <Reveal>
-      <SectionHeading
-        label="SERVICES"
-        title="Brand & Commercial Production Capabilities"
-        description="Media production for businesses, brand content production, audio engineering services, and creative strategy — delivered with operational structure and measurable standards."
-        typewriter
-      />
+      <div className="text-center">
+        <p
+          className="text-gold tracking-widest mb-4 kinetic-pulse"
+          style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}
+        >
+          SERVICES
+        </p>
+        <h2
+          className="text-foreground mb-4"
+          style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)", fontWeight: 600, lineHeight: 1.2 }}
+        >
+          <KineticText text="Brand & Commercial Production Capabilities" effect="wave" staggerDelay={0.04} />
+        </h2>
+        <div className="w-16 h-0.5 bg-gold mb-6 mx-auto" />
+        <p
+          className="text-muted-foreground max-w-2xl mx-auto"
+          style={{ fontSize: "15px", lineHeight: "1.8" }}
+        >
+          Media production for businesses, brand content production, audio engineering services, and creative strategy — delivered with operational structure and measurable standards.
+        </p>
+      </div>
     </Reveal>
   );
 });
@@ -123,31 +140,6 @@ export function KreativesHub() {
   return (
     <div>
       <SparkleTrail />
-      <style>{`
-        .shimmer-text {
-          background-image: linear-gradient(to right, 
-            var(--color-foreground) 0%, 
-            var(--color-foreground) 45%, 
-            var(--color-gold) 50%, 
-            #ffffff 55%, 
-            var(--color-gold) 60%, 
-            var(--color-foreground) 100%
-          );
-          background-size: 200% auto;
-          color: transparent;
-          background-clip: text;
-          -webkit-background-clip: text;
-          background-position: 0% center;
-        }
-        .group:hover .shimmer-text {
-          animation: shine 3s linear infinite;
-        }
-        @keyframes shine {
-          to {
-            background-position: -200% center;
-          }
-        }
-      `}</style>
       <Toaster position="top-right" theme="dark" />
       <SEO
         title="Professional Music Production Studio & Media Services Nigeria | The Kreative's Hub – Slice Enterprises"
@@ -263,11 +255,11 @@ export function KreativesHub() {
               />
             </div>
             <h1
-              className="text-foreground max-w-3xl"
-              style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.2 }}
+              className="text-foreground max-w-3xl kinetic-breathe"
+              style={{ fontSize: "clamp(2.5rem, 5vw, 3.5rem)", fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.02em" }}
             >
               Professional Music &
-              <span className="text-gold"> Media Production</span>
+              <span className="text-gold kinetic-float" style={{ display: "inline-block" }}> Media Production</span>
             </h1>
             <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
               Nigeria's professional music production studio and media production company. We handle music recording, mixing, mastering, podcast production, brand video, photography, and creative strategy for artists and commercial brands.
@@ -318,7 +310,7 @@ export function KreativesHub() {
                               {serviceIcons[service.icon]}
                             </div>
                             <h3 className="text-foreground mb-2" style={{ fontSize: "15px", fontWeight: 600 }}>
-                              {service.title}
+                              <KineticText text={service.title} effect="wave" staggerDelay={0.05} />
                             </h3>
                             <p className="text-muted-foreground" style={{ fontSize: "13px", lineHeight: "1.6" }}>
                               {service.description}
@@ -339,19 +331,30 @@ export function KreativesHub() {
       <section className="py-20 md:py-28 bg-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <SectionHeading
-              label="PORTFOLIO"
-              title="Selected Work"
-              description="A curated selection of recent productions across music, film, photography, and audio engineering."
-              typewriter
-            />
+            <div className="text-center">
+              <p
+                className="text-gold tracking-widest mb-4 kinetic-pulse"
+                style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}
+              >
+                PORTFOLIO
+              </p>
+              <h2
+                className="text-foreground mb-4 kinetic-breathe"
+                style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.02em" }}
+              >
+                Selected Work
+              </h2>
+              <div className="w-16 h-0.5 bg-gold mb-6 mx-auto" />
+              <p className="text-muted-foreground max-w-2xl mx-auto" style={{ fontSize: "15px", lineHeight: "1.8" }}>
+                A curated selection of recent productions across music, film, photography, and audio engineering.
+              </p>
+            </div>
           </Reveal>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
             {portfolioItems.map((item, index) => (
-              <ZoomReveal key={item.id} delay={index * 0.12}>
+              <ZoomReveal key={item.id} delay={index * 100}>
                 <div
-                  key={item.id}
                   className="group division-card relative overflow-hidden bg-navy border border-gold/10"
                 >
                   <div className="aspect-[16/10] overflow-hidden">
@@ -367,7 +370,7 @@ export function KreativesHub() {
                     <p className="text-gold mb-1" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em" }}>
                       {item.category.toUpperCase()}
                     </p>
-                    <h3 className="text-foreground mb-2" style={{ fontSize: "18px", fontWeight: 600 }}>
+                    <h3 className="text-foreground mb-2 group-hover:kinetic-float transition-all" style={{ fontSize: "18px", fontWeight: 600, display: "inline-block" }}>
                       {item.title}
                     </h3>
                     <p className="text-muted-foreground" style={{ fontSize: "13px" }}>{item.description}</p>
@@ -436,10 +439,10 @@ export function KreativesHub() {
                 </p>
               </div>
               <h2
-                className="text-foreground mb-4"
-                style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 600, lineHeight: 1.2 }}
+                className="text-foreground mb-4 kinetic-breathe"
+                style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 700, lineHeight: 1.2, letterSpacing: "-0.01em" }}
               >
-                Nurturing the Next Generation of Creatives
+                Nurturing the Next Generation of <span className="text-gold" style={{ display: "inline-block" }}>Creatives</span>
               </h2>
               <div className="w-12 h-0.5 bg-gold mb-6" />
               <p className="text-muted-foreground mb-8" style={{ fontSize: "15px", lineHeight: "1.8" }}>
@@ -499,12 +502,18 @@ export function KreativesHub() {
       {/* FAQ Section */}
       <section className="py-20 md:py-28 bg-navy/50">
         <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="FAQ"
-            title="Common Questions About Music & Media Production"
-            description="Answers to what artists and brands ask most often before starting a project with The Kreative's Hub."
-            typewriter
-          />
+          <div className="text-center">
+            <p className="text-gold tracking-widest mb-4 kinetic-pulse" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}>
+              FAQ
+            </p>
+            <h2 className="text-foreground mb-4" style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)", fontWeight: 600, lineHeight: 1.2 }}>
+              <KineticText text="Common Questions About Music & Media Production" effect="wave" staggerDelay={0.03} />
+            </h2>
+            <div className="w-16 h-0.5 bg-gold mb-6 mx-auto" />
+            <p className="text-muted-foreground max-w-2xl mx-auto" style={{ fontSize: "15px", lineHeight: "1.8" }}>
+              Answers to what artists and brands ask most often before starting a project with The Kreative's Hub.
+            </p>
+          </div>
           <div className="mt-12 space-y-8">
             {[
               {
@@ -540,12 +549,18 @@ export function KreativesHub() {
       {/* Project Request */}
       <section className="py-20 md:py-28">
         <Reveal className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="START A PROJECT"
-            title="Submit a Project Request"
-            description="Tell us about your creative project and our production team will prepare a tailored proposal."
-            typewriter
-          />
+          <div className="text-center">
+            <p className="text-gold tracking-widest mb-4 kinetic-pulse" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}>
+              START A PROJECT
+            </p>
+            <h2 className="text-foreground mb-4 kinetic-breathe" style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)", fontWeight: 700, lineHeight: 1.2 }}>
+              Submit a Project Request
+            </h2>
+            <div className="w-16 h-0.5 bg-gold mb-6 mx-auto" />
+            <p className="text-muted-foreground max-w-2xl mx-auto" style={{ fontSize: "15px", lineHeight: "1.8" }}>
+              Tell us about your creative project and our production team will prepare a tailored proposal.
+            </p>
+          </div>
 
           <form onSubmit={handleSubmit} className="mt-12 space-y-6">
             {state.succeeded ? (

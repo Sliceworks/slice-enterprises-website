@@ -23,7 +23,10 @@ function RouteLoader() {
   return (
     <div className="flex items-center justify-center min-h-screen bg-navy">
       <div className="text-center">
-        <p className="text-white/60">Loading...</p>
+        <div className="w-8 h-8 border-2 border-gold/20 border-t-gold rounded-full animate-spin mx-auto mb-4" />
+        <p className="text-white/40 tracking-widest" style={{ fontSize: "11px", letterSpacing: "0.2em" }}>
+          LOADING
+        </p>
       </div>
     </div>
   );
