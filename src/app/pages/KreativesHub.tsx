@@ -242,28 +242,30 @@ export function KreativesHub() {
             <div className="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy" />
           </div>
           <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" delay={60}>
-            <div
-              className="text-gold tracking-widest mb-4 flex items-center min-h-[24px]"
-              style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em", textTransform: "uppercase" }}
-            >
-              <AutoCorrectText
-                phrases={[
-                  "BASIC STUDIO TIME ❌",
-                  "JUST MAKING BEATS ❌",
-                  "THE KREATIVE'S HUB ✅"
-                ]}
-              />
+            <div className="clay-card p-8 md:p-12 max-w-3xl">
+              <div
+                className="text-gold tracking-widest mb-4 flex items-center min-h-[24px]"
+                style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.3em", textTransform: "uppercase" }}
+              >
+                <AutoCorrectText
+                  phrases={[
+                    "BASIC STUDIO TIME ❌",
+                    "JUST MAKING BEATS ❌",
+                    "THE KREATIVE'S HUB ✅"
+                  ]}
+                />
+              </div>
+              <h1
+                className="text-foreground max-w-3xl kinetic-breathe"
+                style={{ fontSize: "clamp(2.5rem, 5vw, 3.5rem)", fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.02em" }}
+              >
+                Professional Music &
+                <span className="text-gold kinetic-float" style={{ display: "inline-block" }}> Media Production</span>
+              </h1>
+              <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
+                Nigeria's professional music production studio and media production company. We handle music recording, mixing, mastering, podcast production, brand video, photography, and creative strategy for artists and commercial brands.
+              </p>
             </div>
-            <h1
-              className="text-foreground max-w-3xl kinetic-breathe"
-              style={{ fontSize: "clamp(2.5rem, 5vw, 3.5rem)", fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.02em" }}
-            >
-              Professional Music &
-              <span className="text-gold kinetic-float" style={{ display: "inline-block" }}> Media Production</span>
-            </h1>
-            <p className="text-muted-foreground mt-6 max-w-2xl" style={{ fontSize: "16px", lineHeight: "1.8" }}>
-              Nigeria's professional music production studio and media production company. We handle music recording, mixing, mastering, podcast production, brand video, photography, and creative strategy for artists and commercial brands.
-            </p>
           </Reveal>
         </motion.section>
 
@@ -304,15 +306,14 @@ export function KreativesHub() {
                           style={{ scale }}
                           className="origin-center transition-transform duration-150"
                         >
-                          <div className="division-card bg-charcoal border border-gold/10 p-6 hover:border-gold/25 transition-all duration-300 group w-[260px] sm:w-[280px]">
-                            <div className="division-card__line mb-4" />
-                            <div className="p-2.5 bg-gold/10 text-gold w-fit mb-4 group-hover:bg-gold/20 transition-colors">
+                          <div className="clay-card p-8 group w-[260px] sm:w-[280px]">
+                            <div className="clay-pill text-gold w-fit mb-6 transition-transform group-hover:scale-110">
                               {serviceIcons[service.icon]}
                             </div>
-                            <h3 className="text-foreground mb-2" style={{ fontSize: "15px", fontWeight: 600 }}>
+                            <h3 className="text-foreground mb-3" style={{ fontSize: "16px", fontWeight: 700 }}>
                               <KineticText text={service.title} effect="wave" staggerDelay={0.05} />
                             </h3>
-                            <p className="text-muted-foreground" style={{ fontSize: "13px", lineHeight: "1.6" }}>
+                            <p className="text-muted-foreground" style={{ fontSize: "14px", lineHeight: "1.6" }}>
                               {service.description}
                             </p>
                           </div>
@@ -355,21 +356,20 @@ export function KreativesHub() {
             {portfolioItems.map((item, index) => (
               <ZoomReveal key={item.id} delay={index * 100}>
                 <div
-                  className="group division-card relative overflow-hidden bg-navy border border-gold/10"
+                  className="group clay-card relative overflow-hidden"
                 >
-                  <div className="aspect-[16/10] overflow-hidden">
+                  <div className="aspect-[16/10] overflow-hidden rounded-t-[calc(var(--clay-radius)-2px)]">
                     <ImageWithFallback
                       src={item.image}
                       alt={item.title}
-                      className="division-card__bg w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--clay-bg)] via-transparent to-transparent opacity-80" />
                   </div>
                   <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <div className="division-card__line mb-3" />
-                    <p className="text-gold mb-1" style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em" }}>
+                    <div className="clay-pill text-gold mb-3 w-fit transition-transform group-hover:translate-y-[-2px]">
                       {item.category.toUpperCase()}
-                    </p>
+                    </div>
                     <h3 className="text-foreground mb-2 group-hover:kinetic-float transition-all" style={{ fontSize: "18px", fontWeight: 600, display: "inline-block" }}>
                       {item.title}
                     </h3>
@@ -467,13 +467,11 @@ export function KreativesHub() {
 
             {/* Access Request CTA */}
             <ZoomReveal delay={0.13}>
-              <MagneticGlowCard
+              <div
                 id="request-access"
-                className="division-card border border-gold/10 rounded-xl scroll-mt-24"
-                style={{ perspective: "1000px" }}
+                className="clay-card p-8 md:p-10 flex flex-col h-full scroll-mt-24"
               >
-                <div className="division-card__line mb-6" />
-                <div className="p-3 bg-gold/10 text-gold w-fit mb-6 pointer-events-none">
+                <div className="clay-pill text-gold w-fit mb-6 pointer-events-none">
                   <Sparkles className="w-6 h-6" />
                 </div>
                 <h3 className="text-foreground mb-4 shimmer-text" style={{ fontSize: "18px", fontWeight: 600 }}>
@@ -487,13 +485,13 @@ export function KreativesHub() {
                   href="https://docs.google.com/forms/d/e/1FAIpQLSeRlUuYNcUCQXy5qvlycVMMxwcfZLlQwjq-Riyxem0At9IbFQ/viewform"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="engineered-button engineered-button--primary inline-flex items-center justify-center gap-2 bg-gold text-navy-brand py-3 px-8 hover:bg-gold-light transition-colors w-full sm:w-auto mt-auto"
-                  style={{ fontSize: "14px", fontWeight: 600 }}
+                  className="clay-pill inline-flex items-center justify-center gap-2 text-gold py-4 px-8 hover:bg-[var(--clay-bg-hover)] transition-all w-full sm:w-auto mt-auto"
+                  style={{ fontSize: "14px", fontWeight: 700, marginTop: "auto" }}
                 >
                   Apply Now
                   <ArrowRight className="motion-arrow w-4 h-4" />
                 </CoinAttractionButton>
-              </MagneticGlowCard>
+              </div>
             </ZoomReveal>
           </div>
         </div>
@@ -580,8 +578,8 @@ export function KreativesHub() {
                       type="text"
                       name="name"
                       required
-                      className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
-                      style={{ fontSize: "14px" }}
+                      className="w-full text-foreground px-4 py-3 focus:outline-none transition-shadow"
+                      style={{ fontSize: "14px", background: "var(--clay-bg)", borderRadius: "var(--clay-radius)", boxShadow: "var(--clay-inset)" }}
                     />
                     <ValidationError prefix="Name" field="name" errors={state.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                   </div>
@@ -591,8 +589,8 @@ export function KreativesHub() {
                       type="email"
                       name="email"
                       required
-                      className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none"
-                      style={{ fontSize: "14px" }}
+                      className="w-full text-foreground px-4 py-3 focus:outline-none transition-shadow"
+                      style={{ fontSize: "14px", background: "var(--clay-bg)", borderRadius: "var(--clay-radius)", boxShadow: "var(--clay-inset)" }}
                     />
                     <ValidationError prefix="Email" field="email" errors={state.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                   </div>
@@ -602,8 +600,8 @@ export function KreativesHub() {
                   <select
                     name="service"
                     required
-                    className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 focus:border-gold/30 focus:outline-none appearance-none"
-                    style={{ fontSize: "14px" }}
+                    className="w-full text-foreground px-4 py-3 focus:outline-none appearance-none transition-shadow"
+                    style={{ fontSize: "14px", background: "var(--clay-bg)", borderRadius: "var(--clay-radius)", boxShadow: "var(--clay-inset)" }}
                   >
                     <option value="">Select a Service</option>
                     {kreativeServices.map((s) => (
@@ -618,8 +616,8 @@ export function KreativesHub() {
                     required
                     rows={5}
                     placeholder="Describe your project, timeline, and any specific requirements..."
-                    className="w-full bg-charcoal border border-gold/10 text-foreground px-4 py-3 placeholder:text-muted-foreground/50 focus:border-gold/30 focus:outline-none resize-none"
-                    style={{ fontSize: "14px" }}
+                    className="w-full text-foreground px-4 py-4 placeholder:text-muted-foreground/50 focus:outline-none resize-none transition-shadow"
+                    style={{ fontSize: "14px", background: "var(--clay-bg)", borderRadius: "var(--clay-radius)", boxShadow: "var(--clay-inset)" }}
                   />
                   <ValidationError prefix="Description" field="description" errors={state.errors} className="text-destructive mt-1" style={{ fontSize: "12px" }} />
                 </div>
@@ -627,8 +625,8 @@ export function KreativesHub() {
                   type="submit"
                   theme="gold"
                   disabled={state.submitting}
-                  className="engineered-button engineered-button--primary flex items-center justify-center gap-2 bg-gold text-navy-brand px-10 py-3 hover:bg-gold-light transition-colors disabled:opacity-50"
-                  style={{ fontSize: "14px", fontWeight: 600 }}
+                  className="clay-pill flex items-center justify-center gap-2 text-gold px-10 py-4 hover:bg-[var(--clay-bg-hover)] transition-all disabled:opacity-50 mx-auto"
+                  style={{ fontSize: "14px", fontWeight: 700 }}
                 >
                   {state.submitting ? (
                     <>Processing...</>

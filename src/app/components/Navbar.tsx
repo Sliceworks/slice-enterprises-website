@@ -53,10 +53,10 @@ export function Navbar() {
   return (
     <nav
       ref={navRef}
-      className="fixed top-0 left-0 right-0 z-[60] bg-navy/45 backdrop-blur-xl border-b border-white/20 shadow-[0_8px_32px_rgba(2,6,23,0.35)]"
+      className="fixed top-4 left-4 right-4 lg:top-6 lg:left-1/2 lg:-translate-x-1/2 lg:w-[calc(100%-3rem)] lg:max-w-7xl z-[60] bg-navy/60 backdrop-blur-2xl border border-white/10 rounded-2xl lg:rounded-full shadow-[0_16px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-300"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20 min-w-0">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 min-w-0">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-1.5 shrink-0 min-w-0">
             <img
@@ -121,16 +121,16 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="lg:hidden bg-navy/98 backdrop-blur-md border-t border-gold/10">
-          <div className="px-4 py-4 space-y-1">
+        <div className="lg:hidden absolute top-[calc(100%+0.5rem)] left-0 right-0 bg-navy/85 backdrop-blur-3xl border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.05)] rounded-2xl overflow-hidden mx-auto">
+          <div className="px-3 py-3 space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={() => setIsOpen(false)}
-                className={`block px-4 py-3 transition-colors duration-200 ${
+                className={`block px-4 py-3 rounded-xl transition-all duration-200 ${
                   location.pathname.startsWith(link.path)
-                    ? "text-gold bg-gold/5 border-l-2 border-gold"
+                    ? "text-gold bg-gold/10"
                     : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                 }`}
                 style={{ fontSize: "15.5px", fontWeight: 500, letterSpacing: "0.05em" }}
