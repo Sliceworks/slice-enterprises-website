@@ -469,7 +469,7 @@ export function KreativesHub() {
             <ZoomReveal delay={0.13}>
               <div
                 id="request-access"
-                className="clay-card p-8 md:p-10 flex flex-col h-full scroll-mt-24"
+                className="clay-card p-8 md:p-10 scroll-mt-24 w-full max-w-lg mx-auto lg:mx-0"
               >
                 <div className="clay-pill text-gold w-fit mb-6 pointer-events-none">
                   <Sparkles className="w-6 h-6" />
@@ -485,8 +485,8 @@ export function KreativesHub() {
                   href="https://docs.google.com/forms/d/e/1FAIpQLSeRlUuYNcUCQXy5qvlycVMMxwcfZLlQwjq-Riyxem0At9IbFQ/viewform"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="clay-pill inline-flex items-center justify-center gap-2 text-gold py-4 px-8 hover:bg-[var(--clay-bg-hover)] transition-all w-full sm:w-auto mt-auto"
-                  style={{ fontSize: "14px", fontWeight: 700, marginTop: "auto" }}
+                  className="clay-pill inline-flex items-center justify-center gap-2 text-gold py-4 px-8 hover:bg-[var(--clay-bg-hover)] transition-all w-full sm:w-auto"
+                  style={{ fontSize: "14px", fontWeight: 700 }}
                 >
                   Apply Now
                   <ArrowRight className="motion-arrow w-4 h-4" />
