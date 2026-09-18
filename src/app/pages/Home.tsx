@@ -159,11 +159,10 @@ export function Home() {
           </div>
           <div className={`hero-system__grid${heroReady ? " is-ready" : ""}`} />
           <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/60 to-navy" />
-          {/* Glassmorphism ambient orbs — LARGE and vibrant */}
-          <div className="glass-glow bg-gold animate-pulse" style={{ top: '10%', left: '10%', width: '500px', height: '500px', opacity: 0.18, filter: 'blur(100px)' }} />
-          <div className="glass-glow bg-tech-blue" style={{ top: '50%', right: '5%', width: '450px', height: '450px', opacity: 0.14, filter: 'blur(120px)', animation: 'kinetic-float 8s ease-in-out infinite' }} />
-          <div className="glass-glow bg-gold-light" style={{ bottom: '5%', left: '35%', width: '350px', height: '350px', opacity: 0.10, filter: 'blur(90px)', animation: 'kinetic-float 10s ease-in-out infinite reverse' }} />
-          <div className="glass-glow" style={{ top: '30%', left: '50%', width: '200px', height: '200px', opacity: 0.08, filter: 'blur(60px)', background: 'linear-gradient(135deg, var(--color-gold), var(--color-tech-blue))', animation: 'kinetic-scale-breathe 6s ease-in-out infinite' }} />
+          {/* Glassmorphism ambient orbs */}
+          <div className="glass-glow bg-gold" style={{ top: '20%', left: '15%', width: '350px', height: '350px' }} />
+          <div className="glass-glow bg-tech-blue" style={{ top: '60%', right: '10%', width: '280px', height: '280px', opacity: 0.08 }} />
+          <div className="glass-glow bg-gold-light" style={{ bottom: '10%', left: '40%', width: '200px', height: '200px', opacity: 0.06 }} />
         </div>
 
         <div className={`hero-system__content relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center${heroReady ? " is-ready" : ""}`}>
@@ -233,7 +232,7 @@ export function Home() {
       {/* Stats Bar */}
       <section className="relative py-8 bg-transparent">
         {/* Background orbs for stats section */}
-        <div className="glass-glow bg-gold" style={{ top: '-50%', left: '20%', width: '300px', height: '300px', opacity: 0.06, filter: 'blur(80px)' }} />
+        <div className="glass-glow bg-gold" style={{ top: '-50%', left: '20%', width: '300px', height: '300px', opacity: 0.06 }} />
         <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {stats.map((stat, index) => (
@@ -315,8 +314,7 @@ export function Home() {
         <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <Reveal>
-              <div className="glass-glow bg-tech-blue" style={{ top: '-10%', right: '-5%', width: '500px', height: '500px', opacity: 0.08, filter: 'blur(120px)', animation: 'kinetic-float 12s ease-in-out infinite' }} />
-              <div className="glass-glow bg-gold" style={{ bottom: '-20%', left: '-10%', width: '400px', height: '400px', opacity: 0.06, filter: 'blur(100px)' }} />
+              <div className="glass-glow bg-tech-blue" style={{ top: '-10%', right: '-5%', width: '400px', height: '400px', opacity: 0.06 }} />
               <SectionHeading
                 label="THE ENTERPRISE"
                 title="Modular Operational Architecture"
@@ -364,7 +362,7 @@ export function Home() {
 
       {/* Enterprise FAQ (AI SEO Optimized) */}
       <section className="py-20 md:py-28 bg-navy/50 relative overflow-hidden">
-        <div className="glass-glow bg-gold" style={{ top: '10%', right: '5%', width: '350px', height: '350px', opacity: 0.06, filter: 'blur(100px)' }} />
+        <div className="glass-glow bg-gold" style={{ top: '10%', right: '5%', width: '350px', height: '350px', opacity: 0.06 }} />
         <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="FREQUENTLY ASKED"
@@ -412,8 +410,8 @@ export function Home() {
       <section className="py-20 md:py-28">
         <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="glass-panel rounded-3xl px-8 py-14 md:px-16 md:py-20 relative overflow-hidden" style={{ boxShadow: '0 32px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12), 0 0 80px rgba(198,167,94,0.05)' }}>
-            <div className="glass-glow bg-gold" style={{ top: '-30%', right: '-10%', width: '300px', height: '300px', opacity: 0.10, filter: 'blur(80px)' }} />
-            <div className="glass-glow bg-tech-blue" style={{ bottom: '-30%', left: '-10%', width: '250px', height: '250px', opacity: 0.08, filter: 'blur(80px)' }} />
+            <div className="glass-glow bg-gold" style={{ top: '-30%', right: '-10%', width: '300px', height: '300px', opacity: 0.10 }} />
+            <div className="glass-glow bg-tech-blue" style={{ bottom: '-30%', left: '-10%', width: '250px', height: '250px', opacity: 0.08 }} />
             <p
               className="text-gold tracking-widest mb-4"
             style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}
