@@ -8,7 +8,7 @@ import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/rea
 import { SectionHeading } from "../components/SectionHeading";
 import { SEO } from "../components/SEO";
 import { Helmet } from "react-helmet-async";
-import { KineticText } from "../components/KineticText";
+
 import { kreativeServices, portfolioItems, IMAGES } from "../data/mock-data";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Reveal } from "../components/Reveal";
@@ -47,7 +47,7 @@ const ServicesSectionHeading = memo(function ServicesSectionHeading() {
           className="text-foreground mb-4"
           style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)", fontWeight: 600, lineHeight: 1.2 }}
         >
-          <KineticText text="Brand & Commercial Production Capabilities" effect="wave" staggerDelay={0.04} />
+          Brand & Commercial Production Capabilities
         </h2>
         <div className="w-16 h-0.5 bg-gold mb-6 mx-auto" />
         <p
@@ -311,7 +311,7 @@ export function KreativesHub() {
                               {serviceIcons[service.icon]}
                             </div>
                             <h3 className="text-foreground mb-3" style={{ fontSize: "16px", fontWeight: 700 }}>
-                              <KineticText text={service.title} effect="wave" staggerDelay={0.05} />
+                              {service.title}
                             </h3>
                             <p className="text-muted-foreground" style={{ fontSize: "14px", lineHeight: "1.6" }}>
                               {service.description}
@@ -505,7 +505,7 @@ export function KreativesHub() {
               FAQ
             </p>
             <h2 className="text-foreground mb-4" style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)", fontWeight: 600, lineHeight: 1.2 }}>
-              <KineticText text="Common Questions About Music & Media Production" effect="wave" staggerDelay={0.03} />
+              Common Questions About Music & Media Production
             </h2>
             <div className="w-16 h-0.5 bg-gold mb-6 mx-auto" />
             <p className="text-muted-foreground max-w-2xl mx-auto" style={{ fontSize: "15px", lineHeight: "1.8" }}>
