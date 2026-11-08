@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[99394,["/goaljar/_next/static/chunks/1844efmquzxq7.js","/goaljar/_next/static/chunks/0tfq~erxa4zx4.js","/goaljar/_next/static/chunks/03.lce798jek2.js","/goaljar/_next/static/chunks/0d0lygt1xa-yw.js"],"AppHeader"]
+3:I[28811,["/goaljar/_next/static/chunks/1844efmquzxq7.js","/goaljar/_next/static/chunks/0tfq~erxa4zx4.js"],"default"]
+4:I[84054,["/goaljar/_next/static/chunks/1844efmquzxq7.js","/goaljar/_next/static/chunks/0tfq~erxa4zx4.js"],"default"]
+0:{"rsc":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/goaljar/_next/static/chunks/03.lce798jek2.js","async":true}],["$","script","script-1",{"src":"/goaljar/_next/static/chunks/0d0lygt1xa-yw.js","async":true}]],["$","div",null,{"className":"min-h-screen flex flex-col bg-background","children":[["$","$L2",null,{}],["$","main",null,{"className":"max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8 flex-1","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"8K8yVsb4CscXyLq3uweB4"}

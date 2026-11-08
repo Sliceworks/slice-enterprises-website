@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[13334,["/goaljar/_next/static/chunks/1844efmquzxq7.js","/goaljar/_next/static/chunks/0tfq~erxa4zx4.js"],"ViewportBoundary"]
+3:I[13334,["/goaljar/_next/static/chunks/1844efmquzxq7.js","/goaljar/_next/static/chunks/0tfq~erxa4zx4.js"],"MetadataBoundary"]
+4:"$Sreact.suspense"
+5:I[27175,["/goaljar/_next/static/chunks/1844efmquzxq7.js","/goaljar/_next/static/chunks/0tfq~erxa4zx4.js"],"IconMark"]
+0:{"rsc":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L2",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L3",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"GoalJar · Interactive Executive Demo"}],["$","meta","1",{"name":"description","content":"Deterministic goal-locked savings engine with automated milestone payouts. Executive demonstration with simulated funds."}],["$","link","2",{"rel":"icon","href":"/goaljar/logo.png"}],["$","link","3",{"rel":"apple-touch-icon","href":"/goaljar/logo.png"}],["$","$L5","4",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"8K8yVsb4CscXyLq3uweB4"}

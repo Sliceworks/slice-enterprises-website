@@ -1,0 +1,3 @@
+:HL["/goaljar/_next/static/chunks/01amaut-2ubz6.css","style"]
+:HL["/goaljar/_next/static/chunks/0ron2uv~rx9eq.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"8K8yVsb4CscXyLq3uweB4"}
