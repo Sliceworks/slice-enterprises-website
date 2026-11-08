@@ -2,3 +2,6 @@
   command = ""
   publish = "."
   base = "."
+
+[build.processing.html]
+  pretty_urls = false
