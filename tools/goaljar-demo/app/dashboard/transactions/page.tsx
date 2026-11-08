@@ -1,0 +1,2 @@
+import { DemoScreen } from '@/components/demo-screen'
+export default function Page() { return <DemoScreen history/> }
