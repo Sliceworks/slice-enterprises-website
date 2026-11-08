@@ -62,3 +62,12 @@ These are read by Vite at build time.
 
 This project is Vercel-ready. The `vercel.json` rewrite supports client-side routing.
   
+## GoalJar executive demo
+
+The simulated savings demo is packaged at `/goaljar/`. Its independently buildable source and documentation are in [tools/goaljar-demo](tools/goaljar-demo/README.md); the verified static export is in `public/goaljar/`. The parent app and its existing data integrations are unchanged.
+
+- [Architecture and demo limitations](tools/goaljar-demo/docs/ARCHITECTURE.md)
+- [Brand assets and starter cleanup](tools/goaljar-demo/docs/BRANDING.md)
+- [Build, deployment, DNS and rollback](tools/goaljar-demo/docs/DEPLOYMENT.md)
+
+Verification: eight rule tests and Next.js static production build passed. Desktop/mobile visual acceptance remains outstanding. The intended `sliceenterprises.site` domain needs DNS/project verification before a live URL can be claimed. No internal commercial, legal or financial documents are included.

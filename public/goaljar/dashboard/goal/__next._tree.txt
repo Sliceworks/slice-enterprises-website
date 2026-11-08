@@ -1,0 +1,2 @@
+:HL["/goaljar/_next/static/chunks/0rwyx.xy-x2ft.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"dashboard","param":null,"prefetchHints":0,"slots":{"children":{"name":"goal","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"iJnt_D88mRZSB1-8T6hlV"}

@@ -1,5 +1,56 @@
 {
   "rewrites": [
-    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+    {
+      "source": "/goaljar",
+      "destination": "/goaljar/index.html"
+    },
+    {
+      "source": "/goaljar/",
+      "destination": "/goaljar/index.html"
+    },
+    {
+      "source": "/goaljar/dashboard",
+      "destination": "/goaljar/dashboard/index.html"
+    },
+    {
+      "source": "/goaljar/dashboard/",
+      "destination": "/goaljar/dashboard/index.html"
+    },
+    {
+      "source": "/goaljar/dashboard/goal",
+      "destination": "/goaljar/dashboard/goal/index.html"
+    },
+    {
+      "source": "/goaljar/dashboard/goal/",
+      "destination": "/goaljar/dashboard/goal/index.html"
+    },
+    {
+      "source": "/goaljar/dashboard/transactions",
+      "destination": "/goaljar/dashboard/transactions/index.html"
+    },
+    {
+      "source": "/goaljar/dashboard/transactions/",
+      "destination": "/goaljar/dashboard/transactions/index.html"
+    },
+    {
+      "source": "/goaljar/login",
+      "destination": "/goaljar/login/index.html"
+    },
+    {
+      "source": "/goaljar/login/",
+      "destination": "/goaljar/login/index.html"
+    },
+    {
+      "source": "/goaljar/register",
+      "destination": "/goaljar/register/index.html"
+    },
+    {
+      "source": "/goaljar/register/",
+      "destination": "/goaljar/register/index.html"
+    },
+    {
+      "source": "/((?!goaljar(?:/|$))(?!.*\\.).*)",
+      "destination": "/index.html"
+    }
   ]
 }

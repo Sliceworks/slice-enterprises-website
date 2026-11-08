@@ -1,1 +1,9 @@
-/*    /index.html   200
+/goaljar /goaljar/index.html 200
+/goaljar/ /goaljar/index.html 200
+/goaljar/dashboard /goaljar/dashboard/index.html 200
+/goaljar/dashboard/ /goaljar/dashboard/index.html 200
+/goaljar/dashboard/goal /goaljar/dashboard/goal/index.html 200
+/goaljar/dashboard/goal/ /goaljar/dashboard/goal/index.html 200
+/goaljar/dashboard/transactions /goaljar/dashboard/transactions/index.html 200
+/goaljar/dashboard/transactions/ /goaljar/dashboard/transactions/index.html 200
+/* /index.html 200
